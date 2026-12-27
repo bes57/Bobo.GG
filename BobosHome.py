@@ -314,7 +314,7 @@ def _build_alpha_data():
     except Exception:
         pass
 
-    # 2026 season timeline — every non-CN-only 2026 event, tagged done/live/next.
+    # Season timeline — every non-CN-only event of the current season, tagged done/live/next.
     #
     # Events that are one circuit split into per-region entries in the registry
     # (the EWC qualifiers, which really did run separately per region — see
@@ -325,12 +325,12 @@ def _build_alpha_data():
                         " — China", " — CN")
     season = []
     try:
-        from MoreTestingMaybeFiles import ALL_EVENTS
+        from MoreTestingMaybeFiles import ALL_EVENTS, CURRENT_SEASON as _SEASON
         grouped = {}
         for e in ALL_EVENTS:
-            if e.get("year") != 2026 or list(e.get("regions", {}).keys()) == ["CN"]:
+            if e.get("year") != _SEASON or list(e.get("regions", {}).keys()) == ["CN"]:
                 continue
-            lbl = (e.get("label", "") or "").replace("2026 ", "")
+            lbl = (e.get("label", "") or "").replace(f"{_SEASON} ", "")
             stem = next((lbl[:-len(s)] for s in _REGION_SUFFIXES
                          if lbl.endswith(s)), lbl)
             st, en = e.get("start", ""), e.get("end", "")
@@ -363,6 +363,11 @@ def _build_alpha_data():
     try:
         from MoreTestingMaybeFiles import ALL_EVENTS as _AE
         event_labels = {e["id"]: e.get("label", e["id"]) for e in _AE}
+    except Exception:
+        pass
+    try:
+        from MapElo import _offseason_event_labels
+        event_labels.update(_offseason_event_labels())
     except Exception:
         pass
 
@@ -651,6 +656,11 @@ def _build_team_profile(org):
         elabels = {e["id"]: e.get("label", e["id"]) for e in _AE}
     except Exception:
         elabels = {}
+    try:
+        from MapElo import _offseason_event_labels
+        elabels.update(_offseason_event_labels())
+    except Exception:
+        pass
     # Season rating trajectory for this org (one point per timeline checkpoint).
     traj = []
     for cp in (hub.get("chart") or {}).get("checkpoints", []):
@@ -1507,7 +1517,7 @@ function goClassic(){try{localStorage.setItem('bobo_ui','classic');}catch(e){}lo
 /* ── Banner + season timeline ── */
 function renderBanner(){
   var e=DATA.event, le=DATA.last_event;
-  var pillCls='', pillTxt='Upcoming', title='VCT 2026', sub='Season in progress';
+  var pillCls='', pillTxt='Upcoming', title='VCT '+((DATA.season&&DATA.season[0]&&DATA.season[0].start||'').slice(0,4)||'2027'), sub='Season in progress';
   if(e && e.status==='live'){pillCls='live';pillTxt='Live now';title=e.label;sub='In progress &middot; '+shortDate(e.start)+' – '+shortDate(e.end);}
   else if(e && e.status==='upcoming'){pillTxt=(e.days!=null?('Starts in '+e.days+' day'+(e.days===1?'':'s')):'Upcoming');title=e.label;sub='Begins '+shortDate(e.start)+(le?' &middot; last: '+esc(le.label)+' ('+shortDate(le.end)+')':'');}
   else if(e && e.status==='recent'){pillTxt='Most recent';title=e.label;sub='Ended '+shortDate(e.end);}
@@ -2204,8 +2214,15 @@ TEAM_PROFILE_HTML = """
   /* same column template as .tp-cols so the two rows' seams line up */
   .tp-strip{display:grid;grid-template-columns:minmax(390px,1fr) minmax(0,1.1fr);gap:18px;margin-top:18px;align-items:stretch}
   .tp-up{margin-top:0}
-  .tp-up .uprow{display:flex;gap:12px;flex-wrap:wrap}
-  .tp-up .uc{flex:1 1 260px;max-width:380px;margin-bottom:0}
+  .tp-up .uprow{display:flex;gap:12px}
+  .tp-up .uc{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;border:0;border-radius:12px;padding:8px 10px;margin:0;transition:background .15s}
+  .tp-up a.uc:hover{box-shadow:none;background:rgba(124,77,214,.06)}
+  .tp-up .uc-logo,.tp-up .uc-ph{width:48px;height:48px;border-radius:10px;background:none}
+  .tp-up .uc-main{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 auto}
+  .tp-up .uc-nm{font-size:1.1rem;font-weight:800}
+  .tp-up .uc-meta{font-size:.76rem;font-weight:600;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tp-up .uc-wp{margin-left:auto;font-size:1.6rem;line-height:1;text-align:right}
+  .tp-up .uc-wp small{font-size:.56rem;margin-top:5px}
   .uc.uc-none{display:flex;align-items:center;justify-content:center;min-height:52px;
     color:var(--faint);font-weight:700;font-size:.9rem;letter-spacing:.02em;
     border:1px dashed var(--line);border-left:4px solid var(--line)}
@@ -2302,12 +2319,15 @@ TEAM_PROFILE_HTML = """
 
   /* ── roster — full-width strip below the columns, one centered row ── */
   .tp-roster{margin-top:0}
-  .roster{display:flex;gap:12px;justify-content:center}
-  .pl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;flex:0 1 168px;min-width:0;padding:12px 6px;border:1px solid var(--line);border-radius:13px;transition:border-color .15s,transform .15s}
-  .pl:hover{border-color:#d6cce8;transform:translateY(-2px)}
-  .pl-ring{display:inline-flex;border-radius:50%;padding:2px;background:var(--tc,#7c4dd6)}
-  .pl-ring img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top center;background:#efeaf6;display:block;border:2px solid #fff}
-  .pl-ring .ph{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;border:2px solid #fff}
+  /* Roster: one quiet row — photo, name under it, evenly spaced. No pill
+     outlines, no team-colour rings: the photos are the only round shapes and
+     the only colour, so five players read as a line-up rather than ten badges. */
+  .roster{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:start}
+  .pl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;min-width:0;padding:8px 4px;border-radius:10px;transition:background .15s}
+  .pl:hover{background:rgba(124,77,214,.06)}
+  .pl-ring{display:block;line-height:0}
+  .pl-ring img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top center;background:#f1edf6;display:block;box-shadow:0 0 0 1px var(--line)}
+  .pl-ring .ph{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.05rem;line-height:1;text-transform:uppercase;color:#a99fbd;background:#f1edf6;box-shadow:0 0 0 1px var(--line)}
   .pl .nm{font-weight:700;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .empty{color:var(--faint);font-size:.84rem;font-weight:600;padding:14px 4px;text-align:center}
   footer{text-align:center;padding:28px;color:var(--faint);font-size:.74rem;font-weight:500;position:relative;z-index:1}
@@ -2325,23 +2345,23 @@ TEAM_PROFILE_HTML = """
   html.inmodal .tp-strip{gap:12px;margin-top:10px}
   /* Both strip bubbles: tiny overline title, content row centered under it —
      equal fixed height, and the chips get the panel's full width. */
-  html.inmodal .tp-strip .panel{min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:9px 14px}
+  html.inmodal .tp-strip .panel{min-height:92px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:12px 16px}
   html.inmodal .tp-strip .ptitle{margin-bottom:0;font-family:'DM Sans',sans-serif;font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
   html.inmodal .tp-strip .ptit-sub{font-size:.58rem}
-  html.inmodal .roster{gap:8px;justify-content:center;flex-wrap:nowrap;min-width:0}
-  html.inmodal .pl{flex-direction:row;flex:0 1 auto;gap:8px;padding:4px 12px 4px 5px;border-radius:999px;min-width:0}
-  html.inmodal .pl:hover{transform:none}
-  html.inmodal .pl-ring img,html.inmodal .pl-ring .ph{width:38px;height:38px;font-size:.7rem}
+  html.inmodal .roster{gap:2px;min-width:0}
+  html.inmodal .pl{gap:6px;padding:4px 2px;min-width:0}
+  html.inmodal .pl-ring img,html.inmodal .pl-ring .ph{width:60px;height:60px;font-size:1.15rem}
   html.inmodal .pl .nm{font-size:.84rem}
+  html.inmodal .tp-strip .panel.tp-roster{padding-top:12px;padding-bottom:12px;gap:8px}
   html.inmodal .rm{padding:8px 12px}
   html.inmodal #recent{row-gap:8px}
   html.inmodal .rm-board{margin-top:5px}
   /* Modal: upcoming is one slim inline row — title and cards on the same line. */
-  html.inmodal .tp-up .uprow{min-width:0;flex-wrap:nowrap;overflow:hidden;justify-content:center}
-  html.inmodal .tp-up .uc{padding:5px 12px;gap:3px;flex:0 1 330px}
-  html.inmodal .tp-up .uc-nm{font-size:.88rem}
-  html.inmodal .tp-up .uc-logo,html.inmodal .tp-up .uc-ph{width:24px;height:24px}
-  html.inmodal .tp-up .uc-wp{font-size:.86rem}
+  html.inmodal .tp-up .uprow{min-width:0;flex:1 1 auto;align-items:center}
+  html.inmodal .tp-up .uc{padding:4px 6px;gap:13px}
+  html.inmodal .tp-up .uc-nm{font-size:1.04rem}
+  html.inmodal .tp-up .uc-logo,html.inmodal .tp-up .uc-ph{width:46px;height:46px}
+  html.inmodal .tp-up .uc-wp{font-size:1.5rem}
   /* hover popup: match card on form dots, label on trajectory event lines */
   #tpop{position:fixed;z-index:99999;pointer-events:none;background:linear-gradient(160deg,#241839,#19102a);color:#fff;border:1px solid #3a2a5a;border-radius:13px;padding:11px 13px;box-shadow:0 14px 38px #0007;font-size:.74rem;max-width:232px;opacity:0;visibility:hidden;transition:opacity .12s}
   #tpop.on{opacity:1;visibility:visible}
@@ -2537,13 +2557,14 @@ function tlocal(utc){
 // Links to the opponent's profile (upcoming feed carries no VLR id).
 function upcomingRow(u){
   var wp=(u.win_prob!=null)?Math.round(u.win_prob*100):null;
+  // One open row that fills the panel: logo | opponent over date+event | win%.
+  // (It used to be a bordered card floating inside the panel.)
   return '<a class="uc" href="/team/'+encodeURIComponent(u.opponent)+'" title="'+esc(u.opponent)+' profile">'
-    +'<div class="uc-top"><span class="uc-date">'+esc(sd(u.date))+(u.time?' &middot; '+tlocal(u.time):'')+'</span>'
-    +(u.event?'<span class="uc-evt">'+esc(u.event)+'</span>':'')+'</div>'
-    +'<div class="uc-opp">'+logo(u.opponent,'uc-logo','uc-ph','')
-    +'<span class="uc-nm">vs '+esc(u.opponent)+'</span>'
+    +logo(u.opponent,'uc-logo','uc-ph','')
+    +'<span class="uc-main"><span class="uc-nm">vs '+esc(u.opponent)+'</span>'
+    +'<span class="uc-meta">'+esc(sd(u.date))+(u.time?' &middot; '+tlocal(u.time):'')+(u.event?' &middot; '+esc(u.event):'')+'</span></span>'
     +(wp!=null?'<span class="uc-wp'+(wp>=50?' fav':'')+'">'+wp+'%<small>win proj</small></span>':'')
-    +'</div></a>';
+    +'</a>';
 }
 function mapBar(mp,maxAbs){
   var r=mp.rating, frac=Math.min(1,Math.abs(r)/(maxAbs||1)), pos=r>=0, w=(frac*46).toFixed(1);
@@ -2590,8 +2611,8 @@ function mapGamesHTML(map){
 function pf(img){img.style.display='none';var n=img.nextElementSibling;if(n)n.style.display='flex';}
 function playerCard(p){
   var img=p.headshot?'<img src="'+esc(p.headshot)+'" loading="lazy" onerror="pf(this)">':'';
-  var ph='<div class="ph" style="background:'+col(D.org)+(p.headshot?';display:none':'')+'">'+esc(String(p.player||'').slice(0,2))+'</div>';
-  return '<a class="pl" href="'+esc(p.url||'#')+'" target="_blank" rel="noopener"><span class="pl-ring" style="--tc:'+col(D.org)+'">'+img+ph+'</span><span class="nm">'+esc(p.player)+'</span></a>';
+  var ph='<div class="ph"'+(p.headshot?' style="display:none"':'')+'>'+esc(String(p.player||'').slice(0,1))+'</div>';
+  return '<a class="pl" href="'+esc(p.url||'#')+'" target="_blank" rel="noopener"><span class="pl-ring">'+img+ph+'</span><span class="nm">'+esc(p.player)+'</span></a>';
 }
 
 (function(){
@@ -2617,7 +2638,7 @@ function playerCard(p){
   var recentHTML=(D.recent&&D.recent.length)?D.recent.map(recentCard).join(''):'<div class="empty">No recent matches.</div>';
   var maps=D.all_maps||[];
   var maxAbs=maps.reduce(function(a,m){return Math.max(a,Math.abs(m.rating));},0)||1;
-  var mapsHTML=maps.length?maps.map(function(m){return mapBar(m,maxAbs);}).join(''):'<div class="empty">No map data yet.</div>';
+  var mapsHTML=maps.length?maps.map(function(m){return mapBar(m,maxAbs);}).join(''):'<div class="empty">No maps played yet this season &mdash; map ratings start with the first match.</div>';
   var rosterHTML=(D.roster&&D.roster.length)?D.roster.map(playerCard).join(''):'<div class="empty">No roster data.</div>';
   // Upcoming matches sit to the LEFT of Recent — but only when the team actually
   // has some, so off-season profiles fall back to the original 2-column layout.

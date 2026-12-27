@@ -628,26 +628,22 @@ def _v6_series_prob(model, ratings, org_a, org_b, fmt="bo3", gf_upper=None,
     return _v6_series_prob_from_ratings(model, r_a, r_b, reg_a, reg_b, fmt,
                                         upper_is_a)
 
-# Active 2026 VCT league teams (48 total, 12 per region — EMEA + Americas + Pacific + CN).
-# Used as a display filter for the Modern Hub leaderboard. CN added 2026-05-13 —
-# user wants them visible in BenPom rankings (still excluded from upcoming/recent
-# matches by separate logic since those pages don't follow CN league play).
-ACTIVE_2026_ORGS = {
-    # EMEA
-    "TL", "FNC", "NAVI", "VIT", "BBL", "GX", "KC", "TH", "FUT", "M8", "EF", "PCF",
-    # Americas
-    "SEN", "G2", "MIBR", "NRG", "100T", "C9", "EG", "KRÜ", "LEV", "FUR", "LOUD", "ENVY",
-    # Pacific
-    "PRX", "T1", "GEN", "DFM", "ZETA", "RRQ", "TS", "GE", "NS", "FS", "VL", "KRX",
-    # CN
-    "AG", "BLG", "DRG", "EDG", "FPX", "JDG", "NOVA", "TE", "TEC", "TYL", "WOL", "XLG",
-}
+# The current season's board — the display filter for the Modern Hub
+# leaderboard. Sourced from MoreTestingMaybeFiles.SEASON_TEAMS so a new season
+# is one registry edit. From 2027 that is 48 teams: 8 partners + 4
+# open-qualifier teams per territory (the open teams are full members of the
+# board, shown under their real region with an "OPEN" tag — not "T2").
+from MoreTestingMaybeFiles import (CURRENT_SEASON, SEASON_PARTNERS,
+                                   season_teams as _season_teams)
+ACTIVE_ORGS = set(_season_teams(CURRENT_SEASON))
+SEASON_PARTNER_ORGS = set(SEASON_PARTNERS.get(CURRENT_SEASON, ACTIVE_ORGS))
+ACTIVE_2026_ORGS = ACTIVE_ORGS      # legacy name, still referenced below
 
 # Static region lookup — includes historical teams for match data context
 ORG_REGIONS = {
     "TL":   "EMEA",  "FNC":  "EMEA",  "NAVI": "EMEA",  "VIT":  "EMEA",
     "BBL":  "EMEA",  "GX":   "EMEA",  "KC":   "EMEA",  "TH":   "EMEA",
-    "FUT":  "EMEA",  "GIA":  "EMEA",  "MKOI": "EMEA",  "WOL":  "EMEA",
+    "FUT":  "EMEA",  "GIA":  "EMEA",  "MKOI": "EMEA",
     "M8":   "EMEA",
     "PCF":  "EMEA",  "ULF":  "EMEA",  "EF":   "EMEA",
     "SEN":  "Americas",  "G2":   "Americas",  "MIBR": "Americas",
@@ -668,6 +664,9 @@ ORG_REGIONS = {
     "FPX":  "CN",  "JDG":  "CN",  "NOVA": "CN",  "TEC":  "CN",
     "TYL":  "CN",  "TYLOO":"CN",
 }
+# Teams new to the board this season (open-qualifier sides, new partners).
+for _o, _r in _season_teams(CURRENT_SEASON).items():
+    ORG_REGIONS.setdefault(_o, _r)
 
 def get_pyth_data():
     global _pyth_cache
@@ -879,8 +878,11 @@ def _build_map_name_index():
         return _map_name_index
     from MoreTestingMaybeFiles import ALL_EVENTS
     _map_name_index = {}
-    for event in ALL_EVENTS:
-        path = os.path.join(ROOT, 'data', 'maps', f"{event['id']}.csv")
+    # registered events + the offseason events behind the preseason ratings
+    # (their matches are listed on team cards, so their maps need names too)
+    _ids = [e['id'] for e in ALL_EVENTS] + list(_preseason_doc().get('offseason_events', []))
+    for _eid in _ids:
+        path = os.path.join(ROOT, 'data', 'maps', f"{_eid}.csv")
         if not os.path.exists(path):
             continue
         try:
@@ -2209,7 +2211,7 @@ var INTL_PARAMS = DATA.intl_params || {};
 var ORG_REGIONS = DATA.org_regions || {};
 // Compat shims for getSnaps/getSnap (only used by harmless leftover helpers).
 // New code reads STATE.year / STATE.snap instead.
-var currentYear = '2025';
+var currentYear = '2026';
 var currentSnap = 'after_champions';
 
 function getGlobalRating(org, snapKey, domesticRating) {
@@ -3763,8 +3765,8 @@ function initRankings() {
   _initLeaderboardKeys();
   _initHideChartToggle();
   _initRegionPills();
-  setYearLocal('2025');
-  loadAndRender('2025', 'after_champions');
+  setYearLocal('2026');
+  loadAndRender('2026', 'after_champions');
 }
 
 // ── Page bootstrap (stats pills, lambda chart, KaTeX, kicks off rankings) ──
@@ -4329,7 +4331,7 @@ function simTeamLabel(org, lbl){
 // repeats every year and is ambiguous. Map each year to its host city so a
 // snapshot reads "After Champions Seoul" instead. (Masters labels already carry
 // a unique location — Tokyo, Madrid, Shanghai, Bangkok, Toronto, London, ….)
-var CHAMPIONS_LOC = {'2023':'LA','2024':'Seoul','2025':'Paris','2026':'Shanghai'};
+var CHAMPIONS_LOC = {'2023':'LA','2024':'Seoul','2025':'Paris','2026':'Shanghai','2027':'Austin'};
 function prettySnapLabel(lbl, year){
   if(lbl && lbl.indexOf('Champions')>=0){
     var loc = CHAMPIONS_LOC[String(year)];
@@ -6347,7 +6349,7 @@ _year_timeline_cache = {}  # year_int -> (mtime, json_dict)
 
 def _load_year_timeline(year):
     year = int(year)
-    fname = "rating_timeline.json" if year == 2026 else f"rating_timeline_{year}.json"
+    fname = "rating_timeline.json" if year == CURRENT_SEASON else f"rating_timeline_{year}.json"
     path = os.path.join(ROOT, "data", fname)
     if not os.path.exists(path):
         return {"checkpoints": [], "match_events": []}
@@ -6480,7 +6482,7 @@ def _event_bands_for_year(year):
     for e in ALL_EVENTS:
         if e.get('year') != year_int:
             continue
-        if e.get('ratings_only') and e['id'] not in ('2025_ewc', '2026_ewc'):
+        if e.get('ratings_only') and not re.fullmatch(r'\d{4}_ewc', e['id']):
             continue  # off-season stays hidden; the EWC main event gets a band
         if list((e.get('regions') or {}).keys()) == ['CN']:
             continue
@@ -6492,7 +6494,7 @@ def _event_bands_for_year(year):
             start = min(start, cn[0])
             end   = max(end,   cn[1])
         label = e['label'].replace(f"{year_int} ", "", 1)
-        if e['id'] in ('2025_ewc', '2026_ewc'):
+        if re.fullmatch(r'\d{4}_ewc', e['id']):
             label = 'EWC'
         bands.append({
             "id":    e['id'],
@@ -6773,13 +6775,15 @@ def mapelo_matchup():
                 # Latest 2026 snapshot by ref_date — same rule the frontend uses
                 # to pick which snap to render, so the pool lands where it'll be
                 # read.
-                _2026_snaps = (frontend_data.get("ratings", {}).get("2026") or {}).get("snapshots") or {}
+                _sim_year = max((y for y, v in (frontend_data.get("ratings") or {}).items()
+                                 if (v or {}).get("snapshots")), default="2026")
+                _2026_snaps = (frontend_data.get("ratings", {}).get(_sim_year) or {}).get("snapshots") or {}
                 if _2026_snaps:
                     _latest_snap_id = max(
                         _2026_snaps.items(),
                         key=lambda kv: (kv[1].get("ref_date") or "", kv[0]),
                     )[0]
-                    _target_key = f"2026_{_latest_snap_id}"
+                    _target_key = f"{_sim_year}_{_latest_snap_id}"
                     frontend_data["veto_model"].setdefault("snap_pools", {})[_target_key] = _live_pool
                     frontend_data["veto_model"].setdefault("computed_pools", {})[_target_key] = _live_pool
         except Exception:
@@ -6793,7 +6797,9 @@ def mapelo_matchup():
                 _last_ratings = _cps[-1].get("ratings", {}) if _cps else {}
             else:
                 _last_ratings = {}
-            _snaps = ((frontend_data["ratings"].get("2026") or {}).get("snapshots") or {})
+            _sim_year = max((y for y, v in (frontend_data.get("ratings") or {}).items()
+                             if (v or {}).get("snapshots")), default="2026")
+            _snaps = ((frontend_data["ratings"].get(_sim_year) or {}).get("snapshots") or {})
             # Latest 2026 snapshot by ref_date — same selection rule the
             # simulator frontend uses, so the live-rating overlay lands on
             # the same snap the user will be looking at.
@@ -6889,6 +6895,12 @@ def _ungauged_events(known_ids):
         stamp = os.path.getmtime(mr_path)
     except OSError:
         return []
+    # the preseason file decides which offseason events are listed
+    try:
+        stamp = (stamp, os.path.getmtime(os.path.join(
+            ROOT, "data", f"preseason_{CURRENT_SEASON}.json")))
+    except OSError:
+        pass
     cached_ids, cached_stamp, cached_val = _ungauged_cache
     if cached_val is not None and cached_stamp == stamp and cached_ids == known_ids:
         return cached_val
@@ -6913,8 +6925,17 @@ def _ungauged_events(known_ids):
                  if os.path.exists(os.path.join(ROOT, "data", "series", f"{e['id']}.csv"))]
         cur_year = max((str(e.get("year") or "") for e in ALL_EVENTS if e["id"] in years),
                        default="")
+        # The offseason events behind the preseason ratings are part of every
+        # team's match history too. They sit outside ALL_EVENTS (so they can
+        # never enter last season's timeline) and outside match_events (they
+        # all enter the solve together on the preseason day, so no single
+        # match has a rating delta of its own) — which is exactly the
+        # "happened, but has no delta" case this function exists for.
+        _off_ids = [e for e in _preseason_doc().get("offseason_events", [])
+                    if os.path.exists(os.path.join(ROOT, "data", "series", f"{e}.csv"))]
+        _off_set = set(_off_ids)
         for eid in [e["id"] for e in ALL_EVENTS
-                    if e["id"] in years and str(e.get("year") or "") == cur_year]:
+                    if e["id"] in years and str(e.get("year") or "") == cur_year] + _off_ids:
             spath = os.path.join(ROOT, "data", "series", f"{eid}.csv")
             try:
                 sdf = pd.read_csv(spath, usecols=["MatchID", "Org"], dtype=str)
@@ -6932,6 +6953,9 @@ def _ungauged_events(known_ids):
                 loser  = next((o for o in orgs if o != winner), "")
                 if not winner or not loser:
                     continue
+                # Unrated qualifier sides whose tag collided with another team
+                # are stored as "TAG.<vlr id>"; show the plain tag.
+                _dz = (lambda o: re.sub(r"\.\d+$", "", o)) if eid in _off_set else (lambda o: o)
                 maps = []
                 for _, mrow in map_rows[map_rows["MatchID"] == mid].iterrows():
                     try:
@@ -6943,13 +6967,14 @@ def _ungauged_events(known_ids):
                     except (ValueError, TypeError):
                         mname = ""
                     maps.append({"map": mname, "wr": wr, "lr": lr,
-                                 "winner": str(mrow.get("WinnerOrg") or "")})
+                                 "winner": _dz(str(mrow.get("WinnerOrg") or ""))})
                 out.append({
                     "match_id":     int(mid) if mid.isdigit() else mid,
                     "date":         dates.get(mid, ""),
                     "event_id":     eid,
-                    "winner":       winner,
-                    "loser":        loser,
+                    "winner":       _dz(winner),
+                    "loser":        _dz(loser),
+                    "offseason":    eid in _off_set,
                     "series_score": str(srow.get("Score") or ""),
                     "maps":         maps,
                     # No delta: these never entered the fit, and inventing one
@@ -6977,6 +7002,63 @@ _MHUB_TTL          = 1800  # 30 min
 _MHUB_TRIGGER_COOLDOWN = 120  # don't spawn a new RefreshLiveData more than once / 2 min per worker
 _MHUB_PROGRESS_FILE = "/tmp/mhub_refresh_progress.json"
 _MHUB_STDERR_FILE   = "/tmp/mhub_refresh_stderr.log"
+
+
+def _recent_event_ids_with_maps(limit=6):
+    """Most recent main-circuit events (by end date) that have a maps CSV on
+    disk — the fallback ladder for rosters / pool detection between events.
+    Replaces a hardcoded list of last season's event ids."""
+    try:
+        from MoreTestingMaybeFiles import ALL_EVENTS as _AE
+    except Exception:
+        return []
+    evs = [e for e in _AE if e.get("end") and not e.get("ratings_only")
+           and os.path.exists(os.path.join(ROOT, "data", "maps", f"{e['id']}.csv"))]
+    evs.sort(key=lambda e: e["end"], reverse=True)
+    return [e["id"] for e in evs[:limit]]
+
+
+def _season_rosters():
+    """data/rosters_<season>.json teams dict ({} if absent) — the announced
+    season-opening fives, used until a team has played a map this season."""
+    # The preseason file is the better source when it exists: for teams that
+    # have not announced five it carries the players presumed to be staying
+    # and drops the ones who have signed elsewhere.
+    for _name in (f"preseason_{CURRENT_SEASON}.json", f"rosters_{CURRENT_SEASON}.json"):
+        try:
+            with open(os.path.join(ROOT, "data", _name)) as _f:
+                _teams = json.load(_f).get("teams", {})
+            if _teams:
+                return _teams
+        except Exception:
+            continue
+    return {}
+
+
+def _preseason_doc():
+    """data/preseason_<season>.json ({} if absent), cached on mtime."""
+    path = os.path.join(ROOT, "data", f"preseason_{CURRENT_SEASON}.json")
+    try:
+        stamp = os.path.getmtime(path)
+    except OSError:
+        return {}
+    if _preseason_doc._cache[0] != stamp:
+        try:
+            with open(path) as _f:
+                _preseason_doc._cache = (stamp, json.load(_f))
+        except Exception:
+            return {}
+    return _preseason_doc._cache[1]
+_preseason_doc._cache = (None, {})
+
+
+def _offseason_event_labels():
+    """event id -> label for the offseason events behind the preseason
+    ratings. They are not in ALL_EVENTS (they must not enter last season's
+    timeline), so every event-label map needs these merged in."""
+    doc = _preseason_doc()
+    return dict(doc.get("offseason_event_labels")
+                or {e: e for e in doc.get("offseason_events", [])})
 
 
 def _live_event_ids_by_date():
@@ -7253,15 +7335,31 @@ def _build_live_map_stats(beta=0.3237, min_games=2, shrink_prior=4):
 
 _MHUB_STALE_HOURS  = 6     # refresh if last checkpoint > 6h old
 
-MHUB_EVENT_BANDS = [
-    {"id": "kickoff",   "label": "Kickoff",         "start": "2026-01-15", "end": "2026-02-16"},
-    {"id": "santiago",  "label": "Masters Santiago", "start": "2026-02-28", "end": "2026-03-15"},
-    {"id": "stage1",    "label": "Stage 1",          "start": "2026-04-01", "end": "2026-05-25"},
-    {"id": "london",    "label": "Masters London",   "start": "2026-06-05", "end": "2026-06-21"},
-    {"id": "ewc",       "label": "EWC",               "start": "2026-07-02", "end": "2026-07-12"},
-    {"id": "stage2",    "label": "Stage 2",          "start": "2026-07-15", "end": "2026-09-06"},
-    {"id": "champions", "label": "Champions",        "start": "2026-09-24", "end": "2026-10-18"},
-]
+def _season_event_bands(year):
+    """Chart/timeline bands for a season, straight from ALL_EVENTS (start/end
+    copied verbatim — _mhub_dynamic_bands matches bands to events by window).
+    A separate China event (e.g. 2027_china_kickoff) folds into its parent."""
+    try:
+        from MoreTestingMaybeFiles import ALL_EVENTS
+    except Exception:
+        return []
+    out = []
+    for e in ALL_EVENTS:
+        if e.get("year") != year or not (e.get("start") and e.get("end")):
+            continue
+        eid = e["id"]
+        if "_china_" in eid or "_qual" in eid:
+            continue
+        if e.get("ratings_only") and not eid.endswith("_ewc"):
+            continue
+        short = eid.split("_", 1)[1].replace("masters_", "")
+        label = "EWC" if eid.endswith("_ewc") else e.get("label", "").replace(f"{year} ", "", 1)
+        out.append({"id": short, "label": label, "start": e["start"], "end": e["end"]})
+    out.sort(key=lambda b: b["start"])
+    return out
+
+
+MHUB_EVENT_BANDS = _season_event_bands(CURRENT_SEASON)
 
 MHUB_COLORS = {
     "SEN":  "#e3001a", "G2":   "#e8b800", "NRG":  "#ff6600", "100T": "#be0000",
@@ -7345,6 +7443,7 @@ def _mhub_load(t2=False):
         _elabels = {e["id"]: e.get("label", e["id"]) for e in _AE}
     except Exception:
         _elabels = {}
+    _elabels.update(_offseason_event_labels())
     result = {
         "status":      "ready",
         "event_bands": _mhub_dynamic_bands(),
@@ -7439,12 +7538,22 @@ def _mhub_load(t2=False):
 
     # Matches the rating fit deliberately excludes still happened, and the
     # team panel is a match history, not a fit log. See _ungauged_events.
+    # A team's recent matches run across the season boundary: early in a
+    # season (and all preseason) its last few matches are LAST season's, and
+    # those were rated — they carry real deltas in last season's timeline.
+    # Without this they fell through to _ungauged_events and showed as
+    # "unrated" with a dash.
+    _prev_events = []
+    try:
+        _prev_events = list(_load_year_timeline(CURRENT_SEASON - 1).get("match_events") or [])
+    except Exception:
+        _prev_events = []
     _extra_events = _ungauged_events({str(me.get("match_id"))
-                                      for me in result["chart"]["match_events"]})
+                                      for me in result["chart"]["match_events"] + _prev_events})
 
     # Build per-team recent-matches from match_events (include maps + event)
     recent_by_org: dict = {}
-    _merged = sorted(result["chart"]["match_events"] + _extra_events,
+    _merged = sorted(result["chart"]["match_events"] + _prev_events + _extra_events,
                      key=lambda m: (str(m.get("date") or ""), str(m.get("match_id") or "")))
     for me in reversed(_merged):
         for role in ("winner", "loser"):
@@ -7463,6 +7572,9 @@ def _mhub_load(t2=False):
                     "maps":     me.get("maps", []),
                     "event_id": me.get("event_id", ""),
                     "match_id": me.get("match_id", ""),
+                    # offseason match: counted in the preseason rating as a
+                    # block, so it has no rating change of its own
+                    "offseason": bool(me.get("offseason")),
                     # Full fields so the Alpha UI can render the same match-hover
                     # card the BenPom chart shows (and team-profile recent list).
                     "winner":       me["winner"],
@@ -7488,15 +7600,16 @@ def _mhub_load(t2=False):
     # Roster lookup: walk every live event by recency, then fall back to all
     # 2026 events on disk so we still get rosters even between splits.
     _live_ids   = _live_event_ids_by_date()
-    _fallback_2026 = ["2026_stage2", "2026_masters_london",
-                      "2026_stage1", "2026_masters_santiago", "2026_kickoff"]
-    _roster_ids = list(dict.fromkeys(_live_ids + _fallback_2026))
+    _roster_ids = list(dict.fromkeys(_live_ids + _recent_event_ids_with_maps()))
+    _season_played = set()   # orgs with a map in a current-season event
     for _eid in _roster_ids:
         _ep = os.path.join(ROOT, 'data', 'maps', f'{_eid}.csv')
         if os.path.exists(_ep):
             try:
                 _pf = pd.read_csv(_ep, usecols=['MatchID', 'Org', 'Player', 'ProfileURL'])
                 _player_frames.append(_pf)
+                if _eid.startswith(f"{CURRENT_SEASON}_"):
+                    _season_played |= set(_pf['Org'].dropna().unique())
             except Exception:
                 pass
     if _player_frames:
@@ -7515,13 +7628,31 @@ def _mhub_load(t2=False):
                  'headshot': _hs_cache.get(_url_map.get(_p, ''), '')}
                 for _p in _seen
             ]
+    # Until a team has played this season, its roster is the announced five
+    # (last season's last five would show players who have since left).
+    for _org, _info in _season_rosters().items():
+        if _org in _season_played:
+            continue
+        _roster_by_org[_org] = [
+            {'player': _pl.get('alias', ''), 'url': _pl.get('url', ''),
+             'headshot': _hs_cache.get(_pl.get('url', ''), '')}
+            for _pl in _info["players"]
+        ]
+    # W-L in the snapshot belongs to the snapshot's season; a new season
+    # starts every team at 0-0.
+    _snap_is_current = str(locals().get("latest_year") or "") == str(CURRENT_SEASON)
 
     teams_list = []
     if snap_data:
         teams_raw  = snap_data.get("teams", {})
         for org, td in teams_raw.items():
             region   = ORG_REGIONS.get(org, "Unknown")
-            maps_d   = td.get("maps", {})
+            # Per-map ratings belong to the season they were played in. Until
+            # the new season has a snapshot of its own there are none: last
+            # season's map numbers were earned by rosters that have since
+            # changed, and the profile would list a rating next to "no
+            # recorded games".
+            maps_d   = td.get("maps", {}) if _snap_is_current else {}
             eligible = [(m, v) for m, v in maps_d.items() if v.get("w", 0) + v.get("l", 0) >= 3]
             all_maps   = sorted(maps_d.items(), key=lambda x: -x[1]["rating"])
             best_maps  = sorted(eligible, key=lambda x: -x[1]["rating"])[:3]
@@ -7534,8 +7665,8 @@ def _mhub_load(t2=False):
                 "org":    org,
                 "region": region,
                 "rating": round(float(rating), 4),
-                "w":      td.get("w", 0),
-                "l":      td.get("l", 0),
+                "w":      td.get("w", 0) if _snap_is_current else 0,
+                "l":      td.get("l", 0) if _snap_is_current else 0,
                 "all_maps":  [{"map": m, "rating": round(v["rating"], 2),
                                "w": v["w"], "l": v["l"]} for m, v in all_maps],
                 "best_maps":  [{"map": m, "rating": round(v["rating"], 2),
@@ -7621,16 +7752,25 @@ def _mhub_load(t2=False):
     # Every probability below comes from the v6 site model
     # (data/site_model.json → get_site_model(); reference math =
     # trading_model/predict.py). One snapshot, one β, every surface.
-    if last_checkpoint_ratings and result["chart"]["match_events"]:
+    # Gate on having ratings, not on having played matches: in preseason the
+    # season has a rated checkpoint and no match yet, and the opening matches
+    # are exactly the ones a projection is wanted for.
+    if last_checkpoint_ratings:
         _site_m = get_site_model()
 
         # Tag upcoming matches with the canonical intl event_id by label
         # substring — used for pool lookups / deep links on the frontend.
-        _UPC_INTL_LABEL_TO_ID = [
-            ("santiago", "2026_masters_santiago"),
-            ("london",   "2026_masters_london"),
-            ("champions","2026_champions"),
-        ]
+        # Derived from the season's international events: the city for a
+        # Masters ("seoul"), "champions" for Champions.
+        _UPC_INTL_LABEL_TO_ID = []
+        try:
+            from MoreTestingMaybeFiles import ALL_EVENTS as _AE_upc
+            for _e in _AE_upc:
+                if _e.get("year") == CURRENT_SEASON and "International" in (_e.get("regions") or {}):
+                    _UPC_INTL_LABEL_TO_ID.append(
+                        (_e["label"].lower().split()[-1], _e["id"]))
+        except Exception:
+            pass
         # For upcoming Grand Finals, identify the upper-bracket team via the
         # Lower Final played in the same event window (winner of Lower Final
         # is the LOWER team; the other GF participant is the UPPER team).
@@ -7966,9 +8106,7 @@ def _mhub_load(t2=False):
     # to the standard 2026 ladder if nothing live has enough data yet.
     _live_pool = None
     _pool_candidates = list(dict.fromkeys(
-        _live_event_ids_by_date() +
-        ["2026_stage2", "2026_masters_london",
-         "2026_stage1", "2026_masters_santiago", "2026_kickoff"]
+        _live_event_ids_by_date() + _recent_event_ids_with_maps()
     ))
     for _eid in _pool_candidates:
         _recs = _load_event_map_records([_eid])
@@ -7990,6 +8128,15 @@ def _mhub_load(t2=False):
     # SITE_MODEL constants.
     result["snap_beta"]   = snap_data.get("beta", 0.3237) if snap_data else 0.3237
     result["snap_key"]    = snap_name or "after_stage1"
+    # Season context for the page: which year the board is, which year the
+    # map/veto snapshot keys belong to (they lag the season until the first
+    # event of the year has data), and whether ratings are still preseason.
+    result["season"]      = CURRENT_SEASON
+    result["snap_year"]   = str(locals().get("latest_year") or CURRENT_SEASON)
+    _cps_all = (result.get("chart") or {}).get("checkpoints") or []
+    result["preseason"]   = bool(_cps_all and _cps_all[-1].get("preseason"))
+    result["maps_current"] = bool(_snap_is_current)
+    result["open_teams"]  = sorted(ACTIVE_ORGS - SEASON_PARTNER_ORGS)
     # v6 model snapshot for data-endpoint consumers (e.g. the London playoffs
     # article's bracket cards). The /modern/ page itself gets the same values
     # template-injected at serve time.
@@ -8198,6 +8345,23 @@ def _mhub_get(t2=False):
         _mhub_cache["ts"][vkey]   = now
 
     return data
+
+
+def _mhub_season_html():
+    """The hub template with the season placeholders filled in."""
+    import datetime as _dt
+    try:
+        from MoreTestingMaybeFiles import ALL_EVENTS as _AE
+        _starts = [e["start"] for e in _AE if e.get("year") == CURRENT_SEASON
+                   and e.get("start") and not e.get("ratings_only")]
+        kick = min(_starts) if _starts else f"{CURRENT_SEASON}-01-15"
+    except Exception:
+        kick = f"{CURRENT_SEASON}-01-15"
+    _kd = _dt.date.fromisoformat(kick)
+    return (MAPELO_MODERN_HTML
+            .replace('__SEASON_KICK_LBL__', f"{_kd.strftime('%b')} {_kd.day}")
+            .replace('__SEASON_KICK__', kick)
+            .replace('__SEASON__', str(CURRENT_SEASON)))
 
 
 MAPELO_MODERN_HTML = """<!DOCTYPE html>
@@ -8530,7 +8694,7 @@ body:has(.chart-card.entering)::after{animation-play-state:paused}
 .lb-player-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
 .lb-player-card{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px}
 .lb-player-hs{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:#f0ecf4;flex-shrink:0}
-.lb-player-hs-empty{background:#e8e4f0}
+.lb-player-hs-empty{background:#e8e4f0;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.5rem;color:#a99fbd;text-transform:uppercase}
 .lb-player-name{font-size:.67rem;font-weight:600;text-align:center;color:#333;line-height:1.2;word-break:break-word}
 .lb-map-row-click{cursor:pointer}
 .lb-map-row-click:hover td{background:rgba(61,26,110,.04)}
@@ -8763,7 +8927,7 @@ body:has(.flying)::after{animation-play-state:paused}
 
 <main class="hub-main">
   <div class="hub-header">
-    <h1 class="hub-title" id="hubTitle">VCT Hub 2026</h1>
+    <h1 class="hub-title" id="hubTitle">VCT Hub __SEASON__</h1>
   </div>
 
   <div class="tab-bar" id="tabBar" style="opacity:0">
@@ -8806,7 +8970,7 @@ body:has(.flying)::after{animation-play-state:paused}
           <div class="chart-card">
             <p class="chart-hint"><kbd>W</kbd> up &nbsp;<kbd>S</kbd> down &nbsp;<kbd>X</kbd> clear selection</p>
             <div class="chart-header">
-              <span class="chart-title">BenPom Rating &mdash; 2026 Season</span>
+              <span class="chart-title">BenPom Rating &mdash; <span id="chartSeasonLbl">__SEASON__ Season</span></span>
               <div class="chart-header-row">
                 <span class="chart-asof" id="chartAsOf"></span>
                 <div class="chart-controls">
@@ -8947,6 +9111,14 @@ const LOGO_SCALES = {
 
 // ── Veto simulation helpers ───────────────────────────────────────────────────
 // Initialized once hubData is loaded (see showChartAndLeaderboard)
+// Season context (server-injected). SEASON drives the chart window; VETO_YEAR
+// is the year the map/veto snapshot keys belong to and is corrected from the
+// payload (it lags SEASON until the year's first event has data).
+var SEASON = '__SEASON__';
+var SEASON_MIN = SEASON + '-01-01', SEASON_MAX = SEASON + '-10-17';
+var SEASON_KICK = '__SEASON_KICK__';
+var SEASON_KICK_LBL = '__SEASON_KICK_LBL__';
+var VETO_YEAR = SEASON;
 var VETO_HUB   = {teams:{}, snap_pools:{}};
 var ORG_REGIONS_HUB = {};
 var SNAP_TEAMS = {};
@@ -9008,7 +9180,7 @@ var SERIES_THRESH_HUB = {bo1:1, bo3:2, bo5:3, bo5_gf:3};
 var ACTION_CLS = {banA:['step-lbl-banA','rv-act-banA'], banB:['step-lbl-banB','rv-act-banB'], pickA:['step-lbl-pickA','rv-act-pickA'], pickB:['step-lbl-pickB','rv-act-pickB'], dec:['step-lbl-dec','rv-act-dec']};
 
 function getActivePoolHUB(snap) {
-  var key = '2026_'+snap;
+  var key = VETO_YEAR+'_'+snap;
   var cp = (VETO_HUB.computed_pools||{})[key];
   if (cp && cp.length >= 7) return cp;
   return (VETO_HUB.snap_pools||{})[key] || null;
@@ -9082,8 +9254,8 @@ function _withSeededRand(seed, fn) {
   try { return fn(); } finally { Math.random = orig; }
 }
 function simulateVetoHUB(tA, tB, orgA, orgB, pool, snap, fmt) {
-  var pA=((VETO_HUB.teams||{})['2026_'+snap]||{})[orgA]||null;
-  var pB=((VETO_HUB.teams||{})['2026_'+snap]||{})[orgB]||null;
+  var pA=((VETO_HUB.teams||{})[VETO_YEAR+'_'+snap]||{})[orgA]||null;
+  var pB=((VETO_HUB.teams||{})[VETO_YEAR+'_'+snap]||{})[orgB]||null;
   var rem=pool.slice(), fate={};
   (VETO_STEPS_HUB[fmt]||VETO_STEPS_HUB.bo3).forEach(function(step){
     var patt=step.side==='A'?pA:pB, oppT=step.side==='A'?tB:tA, ownT=step.side==='A'?tA:tB;
@@ -9094,8 +9266,8 @@ function simulateVetoHUB(tA, tB, orgA, orgB, pool, snap, fmt) {
   return fate;
 }
 function topVetoHUB(tA, tB, orgA, orgB, pool, snap, fmt, K) {
-  var pA=((VETO_HUB.teams||{})['2026_'+snap]||{})[orgA]||null;
-  var pB=((VETO_HUB.teams||{})['2026_'+snap]||{})[orgB]||null;
+  var pA=((VETO_HUB.teams||{})[VETO_YEAR+'_'+snap]||{})[orgA]||null;
+  var pB=((VETO_HUB.teams||{})[VETO_YEAR+'_'+snap]||{})[orgB]||null;
   K=K||3;
   var steps=VETO_STEPS_HUB[fmt]||VETO_STEPS_HUB.bo3;
   var states=[{rem:pool.slice(),seq:[],prob:1.0}];
@@ -9425,6 +9597,13 @@ function renderMapRatings(data) {
   if (!data || !data.leaderboard) return;
   const teams = data.leaderboard.teams || [];
   const allMaps = [...new Set(teams.flatMap(t => (t.all_maps || []).map(m => m.map)))].sort();
+  if (!allMaps.length) {
+    // No map of the season has been played yet (preseason).
+    const _ctl = document.getElementById('mrControls');
+    if (_ctl) _ctl.innerHTML = '<span class="mr-lab">Map ratings start once the ' + SEASON
+      + ' season has games \u2014 first match ' + SEASON_KICK_LBL + '.</span>';
+    return;
+  }
   const pool    = _currentMapPool();
   const inPool  = pool ? allMaps.filter(m => pool.has(m))  : allMaps;
   const outPool = pool ? allMaps.filter(m => !pool.has(m)) : [];
@@ -9708,7 +9887,7 @@ async function animateAxesOverlay() {
   oc.scale(dpr, dpr);
 
   const ca = myChart.chartArea;
-  const ox = myChart.scales.x.getPixelForValue(new Date('2026-01-15'));
+  const ox = myChart.scales.x.getPixelForValue(new Date(SEASON_KICK));
   const oy = myChart.scales.y.getPixelForValue(0);
 
   await new Promise(resolve => {
@@ -9975,11 +10154,15 @@ const logoPlugin = {
       const wins   = evMes.filter(m => m.winner === ds.org).length;
       const losses = evMes.filter(m => m.loser  === ds.org).length;
       const wlStr  = `${wins}W – ${losses}L`;
-      const evLabel = curBand ? curBand.label.replace(' 2026','').replace(' 2025','') : '';
+      const evLabel = curBand ? curBand.label.replace(' '+SEASON,'') : '';
 
       const cardX = cx + sz / 2 + 8;
       const cardW = 88, cardH = 52, cardR = 8;
-      const cardY = py - cardH / 2;
+      // Centre the card on the team's dot, but keep it inside the plot: a
+      // team near the top or bottom of the axis otherwise has the card run
+      // off the canvas edge and lose its top (or bottom) to the clip.
+      const cardY = Math.max(chartArea.top + 3,
+                             Math.min(py - cardH / 2, chartArea.bottom - cardH - 3));
 
       ctx.save();
       ctx.shadowBlur = 10; ctx.shadowColor = 'rgba(0,0,0,.14)';
@@ -10155,8 +10338,8 @@ function buildChart(data, noLines = false) {
       scales: {
         x: {
           type:'time',
-          min: (_savedZoomMin && _savedZoomMin >= new Date('2026-01-01').getTime()) ? _savedZoomMin : '2026-01-07',
-          max: (_savedZoomMax && _savedZoomMax <= new Date('2026-11-01').getTime()) ? _savedZoomMax : '2026-10-25',
+          min: (_savedZoomMin && _savedZoomMin >= new Date(SEASON+'-01-01').getTime()) ? _savedZoomMin : SEASON_MIN,
+          max: (_savedZoomMax && _savedZoomMax <= new Date(SEASON+'-11-01').getTime()) ? _savedZoomMax : SEASON_MAX,
           time:{unit:'month', displayFormats:{month:'MMM'}},
           grid:{color:'rgba(0,0,0,.07)'},
           ticks:{color:'rgba(0,0,0,.45)', font:{size:11}},
@@ -10366,7 +10549,7 @@ function setAsOf(data) {
   document.getElementById('chartAsOf').textContent =
     event ? `Through ${event} · ${dStr}` : `Through ${dStr}`;
   document.getElementById('lbAsOf').textContent =
-    `Has all 2026 matches through ${dStr}`;
+    (hubData && hubData.preseason ? `Preseason ratings \u2014 ${SEASON} season starts ${SEASON_KICK_LBL}` : `Has all ${SEASON} matches through ${dStr}`);
 }
 
 // ── Chart animation: progressive x.max reveal ────────────────────────────────
@@ -10392,13 +10575,22 @@ async function revealChart(duration = 2500, startFromLeft = false) {
   _savedZoomMin = null; _savedZoomMax = null;
   const zBtn = document.getElementById('zoomBtn');
   if (zBtn) { zBtn.textContent = '⊕ Zoom Split'; zBtn.classList.remove('active'); }
-  myChart.options.scales.x.min = '2026-01-07';
-  myChart.options.scales.x.max = '2026-10-25';
+  myChart.options.scales.x.min = SEASON_MIN;
+  myChart.options.scales.x.max = SEASON_MAX;
   myChart.update('none');
 
   const cps     = hubData.chart.checkpoints || [];
-  const firstMs = cps.length ? new Date(cps[0].date).getTime() : new Date('2026-01-15').getTime();
-  const lastMs  = new Date(hubData.as_of_date || '2026-05-10').getTime();
+  const firstMs = cps.length ? new Date(cps[0].date).getTime() : new Date(SEASON_KICK).getTime();
+  const lastMs  = new Date(hubData.as_of_date || SEASON_KICK).getTime();
+
+  // Nothing to sweep while the season has a single checkpoint (preseason):
+  // the curtain would park on the reveal line — which is where every team's
+  // dot sits — and cut each one in half for the length of the animation.
+  if (lastMs <= firstMs) {
+    _isReplaying = false;
+    if (btn) { btn.innerHTML = '&#8635; Replay'; btn.disabled = false; }
+    return;
+  }
 
   // Overlay canvas — sits on top of chart, sweeps a white curtain left→right
   const mainCanvas = document.getElementById('benpomChart');
@@ -10423,9 +10615,12 @@ async function revealChart(duration = 2500, startFromLeft = false) {
       const p      = Math.min((ts - startT) / duration, 1);
       const ep     = 1 - Math.pow(1 - p, 3);
       const nowMs  = firstMs + ep * (lastMs - firstMs);
-      const revX   = startFromLeft
+      // The curtain edge leads the reveal point by a dot's radius, so an
+      // endpoint dot sitting exactly on the line is never drawn half-covered
+      // (early in a season the first and last checkpoints are days apart).
+      const revX   = (startFromLeft
         ? ca.left + ep * (endX - ca.left)
-        : myChart.scales.x.getPixelForValue(nowMs);
+        : myChart.scales.x.getPixelForValue(nowMs)) + 8;
 
       oc.clearRect(0, 0, ov.offsetWidth, ov.offsetHeight);
 
@@ -10634,10 +10829,10 @@ async function toggleZoom() {
     myChart.options.scales.y.min = prevYMin;
     myChart.options.scales.y.max = prevYMax;
     myChart.update('none');
-    await animateZoom('2026-01-07', '2026-10-25', 600, gYMin, gYMax);
+    await animateZoom(SEASON_MIN, SEASON_MAX, 600, gYMin, gYMax);
     if (btn) { btn.textContent = '⊕ Zoom Split'; btn.classList.remove('active'); }
   } else {
-    const asOf  = hubData?.as_of_date || '2026-05-10';
+    const asOf  = hubData?.as_of_date || SEASON_KICK;
     const bands = hubData?.event_bands || [];
     let band = bands.find(b => b.start <= asOf && asOf <= b.end);
     if (!band) band = [...bands].reverse().find(b => b.start <= asOf);
@@ -10673,7 +10868,7 @@ async function resetZoom() {
   myChart.options.scales.y.min = prevYMin;
   myChart.options.scales.y.max = prevYMax;
   myChart.update('none');
-  await animateZoom('2026-01-07', '2026-10-25', 400, gYMin, gYMax);
+  await animateZoom(SEASON_MIN, SEASON_MAX, 400, gYMin, gYMax);
   const zBtn = document.getElementById('zoomBtn');
   if (zBtn) { zBtn.textContent = '⊕ Zoom Split'; zBtn.classList.remove('active'); }
 }
@@ -10682,6 +10877,9 @@ async function resetZoom() {
 async function showChartAndLeaderboard(data, fast) {
   // Initialize veto simulation globals from hub data
   VETO_HUB       = data.veto_model   || {teams:{}, snap_pools:{}};
+  VETO_YEAR      = data.snap_year || VETO_YEAR;
+  var _csl = document.getElementById('chartSeasonLbl');
+  if (_csl) _csl.textContent = SEASON + (data.preseason ? ' Preseason' : ' Season');
   ORG_REGIONS_HUB = data.org_regions || {};
   SNAP_TEAMS     = data.snap_teams   || {};
   // Never overwrite the model constants with data.snap_beta — that value is
@@ -10951,8 +11149,8 @@ function buildDetailHTML(team) {
       const name = p.player || '';
       const hs   = p.headshot || '';
       const img  = hs
-        ? `<img class="lb-player-hs" src="${hs}" alt="${name}" onerror="this.style.visibility='hidden'">`
-        : `<div class="lb-player-hs lb-player-hs-empty"></div>`;
+        ? `<img class="lb-player-hs" src="${hs}" alt="${name}" onerror="this.outerHTML='<div class=&quot;lb-player-hs lb-player-hs-empty&quot;>'+(this.alt||'?').charAt(0)+'</div>'">`
+        : `<div class="lb-player-hs lb-player-hs-empty">${(name || '?').charAt(0)}</div>`;
       return `<div class="lb-player-card">${img}<span class="lb-player-name">${name}</span></div>`;
     }).join('')}</div>` : '';
 
@@ -10974,7 +11172,7 @@ function buildDetailHTML(team) {
         <img class="lb-mlogo" src="/static/logos/${m.opponent}.png" onerror="this.style.display='none'" alt="">
         <span class="lb-mopp">vs ${m.opponent}</span>
         <span class="lb-mscore">${displayScore}</span>
-        <span class="lb-mdelta ${!hasDelta ? 'none' : (m.delta >= 0 ? 'pos' : 'neg')}" ${!hasDelta ? 'title="Not rated — opponent has no BenPom rating"' : ''}>${hasDelta ? d : '&mdash;'}</span>
+        <span class="lb-mdelta ${!hasDelta ? 'none' : (m.delta >= 0 ? 'pos' : 'neg')}" ${!hasDelta ? (m.offseason ? 'title="Offseason match — counted in the preseason rating, so it has no rating change of its own"' : 'title="Not rated — opponent has no BenPom rating"') : ''}>${hasDelta ? d : (m.offseason ? 'offseason' : '&mdash;')}</span>
       </div>
       <div class="lb-mmeta">${evt ? `<span>${evt}</span>` : ''}<span>${m.date}</span></div>
       ${chips ? `<div class="lb-mmaps">${chips}</div>` : ''}
@@ -11279,7 +11477,7 @@ function renderUpcoming(data) {
   // shown to the user. Seeded RNG (_withSeededRand below) means each matchup's
   // prediction is byte-identical on every reload anyway.
   var nSims = 20000;
-  var vetoSnapKey = '2026_'+snapKey;
+  var vetoSnapKey = VETO_YEAR+'_'+snapKey;
 
   var REGION_CLS = {'EMEA':'rgn-emea','Americas':'rgn-americas','Pacific':'rgn-pacific','CN':'rgn-cn'};
 
@@ -11641,7 +11839,7 @@ function renderPast(data) {
     // stored under snapshot keys like "2026_after_santiago" — fall back to the
     // live snap key (which IS that snapshot for current matches).
     var pool = getMatchPool(m);
-    var vetoSnapKey = '2026_' + (data.snap_key || 'live');
+    var vetoSnapKey = VETO_YEAR+'_' + (data.snap_key || 'live');
 
     var mapWins={}, mapPlays={};
     pool.forEach(function(mp){ mapWins[mp]=0; mapPlays[mp]=0; });
@@ -12271,7 +12469,7 @@ def mapelo_modern():
     # Inject the v6 model snapshot (data/site_model.json) server-side — the
     # page's SITE_MODEL constants are the only place JS probability math gets
     # its parameters from. get_site_model() hot-reloads by mtime.
-    return MAPELO_MODERN_HTML.replace('__SITE_MODEL__',
+    return _mhub_season_html().replace('__SITE_MODEL__',
                                       json.dumps(get_site_model()))
 
 @mapelo_bp.route('/modern/data')

@@ -7900,3 +7900,1521 @@ MatchID,MapNum,WinnerOrg,Score,MatchName
 754737,283288,LOUD,13-5,Playoffs: Grand Final
 754737,283289,LOUD,13-10,Playoffs: Grand Final
 754737,all,LOUD,3-1,Playoffs: Grand Final
+803550,301711,LOUD,13-10,Main Event: Day 1
+803550,301712,SEN,13-5,Main Event: Day 1
+803550,301713,SEN,13-11,Main Event: Day 1
+803550,all,SEN,2-1,Main Event: Day 1
+803551,301714,100T,13-9,Main Event: Day 1
+803551,301715,100T,19-17,Main Event: Day 1
+803551,all,100T,2-0,Main Event: Day 1
+803552,301717,LOUD,13-11,Main Event: Day 2
+803552,301718,FNC,13-9,Main Event: Day 2
+803552,301719,FNC,13-10,Main Event: Day 2
+803552,all,FNC,2-1,Main Event: Day 2
+803553,301720,FNC,13-11,Main Event: Day 2
+803553,301721,SEN,13-6,Main Event: Day 2
+803553,301722,SEN,14-12,Main Event: Day 2
+803553,all,SEN,2-1,Main Event: Day 2
+803554,301723,100T,13-8,Main Event: Day 2
+803554,301724,100T,13-5,Main Event: Day 2
+803554,all,100T,2-0,Main Event: Day 2
+803555,301726,100T,13-1,Main Event: Day 2
+803555,301727,100T,13-4,Main Event: Day 2
+803555,all,100T,2-0,Main Event: Day 2
+803556,301729,FNC,13-10,Main Event: Semifinals
+803556,301730,SEN,15-13,Main Event: Semifinals
+803556,301731,FNC,13-5,Main Event: Semifinals
+803556,all,FNC,2-1,Main Event: Semifinals
+803557,301732,100T,13-5,Main Event: Grand Final
+803557,301733,100T,13-10,Main Event: Grand Final
+803557,all,100T,2-0,Main Event: Grand Final
+799353,300547,G2,13-8,Main Event: Day 1
+799353,300557,G2,14-12,Main Event: Day 1
+799353,all,G2,2-0,Main Event: Day 1
+799358,300552,SEN,13-11,Main Event: Day 1
+799358,300558,SEN,19-17,Main Event: Day 1
+799358,all,SEN,2-0,Main Event: Day 1
+799359,300553,SRB,16-14,Main Event: Day 1
+799359,300561,100T,13-5,Main Event: Day 1
+799359,300562,100T,13-10,Main Event: Day 1
+799359,all,100T,2-1,Main Event: Day 1
+799354,300548,ENVY,13-11,Main Event: Day 1
+799354,300563,FNC,13-10,Main Event: Day 1
+799354,300564,FNC,13-10,Main Event: Day 1
+799354,all,FNC,2-1,Main Event: Day 1
+799360,300554,ZETA,14-12,Main Event: Day 1
+799360,300565,ZETA,13-10,Main Event: Day 1
+799360,all,ZETA,2-0,Main Event: Day 1
+799355,300549,T1,13-11,Main Event: Day 1
+799355,300567,G2,13-7,Main Event: Day 1
+799355,300568,G2,13-5,Main Event: Day 1
+799355,all,G2,2-1,Main Event: Day 1
+799356,300550,YFP,13-10,Main Event: Day 1
+799356,300569,FNC,13-9,Main Event: Day 1
+799356,300570,YFP,13-7,Main Event: Day 1
+799356,all,YFP,2-1,Main Event: Day 1
+799361,300555,LOUD,13-11,Main Event: Day 1
+799361,300571,LOUD,14-12,Main Event: Day 1
+799361,all,LOUD,2-0,Main Event: Day 1
+799362,300556,SRB,13-9,Main Event: Day 1
+799362,300575,SRB,13-8,Main Event: Day 1
+799362,all,SRB,2-0,Main Event: Day 1
+799357,300551,ENVY,13-6,Main Event: Day 1
+799357,300573,ENVY,13-5,Main Event: Day 1
+799357,all,ENVY,2-0,Main Event: Day 1
+799364,300577,FNC,13-5,Main Event: Day 2
+799364,300578,FNC,13-6,Main Event: Day 2
+799364,all,FNC,2-0,Main Event: Day 2
+799365,300580,YFP,13-5,Main Event: Day 2
+799365,300581,ENVY,18-16,Main Event: Day 2
+799365,300582,ENVY,13-5,Main Event: Day 2
+799365,all,ENVY,2-1,Main Event: Day 2
+799369,300592,SRB,13-6,Main Event: Day 2
+799369,300593,LOUD,14-12,Main Event: Day 2
+799369,300594,LOUD,13-5,Main Event: Day 2
+799369,all,LOUD,2-1,Main Event: Day 2
+799370,300595,SEN,13-3,Main Event: Day 2
+799370,300596,SEN,13-11,Main Event: Day 2
+799370,all,SEN,2-0,Main Event: Day 2
+799366,300583,FNC,13-5,Main Event: Day 2
+799366,300584,FNC,13-4,Main Event: Day 2
+799366,all,FNC,2-0,Main Event: Day 2
+799371,300598,LOUD,13-10,Main Event: Day 2
+799371,300599,LOUD,14-12,Main Event: Day 2
+799371,all,LOUD,2-0,Main Event: Day 2
+799372,300601,SEN,13-10,Main Event: Day 2
+799372,300602,SEN,13-10,Main Event: Day 2
+799372,all,SEN,2-0,Main Event: Day 2
+799367,300586,G2,13-10,Main Event: Day 2
+799367,300587,G2,13-11,Main Event: Day 2
+799367,all,G2,2-0,Main Event: Day 2
+799368,300589,YFP,19-17,Main Event: Day 2
+799368,300767,T1,14-12,Main Event: Day 2
+799368,300865,T1,13-7,Main Event: Day 2
+799368,all,T1,2-1,Main Event: Day 2
+799373,300604,ZETA,13-4,Main Event: Day 2
+799373,300605,100T,13-11,Main Event: Day 2
+799373,300606,ZETA,15-13,Main Event: Day 2
+799373,all,ZETA,2-1,Main Event: Day 2
+799375,300607,LOUD,13-9,Main Event: Quarterfinals
+799375,all,LOUD,1-0,Main Event: Quarterfinals
+799376,300610,G2,13-4,Main Event: Quarterfinals
+799376,all,G2,1-0,Main Event: Quarterfinals
+799377,300613,FNC,13-8,Main Event: Semifinals
+799377,300614,FNC,14-12,Main Event: Semifinals
+799377,all,FNC,2-0,Main Event: Semifinals
+799378,300616,SEN,13-10,Main Event: Semifinals
+799378,300617,G2,13-7,Main Event: Semifinals
+799378,300618,G2,13-3,Main Event: Semifinals
+799378,all,G2,2-1,Main Event: Semifinals
+799379,300619,FNC,13-11,Main Event: Grand Final
+799379,300620,FNC,13-7,Main Event: Grand Final
+799379,300621,FNC,14-12,Main Event: Grand Final
+799379,all,FNC,3-0,Main Event: Grand Final
+765833,285615,PXL,13-1,Phase 1: Round of 64
+765833,all,PXL,1-0,Phase 1: Round of 64
+765857,285639,MMM,13-6,Phase 1: Round of 64
+765857,all,MMM,1-0,Phase 1: Round of 64
+765875,285657,GS,13-10,Phase 1: Round of 32
+765875,all,GS,1-0,Phase 1: Round of 32
+765886,285668,GRG,13-5,Phase 1: Round of 16
+765886,all,GRG,1-0,Phase 1: Round of 16
+765887,285669,BLZ,13-4,Phase 1: Round of 16
+765887,all,BLZ,1-0,Phase 1: Round of 16
+765889,285671,koJI,13-10,Phase 1: Quarterfinals
+765889,all,koJI,1-0,Phase 1: Quarterfinals
+765891,285673,GRG,13-7,Phase 1: Quarterfinals
+765891,all,GRG,1-0,Phase 1: Quarterfinals
+765893,285675,CGN,13-10,Phase 1: Semifinals
+765893,all,CGN,1-0,Phase 1: Semifinals
+765894,285676,GRG,13-7,Phase 1: Semifinals
+765894,all,GRG,1-0,Phase 1: Semifinals
+765895,285677,CGN,13-11,Phase 1: Grand Final
+765895,all,CGN,1-0,Phase 1: Grand Final
+778507,287511,CGN,13-9,Phase 2: Group A
+778507,287512,CGN,13-4,Phase 2: Group A
+778507,all,CGN,2-0,Phase 2: Group A
+778508,287514,SGE,13-6,Phase 2: Group A
+778508,287547,SGE,13-1,Phase 2: Group A
+778508,all,SGE,2-0,Phase 2: Group A
+778513,287529,NVJ,13-8,Phase 2: Group B
+778513,287530,NVJ,13-2,Phase 2: Group B
+778513,all,NVJ,2-0,Phase 2: Group B
+778514,287532,EF,14-12,Phase 2: Group B
+778514,287533,EF,13-9,Phase 2: Group B
+778514,all,EF,2-0,Phase 2: Group B
+778509,287517,CGN,13-8,Phase 2: Group A
+778509,287519,CGN,13-11,Phase 2: Group A
+778509,287548,SGE,13-10,Phase 2: Group A
+778509,all,CGN,2-1,Phase 2: Group A
+778510,287520,JL,13-1,Phase 2: Group A
+778510,287521,JL,13-0,Phase 2: Group A
+778510,all,JL,2-0,Phase 2: Group A
+778515,287535,BLZ,13-5,Phase 2: Group B
+778515,287536,BLZ,13-8,Phase 2: Group B
+778515,all,BLZ,2-0,Phase 2: Group B
+778516,287538,EF,13-1,Phase 2: Group B
+778516,287539,EF,13-11,Phase 2: Group B
+778516,all,EF,2-0,Phase 2: Group B
+778512,287526,SGE,13-4,Phase 2: Group A
+778512,287527,JL,13-10,Phase 2: Group A
+778512,287528,SGE,13-11,Phase 2: Group A
+778512,all,SGE,2-1,Phase 2: Group A
+778511,287523,CGN,13-8,Phase 2: Group A
+778511,287524,CGN,13-4,Phase 2: Group A
+778511,all,CGN,2-0,Phase 2: Group A
+778517,287541,BLZ,13-7,Phase 2: Group B
+778517,287542,NVJ,13-4,Phase 2: Group B
+778517,287543,NVJ,13-7,Phase 2: Group B
+778517,all,NVJ,2-1,Phase 2: Group B
+778518,287544,EF,13-8,Phase 2: Group B
+778518,287545,EF,13-4,Phase 2: Group B
+778518,all,EF,2-0,Phase 2: Group B
+769161,285887,CGN,13-9,Phase 2: Semifinals
+769161,285888,CGN,13-8,Phase 2: Semifinals
+769161,all,CGN,2-0,Phase 2: Semifinals
+769162,285890,EF,13-8,Phase 2: Semifinals
+769162,285891,SGE,14-12,Phase 2: Semifinals
+769162,285892,SGE,13-8,Phase 2: Semifinals
+769162,all,SGE,2-1,Phase 2: Semifinals
+769163,285893,CGN,13-9,Phase 2: Grand Final
+769163,285894,CGN,13-10,Phase 2: Grand Final
+769163,all,CGN,2-0,Phase 2: Grand Final
+800255,300659,FUT,13-8,Phase 3: Quarterfinals
+800255,300660,FUT,13-6,Phase 3: Quarterfinals
+800255,all,FUT,2-0,Phase 3: Quarterfinals
+800254,300656,SGE,13-10,Phase 3: Quarterfinals
+800254,300657,SGE,13-7,Phase 3: Quarterfinals
+800254,all,SGE,2-0,Phase 3: Quarterfinals
+800252,300650,TL,14-12,Phase 3: Quarterfinals
+800252,300651,TL,13-11,Phase 3: Quarterfinals
+800252,all,TL,2-0,Phase 3: Quarterfinals
+800253,300653,M8,13-7,Phase 3: Quarterfinals
+800253,300654,M8,13-7,Phase 3: Quarterfinals
+800253,all,M8,2-0,Phase 3: Quarterfinals
+800257,300665,SGE,13-9,Phase 3: Semifinals
+800257,300666,SGE,13-4,Phase 3: Semifinals
+800257,all,SGE,2-0,Phase 3: Semifinals
+800256,300662,M8,13-8,Phase 3: Semifinals
+800256,300663,TL,13-8,Phase 3: Semifinals
+800256,300664,M8,13-11,Phase 3: Semifinals
+800256,all,M8,2-1,Phase 3: Semifinals
+800258,300668,M8,13-3,Phase 3: Grand Final
+800258,300669,SGE,13-7,Phase 3: Grand Final
+800258,300670,M8,13-8,Phase 3: Grand Final
+800258,300671,M8,13-4,Phase 3: Grand Final
+800258,all,M8,3-1,Phase 3: Grand Final
+797957,300376,LEV,13-8,Main Event: Round 1
+797957,all,LEV,1-0,Main Event: Round 1
+797958,300377,LEV,13-10,Main Event: Round 1
+797958,all,LEV,1-0,Main Event: Round 1
+797959,300378,AG,13-5,Main Event: Round 1
+797959,all,AG,1-0,Main Event: Round 1
+797960,300379,AG,16-14,Main Event: Round 1
+797960,all,AG,1-0,Main Event: Round 1
+797961,300380,LEV,13-3,Main Event: Round 1
+797961,all,LEV,1-0,Main Event: Round 1
+797962,300381,LEV,13-7,Main Event: Round 2
+797962,all,LEV,1-0,Main Event: Round 2
+797963,300382,AG,13-3,Main Event: Round 2
+797963,all,AG,1-0,Main Event: Round 2
+797964,300383,AG,13-7,Main Event: Round 2
+797964,all,AG,1-0,Main Event: Round 2
+797965,300384,GEN,13-11,Main Event: Round 2
+797965,all,GEN,1-0,Main Event: Round 2
+797966,300385,LEV,16-14,Main Event: Round 2
+797966,all,LEV,1-0,Main Event: Round 2
+797967,300386,VIT,13-7,Main Event: Round 3
+797967,all,VIT,1-0,Main Event: Round 3
+797968,300387,GEN,13-9,Main Event: Round 3
+797968,all,GEN,1-0,Main Event: Round 3
+797969,300388,JDG,13-9,Main Event: Round 3
+797969,all,JDG,1-0,Main Event: Round 3
+797970,300389,VIT,13-9,Main Event: Round 3
+797970,all,VIT,1-0,Main Event: Round 3
+797971,300390,VIT,13-5,Main Event: Round 3
+797971,all,VIT,1-0,Main Event: Round 3
+797972,300391,LEV,17-15,Main Event: Semifinals
+797972,300392,LEV,13-3,Main Event: Semifinals
+797972,300393,LEV,13-3,Main Event: Semifinals
+797972,all,LEV,3-0,Main Event: Semifinals
+797973,300396,VIT,13-1,Main Event: Semifinals
+797973,300397,AG,13-6,Main Event: Semifinals
+797973,300398,VIT,13-4,Main Event: Semifinals
+797973,300399,AG,13-6,Main Event: Semifinals
+797973,300400,AG,13-11,Main Event: Semifinals
+797973,all,AG,3-2,Main Event: Semifinals
+797974,300401,AG,13-11,Main Event: Grand Final
+797974,300402,AG,13-9,Main Event: Grand Final
+797974,300403,LEV,13-7,Main Event: Grand Final
+797974,300404,LEV,13-2,Main Event: Grand Final
+797974,300405,LEV,13-7,Main Event: Grand Final
+797974,all,LEV,3-2,Main Event: Grand Final
+797264,300019,FNC,13-7,Playoffs: Semifinals
+797264,300020,FNC,14-12,Playoffs: Semifinals
+797264,all,FNC,2-0,Playoffs: Semifinals
+797265,300022,BLG,13-4,Playoffs: Semifinals
+797265,300023,BLG,13-11,Playoffs: Semifinals
+797265,all,BLG,2-0,Playoffs: Semifinals
+797266,300025,BLG,13-4,Playoffs: Grand Final
+797266,300026,FNC,13-9,Playoffs: Grand Final
+797266,300027,BLG,14-12,Playoffs: Grand Final
+797266,300028,FNC,16-14,Playoffs: Grand Final
+797266,300029,FNC,13-8,Playoffs: Grand Final
+797266,all,FNC,3-2,Playoffs: Grand Final
+777944,287447,WOL,13-7,Week 1: Round of 12
+777944,287448,WOL,13-10,Week 1: Round of 12
+777944,all,WOL,2-0,Week 1: Round of 12
+777945,287450,AQ,13-9,Week 1: Round of 12
+777945,287451,AQ,14-12,Week 1: Round of 12
+777945,all,AQ,2-0,Week 1: Round of 12
+777942,287441,UR,13-7,Week 1: Round of 12
+777942,287442,UR,13-2,Week 1: Round of 12
+777942,all,UR,2-0,Week 1: Round of 12
+777943,287444,DRG,13-8,Week 1: Round of 12
+777943,287445,DRG,13-9,Week 1: Round of 12
+777943,all,DRG,2-0,Week 1: Round of 12
+777948,287459,KBG,13-7,Week 1: Quarterfinals
+777948,287460,KBG,13-8,Week 1: Quarterfinals
+777948,all,KBG,2-0,Week 1: Quarterfinals
+777949,287462,AQ,13-11,Week 1: Quarterfinals
+777949,287463,NOVA,13-5,Week 1: Quarterfinals
+777949,287464,NOVA,13-7,Week 1: Quarterfinals
+777949,all,NOVA,2-1,Week 1: Quarterfinals
+777946,287453,TEC,13-6,Week 1: Quarterfinals
+777946,287454,TEC,14-12,Week 1: Quarterfinals
+777946,all,TEC,2-0,Week 1: Quarterfinals
+777947,287456,DRG,18-16,Week 1: Quarterfinals
+777947,287457,FPX,13-8,Week 1: Quarterfinals
+777947,287458,DRG,13-10,Week 1: Quarterfinals
+777947,all,DRG,2-1,Week 1: Quarterfinals
+777951,287468,NOVA,13-7,Week 1: Semifinals
+777951,287469,NOVA,13-6,Week 1: Semifinals
+777951,all,NOVA,2-0,Week 1: Semifinals
+777950,287465,DRG,13-7,Week 1: Semifinals
+777950,287466,DRG,13-8,Week 1: Semifinals
+777950,all,DRG,2-0,Week 1: Semifinals
+777952,287471,DRG,13-8,Week 1: Grand Final
+777952,287472,DRG,13-3,Week 1: Grand Final
+777952,287473,DRG,13-9,Week 1: Grand Final
+777952,all,DRG,3-0,Week 1: Grand Final
+777956,287476,VLG,19-17,Week 2: Round of 12
+777956,287477,UR,13-11,Week 2: Round of 12
+777956,287478,UR,13-10,Week 2: Round of 12
+777956,all,UR,2-1,Week 2: Round of 12
+777957,287479,WSIG,13-7,Week 2: Round of 12
+777957,287480,WSIG,13-5,Week 2: Round of 12
+777957,all,WSIG,2-0,Week 2: Round of 12
+777958,287482,AT,13-3,Week 2: Round of 12
+777958,287483,AT,17-15,Week 2: Round of 12
+777958,all,AT,2-0,Week 2: Round of 12
+777959,287485,AQ,13-10,Week 2: Round of 12
+777959,287486,AQ,13-10,Week 2: Round of 12
+777959,all,AQ,2-0,Week 2: Round of 12
+777960,287488,UR,13-6,Week 2: Quarterfinals
+777960,287489,KBG,13-6,Week 2: Quarterfinals
+777960,287490,UR,13-7,Week 2: Quarterfinals
+777960,all,UR,2-1,Week 2: Quarterfinals
+777961,287491,TEC,13-10,Week 2: Quarterfinals
+777961,287492,WSIG,13-7,Week 2: Quarterfinals
+777961,287493,WSIG,13-7,Week 2: Quarterfinals
+777961,all,WSIG,2-1,Week 2: Quarterfinals
+777962,287494,AT,15-13,Week 2: Quarterfinals
+777962,287495,NOVA,13-11,Week 2: Quarterfinals
+777962,287496,NOVA,13-5,Week 2: Quarterfinals
+777962,all,NOVA,2-1,Week 2: Quarterfinals
+777963,287497,FPX,13-6,Week 2: Quarterfinals
+777963,287498,AQ,13-7,Week 2: Quarterfinals
+777963,287499,AQ,13-11,Week 2: Quarterfinals
+777963,all,AQ,2-1,Week 2: Quarterfinals
+777964,287500,UR,13-1,Week 2: Semifinals
+777964,287501,WSIG,13-8,Week 2: Semifinals
+777964,287502,UR,15-13,Week 2: Semifinals
+777964,all,UR,2-1,Week 2: Semifinals
+777965,287503,NOVA,13-10,Week 2: Semifinals
+777965,287504,NOVA,13-6,Week 2: Semifinals
+777965,all,NOVA,2-0,Week 2: Semifinals
+777966,287506,NOVA,13-5,Week 2: Grand Final
+777966,287507,NOVA,13-5,Week 2: Grand Final
+777966,287508,NOVA,13-6,Week 2: Grand Final
+777966,all,NOVA,3-0,Week 2: Grand Final
+795448,299294,MXG,13-11,Closed Qualifier: Round 1
+795448,all,MXG,1-0,Closed Qualifier: Round 1
+795452,299298,SAN,15-13,Closed Qualifier: Round 1
+795452,all,SAN,1-0,Closed Qualifier: Round 1
+795449,299295,UR,13-7,Closed Qualifier: Round 1
+795449,all,UR,1-0,Closed Qualifier: Round 1
+795454,299300,VLG,15-13,Closed Qualifier: Round 1
+795454,all,VLG,1-0,Closed Qualifier: Round 1
+795450,299296,DMY,15-13,Closed Qualifier: Round 1
+795450,all,DMY,1-0,Closed Qualifier: Round 1
+795451,299297,AQ,13-2,Closed Qualifier: Round 1
+795451,all,AQ,1-0,Closed Qualifier: Round 1
+795455,299301,AT,13-4,Closed Qualifier: Round 1
+795455,all,AT,1-0,Closed Qualifier: Round 1
+796756,299865,AQ,13-9,Closed Qualifier: Round 2 (1-0)
+796756,all,AQ,1-0,Closed Qualifier: Round 2 (1-0)
+796757,299866,WLH,13-5,Closed Qualifier: Round 2 (0-1)
+796757,all,WLH,1-0,Closed Qualifier: Round 2 (0-1)
+796758,299867,UR,13-11,Closed Qualifier: Round 2 (1-0)
+796758,all,UR,1-0,Closed Qualifier: Round 2 (1-0)
+796759,299868,FPX,13-3,Closed Qualifier: Round 2 (0-1)
+796759,all,FPX,1-0,Closed Qualifier: Round 2 (0-1)
+796760,299869,AT,13-10,Closed Qualifier: Round 2 (1-0)
+796760,all,AT,1-0,Closed Qualifier: Round 2 (1-0)
+796761,299870,ZOP,13-3,Closed Qualifier: Round 2 (0-1)
+796761,all,ZOP,1-0,Closed Qualifier: Round 2 (0-1)
+796763,299872,XXX,13-7,Closed Qualifier: Round 2 (0-1)
+796763,all,XXX,1-0,Closed Qualifier: Round 2 (0-1)
+796762,299871,VLG,13-5,Closed Qualifier: Round 2 (1-0)
+796762,all,VLG,1-0,Closed Qualifier: Round 2 (1-0)
+796767,299879,WLH,13-4,Closed Qualifier: Round 3 (1-1)
+796767,all,WLH,1-0,Closed Qualifier: Round 3 (1-1)
+796769,299885,YG,13-3,Closed Qualifier: Round 3 (1-1)
+796769,all,YG,1-0,Closed Qualifier: Round 3 (1-1)
+796768,299882,DMY,13-9,Closed Qualifier: Round 3 (1-1)
+796768,all,DMY,1-0,Closed Qualifier: Round 3 (1-1)
+796771,299891,NJB,13-10,Closed Qualifier: Round 3 (0-2)
+796771,all,NJB,1-0,Closed Qualifier: Round 3 (0-2)
+796765,299873,AQ,13-7,Closed Qualifier: Round 3 (2-0)
+796765,299874,AQ,13-8,Closed Qualifier: Round 3 (2-0)
+796765,all,AQ,2-0,Closed Qualifier: Round 3 (2-0)
+796772,299892,HVG,13-8,Closed Qualifier: Round 3 (0-2)
+796772,all,HVG,1-0,Closed Qualifier: Round 3 (0-2)
+796766,299876,AT,13-9,Closed Qualifier: Round 3 (2-0)
+796766,299877,UR,13-8,Closed Qualifier: Round 3 (2-0)
+796766,299878,AT,13-9,Closed Qualifier: Round 3 (2-0)
+796766,all,AT,2-1,Closed Qualifier: Round 3 (2-0)
+797335,300030,FPX,13-4,Closed Qualifier: Round 4 (2-1)
+797335,300031,FPX,13-1,Closed Qualifier: Round 4 (2-1)
+797335,all,FPX,2-0,Closed Qualifier: Round 4 (2-1)
+797336,300033,VLG,13-5,Closed Qualifier: Round 4 (2-1)
+797336,300034,VLG,13-3,Closed Qualifier: Round 4 (2-1)
+797336,all,VLG,2-0,Closed Qualifier: Round 4 (2-1)
+797337,300036,UR,13-8,Closed Qualifier: Round 4 (2-1)
+797337,300037,YG,13-11,Closed Qualifier: Round 4 (2-1)
+797337,300038,UR,16-14,Closed Qualifier: Round 4 (2-1)
+797337,all,UR,2-1,Closed Qualifier: Round 4 (2-1)
+797338,300039,NJB,14-12,Closed Qualifier: Round 4 (1-2)
+797338,all,NJB,1-0,Closed Qualifier: Round 4 (1-2)
+797340,300041,SAN,13-11,Closed Qualifier: Round 4 (1-2)
+797340,all,SAN,1-0,Closed Qualifier: Round 4 (1-2)
+797339,300040,MXG,13-8,Closed Qualifier: Round 4 (1-2)
+797339,all,MXG,1-0,Closed Qualifier: Round 4 (1-2)
+797343,300042,DMY,13-9,Closed Qualifier: Round 5
+797343,300043,DMY,13-11,Closed Qualifier: Round 5
+797343,all,DMY,2-0,Closed Qualifier: Round 5
+797344,300045,MXG,13-10,Closed Qualifier: Round 5
+797344,300046,YG,15-13,Closed Qualifier: Round 5
+797344,300047,MXG,13-11,Closed Qualifier: Round 5
+797344,all,MXG,2-1,Closed Qualifier: Round 5
+797345,300048,WLH,14-12,Closed Qualifier: Round 5
+797345,300049,SAN,13-9,Closed Qualifier: Round 5
+797345,300050,WLH,13-8,Closed Qualifier: Round 5
+797345,all,WLH,2-1,Closed Qualifier: Round 5
+797687,300257,VLG,13-9,Playoffs: Quarterfinals
+797687,300258,VLG,13-8,Playoffs: Quarterfinals
+797687,all,VLG,2-0,Playoffs: Quarterfinals
+797686,300254,AT,13-10,Playoffs: Quarterfinals
+797686,300255,AT,13-4,Playoffs: Quarterfinals
+797686,all,AT,2-0,Playoffs: Quarterfinals
+797684,300248,AQ,13-10,Playoffs: Quarterfinals
+797684,300249,AQ,13-8,Playoffs: Quarterfinals
+797684,all,AQ,2-0,Playoffs: Quarterfinals
+797685,300251,MXG,13-11,Playoffs: Quarterfinals
+797685,300252,UR,13-8,Playoffs: Quarterfinals
+797685,300253,UR,13-9,Playoffs: Quarterfinals
+797685,all,UR,2-1,Playoffs: Quarterfinals
+797688,300260,AQ,13-11,Playoffs: Semifinals
+797688,300261,AQ,13-9,Playoffs: Semifinals
+797688,all,AQ,2-0,Playoffs: Semifinals
+797689,300263,AT,13-11,Playoffs: Semifinals
+797689,300264,VLG,13-7,Playoffs: Semifinals
+797689,300265,AT,13-6,Playoffs: Semifinals
+797689,all,AT,2-1,Playoffs: Semifinals
+797690,300266,AQ,13-11,Playoffs: Grand Final
+797690,300267,AQ,13-5,Playoffs: Grand Final
+797690,300268,AQ,13-9,Playoffs: Grand Final
+797690,all,AQ,3-0,Playoffs: Grand Final
+799229,300534,NS,13-7,Main Event: Day 1
+799229,300535,RRQ,13-10,Main Event: Day 1
+799229,300536,RRQ,13-10,Main Event: Day 1
+799229,all,RRQ,2-1,Main Event: Day 1
+799230,300537,QTD,13-9,Main Event: Day 1
+799230,300538,GEN,13-5,Main Event: Day 1
+799230,300539,GEN,13-11,Main Event: Day 1
+799230,all,GEN,2-1,Main Event: Day 1
+799231,300540,GEN,13-10,Main Event: Day 2
+799231,300541,RRQ,14-12,Main Event: Day 2
+799231,300542,GEN,13-6,Main Event: Day 2
+799231,all,GEN,2-1,Main Event: Day 2
+799232,300543,NS,13-9,Main Event: Day 2
+799232,300544,NS,13-11,Main Event: Day 2
+799232,all,NS,2-0,Main Event: Day 2
+791679,296512,C9,13-2,Swiss Stage: Round 1 (0-0)
+791679,296513,C9,15-13,Swiss Stage: Round 1 (0-0)
+791679,all,C9,2-0,Swiss Stage: Round 1 (0-0)
+791680,296515,ENVY,14-12,Swiss Stage: Round 1 (0-0)
+791680,296516,ENVY,13-5,Swiss Stage: Round 1 (0-0)
+791680,all,ENVY,2-0,Swiss Stage: Round 1 (0-0)
+791681,296518,YFP,13-3,Swiss Stage: Round 1 (0-0)
+791681,296519,WC,13-11,Swiss Stage: Round 1 (0-0)
+791681,296520,YFP,17-15,Swiss Stage: Round 1 (0-0)
+791681,all,YFP,2-1,Swiss Stage: Round 1 (0-0)
+791682,296521,OAF,13-3,Swiss Stage: Round 1 (0-0)
+791682,296522,OAF,13-9,Swiss Stage: Round 1 (0-0)
+791682,all,OAF,2-0,Swiss Stage: Round 1 (0-0)
+791684,296528,SRB,13-5,Swiss Stage: Round 1 (0-0)
+791684,297345,SRB,13-8,Swiss Stage: Round 1 (0-0)
+791684,all,SRB,2-0,Swiss Stage: Round 1 (0-0)
+791686,296533,MU,13-9,Swiss Stage: Round 1 (0-0)
+791686,296534,MU,17-15,Swiss Stage: Round 1 (0-0)
+791686,all,MU,2-0,Swiss Stage: Round 1 (0-0)
+791683,296524,MC,13-10,Swiss Stage: Round 1 (0-0)
+791683,296525,FLY,13-9,Swiss Stage: Round 1 (0-0)
+791683,296526,FLY,13-9,Swiss Stage: Round 1 (0-0)
+791683,all,FLY,2-1,Swiss Stage: Round 1 (0-0)
+791685,296530,WU,13-10,Swiss Stage: Round 1 (0-0)
+791685,296531,WU,13-9,Swiss Stage: Round 1 (0-0)
+791685,all,WU,2-0,Swiss Stage: Round 1 (0-0)
+792903,297346,YFP,15-13,Swiss Stage: Round 2 (1-0)
+792903,297347,YFP,16-14,Swiss Stage: Round 2 (1-0)
+792903,all,YFP,2-0,Swiss Stage: Round 2 (1-0)
+792904,297349,ENVY,15-13,Swiss Stage: Round 2 (1-0)
+792904,297350,FLY,13-11,Swiss Stage: Round 2 (1-0)
+792904,297351,ENVY,13-1,Swiss Stage: Round 2 (1-0)
+792904,all,ENVY,2-1,Swiss Stage: Round 2 (1-0)
+792905,297352,YDG,13-9,Swiss Stage: Round 2 (0-1)
+792905,297353,WC,15-13,Swiss Stage: Round 2 (0-1)
+792905,297354,WC,13-8,Swiss Stage: Round 2 (0-1)
+792905,all,WC,2-1,Swiss Stage: Round 2 (0-1)
+792906,297355,QOR,13-3,Swiss Stage: Round 2 (0-1)
+792906,297356,SRG,13-9,Swiss Stage: Round 2 (0-1)
+792906,297357,QOR,13-4,Swiss Stage: Round 2 (0-1)
+792906,all,QOR,2-1,Swiss Stage: Round 2 (0-1)
+792910,297367,XORA,13-11,Swiss Stage: Round 2 (0-1)
+792910,297368,SAD,13-7,Swiss Stage: Round 2 (0-1)
+792910,297369,SAD,13-10,Swiss Stage: Round 2 (0-1)
+792910,all,SAD,2-1,Swiss Stage: Round 2 (0-1)
+792907,297358,OAF,13-8,Swiss Stage: Round 2 (1-0)
+792907,297359,SRB,13-10,Swiss Stage: Round 2 (1-0)
+792907,297360,SRB,13-2,Swiss Stage: Round 2 (1-0)
+792907,all,SRB,2-1,Swiss Stage: Round 2 (1-0)
+792908,297361,C9,14-12,Swiss Stage: Round 2 (1-0)
+792908,297362,C9,13-5,Swiss Stage: Round 2 (1-0)
+792908,all,C9,2-0,Swiss Stage: Round 2 (1-0)
+792909,297364,FAKE,14-12,Swiss Stage: Round 2 (0-1)
+792909,297365,FAKE,13-4,Swiss Stage: Round 2 (0-1)
+792909,all,FAKE,2-0,Swiss Stage: Round 2 (0-1)
+793333,297638,FAKE,13-11,Swiss Stage: Round 3 (1-1)
+793333,297639,FAKE,13-10,Swiss Stage: Round 3 (1-1)
+793333,all,FAKE,2-0,Swiss Stage: Round 3 (1-1)
+793334,297641,WC,13-11,Swiss Stage: Round 3 (1-1)
+793334,297642,WC,13-7,Swiss Stage: Round 3 (1-1)
+793334,all,WC,2-0,Swiss Stage: Round 3 (1-1)
+793336,297647,OAF,13-10,Swiss Stage: Round 3 (1-1)
+793336,297648,OAF,13-4,Swiss Stage: Round 3 (1-1)
+793336,all,OAF,2-0,Swiss Stage: Round 3 (1-1)
+793335,297644,QOR,13-11,Swiss Stage: Round 3 (1-1)
+793335,297645,QOR,13-4,Swiss Stage: Round 3 (1-1)
+793335,all,QOR,2-0,Swiss Stage: Round 3 (1-1)
+793735,298226,C9,17-15,Playoffs : Upper Quarterfinals
+793735,298227,C9,13-2,Playoffs : Upper Quarterfinals
+793735,all,C9,2-0,Playoffs : Upper Quarterfinals
+793736,298229,YFP,13-11,Playoffs : Upper Quarterfinals
+793736,298230,YFP,13-4,Playoffs : Upper Quarterfinals
+793736,all,YFP,2-0,Playoffs : Upper Quarterfinals
+793738,298235,FAKE,14-12,Playoffs : Upper Quarterfinals
+793738,298236,FAKE,15-13,Playoffs : Upper Quarterfinals
+793738,all,FAKE,2-0,Playoffs : Upper Quarterfinals
+793737,298232,WC,13-11,Playoffs : Upper Quarterfinals
+793737,298233,ENVY,13-7,Playoffs : Upper Quarterfinals
+793737,298234,ENVY,13-11,Playoffs : Upper Quarterfinals
+793737,all,ENVY,2-1,Playoffs : Upper Quarterfinals
+793739,298238,YFP,14-12,Playoffs : Upper Semifinals
+793739,298239,C9,13-5,Playoffs : Upper Semifinals
+793739,298240,YFP,13-9,Playoffs : Upper Semifinals
+793739,all,YFP,2-1,Playoffs : Upper Semifinals
+793743,298252,QOR,16-14,Playoffs : Lower Round 1
+793743,298253,OAF,13-8,Playoffs : Lower Round 1
+793743,298254,OAF,13-11,Playoffs : Lower Round 1
+793743,all,OAF,2-1,Playoffs : Lower Round 1
+793740,298241,ENVY,13-4,Playoffs : Upper Semifinals
+793740,298242,ENVY,13-3,Playoffs : Upper Semifinals
+793740,all,ENVY,2-0,Playoffs : Upper Semifinals
+793744,298255,SRB,13-8,Playoffs : Lower Round 1
+793744,298256,SRB,13-3,Playoffs : Lower Round 1
+793744,all,SRB,2-0,Playoffs : Lower Round 1
+793746,298261,SRB,13-3,Playoffs : Lower Round 2
+793746,298262,SRB,13-9,Playoffs : Lower Round 2
+793746,all,SRB,2-0,Playoffs : Lower Round 2
+793745,298258,OAF,13-7,Playoffs : Lower Round 2
+793745,298259,OAF,13-8,Playoffs : Lower Round 2
+793745,all,OAF,2-0,Playoffs : Lower Round 2
+793741,298244,ENVY,13-1,Playoffs : Upper Final
+793741,298245,YFP,13-6,Playoffs : Upper Final
+793741,298246,ENVY,14-12,Playoffs : Upper Final
+793741,300017,YFP,13-11,Playoffs : Upper Final
+793741,300018,YFP,13-5,Playoffs : Upper Final
+793741,all,YFP,3-2,Playoffs : Upper Final
+793747,298264,SRB,13-9,Playoffs : Lower Round 3
+793747,298265,SRB,13-9,Playoffs : Lower Round 3
+793747,all,SRB,2-0,Playoffs : Lower Round 3
+793748,298267,ENVY,13-4,Playoffs : Lower Final
+793748,298268,SRB,13-11,Playoffs : Lower Final
+793748,298269,ENVY,13-6,Playoffs : Lower Final
+793748,298270,SRB,13-7,Playoffs : Lower Final
+793748,298271,SRB,13-10,Playoffs : Lower Final
+793748,all,SRB,3-2,Playoffs : Lower Final
+793742,298247,SRB,17-15,Playoffs : Grand Final
+793742,298248,YFP,13-8,Playoffs : Grand Final
+793742,298249,SRB,13-8,Playoffs : Grand Final
+793742,298250,SRB,13-8,Playoffs : Grand Final
+793742,all,SRB,3-1,Playoffs : Grand Final
+791701,296557,FX,13-8,Swiss Stage: Round 1 (0-0)
+791701,296558,FX,13-7,Swiss Stage: Round 1 (0-0)
+791701,all,FX,2-0,Swiss Stage: Round 1 (0-0)
+791702,296560,2G,13-6,Swiss Stage: Round 1 (0-0)
+791702,296561,2G,13-2,Swiss Stage: Round 1 (0-0)
+791702,all,2G,2-0,Swiss Stage: Round 1 (0-0)
+791703,296563,ARRA,19-17,Swiss Stage: Round 1 (0-0)
+791703,296564,TSS,13-3,Swiss Stage: Round 1 (0-0)
+791703,296565,TSS,13-8,Swiss Stage: Round 1 (0-0)
+791703,all,TSS,2-1,Swiss Stage: Round 1 (0-0)
+791704,296566,SV,13-7,Swiss Stage: Round 1 (0-0)
+791704,296567,SV,15-13,Swiss Stage: Round 1 (0-0)
+791704,all,SV,2-0,Swiss Stage: Round 1 (0-0)
+791705,296569,ELV,13-6,Swiss Stage: Round 1 (0-0)
+791705,296570,ELV,13-2,Swiss Stage: Round 1 (0-0)
+791705,all,ELV,2-0,Swiss Stage: Round 1 (0-0)
+791706,296572,Mant,15-13,Swiss Stage: Round 1 (0-0)
+791706,296573,Mant,13-5,Swiss Stage: Round 1 (0-0)
+791706,all,Mant,2-0,Swiss Stage: Round 1 (0-0)
+791707,296575,BRA2002,13-9,Swiss Stage: Round 1 (0-0)
+791707,296576,TB3,13-11,Swiss Stage: Round 1 (0-0)
+791707,296577,BRA2002,13-7,Swiss Stage: Round 1 (0-0)
+791707,all,BRA2002,2-1,Swiss Stage: Round 1 (0-0)
+791708,296578,MFS,13-3,Swiss Stage: Round 1 (0-0)
+791708,296579,MFS,13-11,Swiss Stage: Round 1 (0-0)
+791708,all,MFS,2-0,Swiss Stage: Round 1 (0-0)
+792029,297068,2G,13-11,Swiss Stage: Round 2 (1-0)
+792029,297069,BRA2002,13-11,Swiss Stage: Round 2 (1-0)
+792029,297070,2G,13-11,Swiss Stage: Round 2 (1-0)
+792029,all,2G,2-1,Swiss Stage: Round 2 (1-0)
+792030,297071,ELV,13-8,Swiss Stage: Round 2 (1-0)
+792030,297072,TSS,13-7,Swiss Stage: Round 2 (1-0)
+792030,297073,TSS,13-6,Swiss Stage: Round 2 (1-0)
+792030,all,TSS,2-1,Swiss Stage: Round 2 (1-0)
+792031,297074,SV,13-9,Swiss Stage: Round 2 (1-0)
+792031,297075,SV,13-6,Swiss Stage: Round 2 (1-0)
+792031,all,SV,2-0,Swiss Stage: Round 2 (1-0)
+792032,297077,Mant,13-4,Swiss Stage: Round 2 (1-0)
+792032,297078,FX,13-9,Swiss Stage: Round 2 (1-0)
+792032,297079,FX,13-7,Swiss Stage: Round 2 (1-0)
+792032,all,FX,2-1,Swiss Stage: Round 2 (1-0)
+792033,297080,171,13-8,Swiss Stage: Round 2 (0-1)
+792033,297081,171,13-4,Swiss Stage: Round 2 (0-1)
+792033,all,171,2-0,Swiss Stage: Round 2 (0-1)
+792034,297083,PDC,13-9,Swiss Stage: Round 2 (0-1)
+792034,297084,ARRA,13-11,Swiss Stage: Round 2 (0-1)
+792034,297085,ARRA,13-11,Swiss Stage: Round 2 (0-1)
+792034,all,ARRA,2-1,Swiss Stage: Round 2 (0-1)
+792036,297089,ARS,13-2,Swiss Stage: Round 2 (0-1)
+792036,297090,ARS,13-10,Swiss Stage: Round 2 (0-1)
+792036,all,ARS,2-0,Swiss Stage: Round 2 (0-1)
+792035,297086,GANG,13-7,Swiss Stage: Round 2 (0-1)
+792035,297087,NXT,13-11,Swiss Stage: Round 2 (0-1)
+792035,297088,NXT,13-11,Swiss Stage: Round 2 (0-1)
+792035,all,NXT,2-1,Swiss Stage: Round 2 (0-1)
+792038,297108,NXT,13-4,Swiss Stage: Round 3 (1-1)
+792038,297109,Mant,13-5,Swiss Stage: Round 3 (1-1)
+792038,297110,NXT,13-10,Swiss Stage: Round 3 (1-1)
+792038,all,NXT,2-1,Swiss Stage: Round 3 (1-1)
+792039,297113,ARS,13-10,Swiss Stage: Round 3 (1-1)
+792039,297114,ELV,13-8,Swiss Stage: Round 3 (1-1)
+792039,297115,ELV,13-6,Swiss Stage: Round 3 (1-1)
+792039,all,ELV,2-1,Swiss Stage: Round 3 (1-1)
+792040,297118,BRA2002,15-13,Swiss Stage: Round 3 (1-1)
+792040,297119,BRA2002,13-3,Swiss Stage: Round 3 (1-1)
+792040,all,BRA2002,2-0,Swiss Stage: Round 3 (1-1)
+792041,297123,MFS,13-8,Swiss Stage: Round 3 (1-1)
+792041,297124,MFS,13-10,Swiss Stage: Round 3 (1-1)
+792041,all,MFS,2-0,Swiss Stage: Round 3 (1-1)
+792042,297128,NXT,13-9,Playoffs: Upper Quarterfinals
+792042,297129,SV,13-5,Playoffs: Upper Quarterfinals
+792042,297130,NXT,13-4,Playoffs: Upper Quarterfinals
+792042,all,NXT,2-1,Playoffs: Upper Quarterfinals
+792043,297131,ELV,13-8,Playoffs: Upper Quarterfinals
+792043,297132,ELV,13-7,Playoffs: Upper Quarterfinals
+792043,all,ELV,2-0,Playoffs: Upper Quarterfinals
+792044,297134,BRA2002,13-11,Playoffs: Upper Quarterfinals
+792044,297135,TSS,13-2,Playoffs: Upper Quarterfinals
+792044,297136,TSS,13-5,Playoffs: Upper Quarterfinals
+792044,all,TSS,2-1,Playoffs: Upper Quarterfinals
+792045,297137,2G,13-4,Playoffs: Upper Quarterfinals
+792045,297138,2G,13-7,Playoffs: Upper Quarterfinals
+792045,all,2G,2-0,Playoffs: Upper Quarterfinals
+792046,297140,FX,13-10,Playoffs: Lower Round 1
+792046,297141,SV,13-11,Playoffs: Lower Round 1
+792046,297142,FX,13-6,Playoffs: Lower Round 1
+792046,all,FX,2-1,Playoffs: Lower Round 1
+792047,297143,MFS,13-6,Playoffs: Lower Round 1
+792047,299350,MFS,16-14,Playoffs: Lower Round 1
+792047,all,MFS,2-0,Playoffs: Lower Round 1
+792048,297146,ELV,16-14,Playoffs: Upper Semifinals
+792048,297147,ELV,13-6,Playoffs: Upper Semifinals
+792048,all,ELV,2-0,Playoffs: Upper Semifinals
+792049,297149,2G,13-8,Playoffs: Upper Semifinals
+792049,297150,2G,13-10,Playoffs: Upper Semifinals
+792049,all,2G,2-0,Playoffs: Upper Semifinals
+792050,297152,TSS,13-2,Playoffs: Lower Round 2
+792050,297153,TSS,13-7,Playoffs: Lower Round 2
+792050,all,TSS,2-0,Playoffs: Lower Round 2
+792051,297155,MFS,13-4,Playoffs: Lower Round 2
+792051,297156,NXT,13-5,Playoffs: Lower Round 2
+792051,297157,MFS,14-12,Playoffs: Lower Round 2
+792051,all,MFS,2-1,Playoffs: Lower Round 2
+792052,297158,ELV,15-13,Playoffs: Upper Final
+792052,297159,2G,14-12,Playoffs: Upper Final
+792052,297160,2G,13-5,Playoffs: Upper Final
+792052,all,2G,2-1,Playoffs: Upper Final
+792053,297161,MFS,17-15,Playoffs: Lower Round 3
+792053,297162,MFS,13-11,Playoffs: Lower Round 3
+792053,all,MFS,2-0,Playoffs: Lower Round 3
+792054,297164,ELV,15-13,Playoffs: Lower Final
+792054,297165,ELV,13-9,Playoffs: Lower Final
+792054,297166,MFS,13-6,Playoffs: Lower Final
+792054,297167,MFS,13-11,Playoffs: Lower Final
+792054,297168,ELV,13-8,Playoffs: Lower Final
+792054,all,ELV,3-2,Playoffs: Lower Final
+792055,297169,ELV,13-11,Playoffs: Grand Final
+792055,297170,2G,13-2,Playoffs: Grand Final
+792055,297171,2G,13-6,Playoffs: Grand Final
+792055,297172,2G,13-5,Playoffs: Grand Final
+792055,all,2G,3-1,Playoffs: Grand Final
+792186,297219,LEON,13-7,Swiss Stage: Round 1 (0-0)
+792186,297220,LEON,13-8,Swiss Stage: Round 1 (0-0)
+792186,all,LEON,2-0,Swiss Stage: Round 1 (0-0)
+792187,297222,FUE,18-16,Swiss Stage: Round 1 (0-0)
+792187,297223,CHV,14-12,Swiss Stage: Round 1 (0-0)
+792187,297224,FUE,13-10,Swiss Stage: Round 1 (0-0)
+792187,all,FUE,2-1,Swiss Stage: Round 1 (0-0)
+792188,297225,505,13-11,Swiss Stage: Round 1 (0-0)
+792188,297226,505,13-8,Swiss Stage: Round 1 (0-0)
+792188,all,505,2-0,Swiss Stage: Round 1 (0-0)
+792189,297228,BBB,13-7,Swiss Stage: Round 1 (0-0)
+792189,297229,BBB,13-10,Swiss Stage: Round 1 (0-0)
+792189,all,BBB,2-0,Swiss Stage: Round 1 (0-0)
+793236,297626,LEON,13-7,Swiss Stage: Round 2 (1-0)
+793236,297627,LEON,13-6,Swiss Stage: Round 2 (1-0)
+793236,all,LEON,2-0,Swiss Stage: Round 2 (1-0)
+793237,297629,FUE,13-9,Swiss Stage: Round 2 (1-0)
+793237,297630,FUE,13-10,Swiss Stage: Round 2 (1-0)
+793237,all,FUE,2-0,Swiss Stage: Round 2 (1-0)
+793238,297632,CHV,13-5,Swiss Stage: Round 2 (0-1)
+793238,297633,CHV,13-5,Swiss Stage: Round 2 (0-1)
+793238,all,CHV,2-0,Swiss Stage: Round 2 (0-1)
+793239,297635,STA,13-4,Swiss Stage: Round 2 (0-1)
+793239,297636,SQR,13-8,Swiss Stage: Round 2 (0-1)
+793239,297637,STA,13-8,Swiss Stage: Round 2 (0-1)
+793239,all,STA,2-1,Swiss Stage: Round 2 (0-1)
+793767,298272,CHV,13-5,Swiss Stage: Round 3 (1-1)
+793767,298273,CHV,13-5,Swiss Stage: Round 3 (1-1)
+793767,all,CHV,2-0,Swiss Stage: Round 3 (1-1)
+793768,298276,BBB,13-7,Swiss Stage: Round 3 (1-1)
+793768,298277,BBB,13-2,Swiss Stage: Round 3 (1-1)
+793768,298506,STA,13-6,Swiss Stage: Round 3 (1-1)
+793768,all,BBB,2-1,Swiss Stage: Round 3 (1-1)
+794180,298507,BBB,13-4,Playoffs: Upper Semifinals
+794180,298508,LEON,13-8,Playoffs: Upper Semifinals
+794180,298509,LEON,13-11,Playoffs: Upper Semifinals
+794180,all,LEON,2-1,Playoffs: Upper Semifinals
+794181,298510,FUE,13-7,Playoffs: Upper Semifinals
+794181,298511,FUE,13-9,Playoffs: Upper Semifinals
+794181,all,FUE,2-0,Playoffs: Upper Semifinals
+794184,298521,BBB,13-6,Playoffs: Lower Round 1
+794184,298522,BBB,13-8,Playoffs: Lower Round 1
+794184,all,BBB,2-0,Playoffs: Lower Round 1
+794182,298513,LEON,13-3,Playoffs: Upper Final
+794182,298514,LEON,13-8,Playoffs: Upper Final
+794182,all,LEON,2-0,Playoffs: Upper Final
+794185,298524,FUE,13-7,Playoffs: Lower Final
+794185,298525,BBB,14-12,Playoffs: Lower Final
+794185,298526,FUE,13-9,Playoffs: Lower Final
+794185,298527,FUE,13-5,Playoffs: Lower Final
+794185,all,FUE,3-1,Playoffs: Lower Final
+794183,298516,LEON,13-5,Playoffs: Grand Final
+794183,298517,LEON,13-2,Playoffs: Grand Final
+794183,298518,LEON,13-4,Playoffs: Grand Final
+794183,all,LEON,3-0,Playoffs: Grand Final
+792190,297231,ARG.,13-8,Swiss Stage: Round 1 (0-0)
+792190,297232,ARG.,13-0,Swiss Stage: Round 1 (0-0)
+792190,all,ARG.,2-0,Swiss Stage: Round 1 (0-0)
+792191,297234,UW,13-7,Swiss Stage: Round 1 (0-0)
+792191,297235,UW,13-4,Swiss Stage: Round 1 (0-0)
+792191,all,UW,2-0,Swiss Stage: Round 1 (0-0)
+792192,297237,9ZG,14-12,Swiss Stage: Round 1 (0-0)
+792192,297238,EL L,13-9,Swiss Stage: Round 1 (0-0)
+792192,297239,EL L,13-6,Swiss Stage: Round 1 (0-0)
+792192,all,EL L,2-1,Swiss Stage: Round 1 (0-0)
+792193,297240,TRAM,13-11,Swiss Stage: Round 1 (0-0)
+792193,297241,TRAM,14-12,Swiss Stage: Round 1 (0-0)
+792193,all,TRAM,2-0,Swiss Stage: Round 1 (0-0)
+793563,298154,UW,13-8,Swiss Stage: Round 2 (1-0)
+793563,298155,ARG.,13-10,Swiss Stage: Round 2 (1-0)
+793563,298156,UW,13-9,Swiss Stage: Round 2 (1-0)
+793563,all,UW,2-1,Swiss Stage: Round 2 (1-0)
+793564,298157,EL L,13-5,Swiss Stage: Round 2 (1-0)
+793564,298158,EL L,13-4,Swiss Stage: Round 2 (1-0)
+793564,all,EL L,2-0,Swiss Stage: Round 2 (1-0)
+793565,298160,9ZG,13-10,Swiss Stage: Round 2 (0-1)
+793565,298161,9ZG,13-3,Swiss Stage: Round 2 (0-1)
+793565,all,9ZG,2-0,Swiss Stage: Round 2 (0-1)
+793566,298163,frac,13-5,Swiss Stage: Round 2 (0-1)
+793566,298164,frac,13-2,Swiss Stage: Round 2 (0-1)
+793566,all,frac,2-0,Swiss Stage: Round 2 (0-1)
+793991,298431,9ZG,13-4,Swiss Stage: Round 3 (1-1)
+793991,298432,9ZG,13-10,Swiss Stage: Round 3 (1-1)
+793991,all,9ZG,2-0,Swiss Stage: Round 3 (1-1)
+793992,298434,ARG.,13-10,Swiss Stage: Round 3 (1-1)
+793992,298435,ARG.,13-1,Swiss Stage: Round 3 (1-1)
+793992,all,ARG.,2-0,Swiss Stage: Round 3 (1-1)
+794841,298898,9ZG,14-12,Playoffs: Upper Semifinals
+794841,298899,9ZG,13-9,Playoffs: Upper Semifinals
+794841,all,9ZG,2-0,Playoffs: Upper Semifinals
+794842,298901,UW,13-8,Playoffs: Upper Semifinals
+794842,298902,ARG.,13-10,Playoffs: Upper Semifinals
+794842,298903,UW,14-12,Playoffs: Upper Semifinals
+794842,all,UW,2-1,Playoffs: Upper Semifinals
+794845,298912,EL L,13-4,Playoffs: Lower Round 1
+794845,298913,EL L,13-9,Playoffs: Lower Round 1
+794845,all,EL L,2-0,Playoffs: Lower Round 1
+794843,298904,9ZG,13-11,Playoffs: Upper Final
+794843,298905,9ZG,13-9,Playoffs: Upper Final
+794843,all,9ZG,2-0,Playoffs: Upper Final
+794846,298915,EL L,13-2,Playoffs: Lower Final
+794846,298916,EL L,15-13,Playoffs: Lower Final
+794846,298917,EL L,13-8,Playoffs: Lower Final
+794846,all,EL L,3-0,Playoffs: Lower Final
+794844,298907,9ZG,13-6,Playoffs: Grand Final
+794844,298908,EL L,13-9,Playoffs: Grand Final
+794844,298909,9ZG,16-14,Playoffs: Grand Final
+794844,298910,9ZG,13-6,Playoffs: Grand Final
+794844,all,9ZG,3-1,Playoffs: Grand Final
+798650,300493,9ZG,16-14,Final: Grand Final
+798650,300494,9ZG,13-5,Final: Grand Final
+798650,300495,9ZG,13-7,Final: Grand Final
+798650,all,9ZG,3-0,Final: Grand Final
+799041,300519,ELV,14-12,Main Event: Round Robin
+799041,300520,YFP,13-7,Main Event: Round Robin
+799041,300521,YFP,13-10,Main Event: Round Robin
+799041,all,YFP,2-1,Main Event: Round Robin
+799042,300522,LEON,13-7,Main Event: Round Robin
+799042,300523,YFP,13-10,Main Event: Round Robin
+799042,300524,YFP,13-4,Main Event: Round Robin
+799042,all,YFP,2-1,Main Event: Round Robin
+799043,300525,LEON,13-10,Main Event: Round Robin
+799043,300526,LEON,13-8,Main Event: Round Robin
+799043,all,LEON,2-0,Main Event: Round Robin
+799044,300528,YFP,13-9,Main Event: Grand Final
+799044,300529,LEON,13-6,Main Event: Grand Final
+799044,300530,YFP,13-11,Main Event: Grand Final
+799044,300531,YFP,13-5,Main Event: Grand Final
+799044,all,YFP,3-1,Main Event: Grand Final
+794016,298460,UCAM,13-8,Swiss Stage: Round 1 (0-0)
+794016,298461,CGN,13-9,Swiss Stage: Round 1 (0-0)
+794016,298462,UCAM,13-6,Swiss Stage: Round 1 (0-0)
+794016,all,UCAM,2-1,Swiss Stage: Round 1 (0-0)
+794017,298463,AURA,13-9,Swiss Stage: Round 1 (0-0)
+794017,298464,NVJ,13-6,Swiss Stage: Round 1 (0-0)
+794017,298465,NVJ,13-5,Swiss Stage: Round 1 (0-0)
+794017,all,NVJ,2-1,Swiss Stage: Round 1 (0-0)
+794018,298466,BAR,13-7,Swiss Stage: Round 1 (0-0)
+794018,298467,BAR,13-6,Swiss Stage: Round 1 (0-0)
+794018,all,BAR,2-0,Swiss Stage: Round 1 (0-0)
+794019,298469,GX,13-10,Swiss Stage: Round 1 (0-0)
+794019,298470,GX,13-9,Swiss Stage: Round 1 (0-0)
+794019,all,GX,2-0,Swiss Stage: Round 1 (0-0)
+794020,298472,SGE,13-9,Swiss Stage: Round 1 (0-0)
+794020,298473,F9,14-12,Swiss Stage: Round 1 (0-0)
+794020,298474,SGE,13-4,Swiss Stage: Round 1 (0-0)
+794020,all,SGE,2-1,Swiss Stage: Round 1 (0-0)
+794021,298475,EP,13-8,Swiss Stage: Round 1 (0-0)
+794021,298476,EP,13-2,Swiss Stage: Round 1 (0-0)
+794021,all,EP,2-0,Swiss Stage: Round 1 (0-0)
+794022,298478,MIR,13-8,Swiss Stage: Round 1 (0-0)
+794022,298479,MSA,15-13,Swiss Stage: Round 1 (0-0)
+794022,298480,MSA,16-14,Swiss Stage: Round 1 (0-0)
+794022,all,MSA,2-1,Swiss Stage: Round 1 (0-0)
+794023,298481,JL,13-11,Swiss Stage: Round 1 (0-0)
+794023,298482,JL,13-9,Swiss Stage: Round 1 (0-0)
+794023,all,JL,2-0,Swiss Stage: Round 1 (0-0)
+794454,298591,EP,15-13,Swiss Stage: Round 2 (1-0)
+794454,298592,UCAM,13-9,Swiss Stage: Round 2 (1-0)
+794454,298593,UCAM,13-10,Swiss Stage: Round 2 (1-0)
+794454,all,UCAM,2-1,Swiss Stage: Round 2 (1-0)
+794455,298594,NVJ,13-8,Swiss Stage: Round 2 (1-0)
+794455,298595,BAR,13-6,Swiss Stage: Round 2 (1-0)
+794455,298596,NVJ,13-6,Swiss Stage: Round 2 (1-0)
+794455,all,NVJ,2-1,Swiss Stage: Round 2 (1-0)
+794458,298603,CGN,13-8,Swiss Stage: Round 2 (0-1)
+794458,298604,CGN,13-0,Swiss Stage: Round 2 (0-1)
+794458,all,CGN,2-0,Swiss Stage: Round 2 (0-1)
+794459,298606,F9,13-10,Swiss Stage: Round 2 (0-1)
+794459,298607,F9,13-6,Swiss Stage: Round 2 (0-1)
+794459,all,F9,2-0,Swiss Stage: Round 2 (0-1)
+794456,298597,SGE,13-9,Swiss Stage: Round 2 (1-0)
+794456,298598,SGE,13-6,Swiss Stage: Round 2 (1-0)
+794456,all,SGE,2-0,Swiss Stage: Round 2 (1-0)
+794460,298609,AURA,13-9,Swiss Stage: Round 2 (0-1)
+794460,298610,WIP,13-8,Swiss Stage: Round 2 (0-1)
+794460,298611,WIP,14-12,Swiss Stage: Round 2 (0-1)
+794460,all,WIP,2-1,Swiss Stage: Round 2 (0-1)
+794457,298600,JL,13-4,Swiss Stage: Round 2 (1-0)
+794457,298601,JL,13-6,Swiss Stage: Round 2 (1-0)
+794457,all,JL,2-0,Swiss Stage: Round 2 (1-0)
+794461,298612,MIR,13-5,Swiss Stage: Round 2 (0-1)
+794461,298613,MIR,13-6,Swiss Stage: Round 2 (0-1)
+794461,all,MIR,2-0,Swiss Stage: Round 2 (0-1)
+794998,298979,EP,13-10,Swiss Stage: Round 3 (1-1)
+794998,298980,CGN,13-8,Swiss Stage: Round 3 (1-1)
+794998,298981,CGN,13-10,Swiss Stage: Round 3 (1-1)
+794998,all,CGN,2-1,Swiss Stage: Round 3 (1-1)
+794999,298982,F9,13-11,Swiss Stage: Round 3 (1-1)
+794999,298983,MIR,13-5,Swiss Stage: Round 3 (1-1)
+794999,298984,F9,13-4,Swiss Stage: Round 3 (1-1)
+794999,all,F9,2-1,Swiss Stage: Round 3 (1-1)
+795000,298985,MDR,16-14,Swiss Stage: Round 3 (0-2)
+795000,298986,AURA,13-9,Swiss Stage: Round 3 (0-2)
+795000,298987,MDR,14-12,Swiss Stage: Round 3 (0-2)
+795000,all,MDR,2-1,Swiss Stage: Round 3 (0-2)
+795003,298994,SGE,13-4,Swiss Stage: Round 3 (2-0)
+795003,298995,SGE,13-3,Swiss Stage: Round 3 (2-0)
+795003,all,SGE,2-0,Swiss Stage: Round 3 (2-0)
+795001,298988,PXL,13-6,Swiss Stage: Round 3 (0-2)
+795001,298989,PXL,13-5,Swiss Stage: Round 3 (0-2)
+795001,all,PXL,2-0,Swiss Stage: Round 3 (0-2)
+794997,298976,GX,13-5,Swiss Stage: Round 3 (1-1)
+794997,298977,WIP,13-7,Swiss Stage: Round 3 (1-1)
+794997,298978,WIP,13-8,Swiss Stage: Round 3 (1-1)
+794997,all,WIP,2-1,Swiss Stage: Round 3 (1-1)
+794996,298973,BAR,14-12,Swiss Stage: Round 3 (1-1)
+794996,298974,MSA,14-12,Swiss Stage: Round 3 (1-1)
+794996,298975,BAR,13-5,Swiss Stage: Round 3 (1-1)
+794996,all,BAR,2-1,Swiss Stage: Round 3 (1-1)
+795002,298991,NVJ,13-6,Swiss Stage: Round 3 (2-0)
+795002,298992,JL,13-7,Swiss Stage: Round 3 (2-0)
+795002,298993,NVJ,13-7,Swiss Stage: Round 3 (2-0)
+795002,all,NVJ,2-1,Swiss Stage: Round 3 (2-0)
+795388,299231,CGN,13-9,Swiss Stage: Round 4 (2-1)
+795388,299232,CGN,13-6,Swiss Stage: Round 4 (2-1)
+795388,all,CGN,2-0,Swiss Stage: Round 4 (2-1)
+795389,299234,BAR,13-11,Swiss Stage: Round 4 (2-1)
+795389,299235,BAR,13-4,Swiss Stage: Round 4 (2-1)
+795389,all,BAR,2-0,Swiss Stage: Round 4 (2-1)
+795390,299237,WIP,13-7,Swiss Stage: Round 4 (2-1)
+795390,299238,UCAM,13-8,Swiss Stage: Round 4 (2-1)
+795390,299239,UCAM,13-10,Swiss Stage: Round 4 (2-1)
+795390,all,UCAM,2-1,Swiss Stage: Round 4 (2-1)
+795391,299240,PXL,13-3,Swiss Stage: Round 4 (1-2)
+795391,299241,MIR,13-4,Swiss Stage: Round 4 (1-2)
+795391,299242,MIR,13-9,Swiss Stage: Round 4 (1-2)
+795391,all,MIR,2-1,Swiss Stage: Round 4 (1-2)
+795392,299243,EP,13-8,Swiss Stage: Round 4 (1-2)
+795392,299244,GX,13-9,Swiss Stage: Round 4 (1-2)
+795392,299245,EP,13-11,Swiss Stage: Round 4 (1-2)
+795392,all,EP,2-1,Swiss Stage: Round 4 (1-2)
+795393,299246,MDR,13-3,Swiss Stage: Round 4 (1-2)
+795393,299247,MDR,13-11,Swiss Stage: Round 4 (1-2)
+795393,all,MDR,2-0,Swiss Stage: Round 4 (1-2)
+795584,299342,MDR,13-11,Swiss Stage: Round 5 (2-2)
+795584,299343,MDR,13-6,Swiss Stage: Round 5 (2-2)
+795584,299399,EP,13-11,Swiss Stage: Round 5 (2-2)
+795584,all,MDR,2-1,Swiss Stage: Round 5 (2-2)
+795586,299347,F9,14-12,Swiss Stage: Round 5 (2-2)
+795586,299348,F9,13-10,Swiss Stage: Round 5 (2-2)
+795586,all,F9,2-0,Swiss Stage: Round 5 (2-2)
+795585,299344,MIR,13-11,Swiss Stage: Round 5 (2-2)
+795585,299345,MIR,13-2,Swiss Stage: Round 5 (2-2)
+795585,all,MIR,2-0,Swiss Stage: Round 5 (2-2)
+795817,299400,MDR,13-11,Playoffs: Semifinals (A)
+795817,299401,MDR,13-10,Playoffs: Semifinals (A)
+795817,all,MDR,2-0,Playoffs: Semifinals (A)
+795821,299411,F9,13-11,Playoffs: Semifinals (B)
+795821,299412,NVJ,13-10,Playoffs: Semifinals (B)
+795821,299413,F9,13-2,Playoffs: Semifinals (B)
+795821,all,F9,2-1,Playoffs: Semifinals (B)
+795822,299414,BAR,13-11,Playoffs: Semifinals (B)
+795822,300016,BAR,13-8,Playoffs: Semifinals (B)
+795822,all,BAR,2-0,Playoffs: Semifinals (B)
+795818,299403,CGN,14-12,Playoffs: Semifinals (A)
+795818,299404,CGN,13-6,Playoffs: Semifinals (A)
+795818,all,CGN,2-0,Playoffs: Semifinals (A)
+795823,299418,BAR,13-7,Playoffs: Grand Final (B)
+795823,299419,BAR,13-7,Playoffs: Grand Final (B)
+795823,300052,BAR,13-4,Playoffs: Grand Final (B)
+795823,all,BAR,3-0,Playoffs: Grand Final (B)
+795819,299406,CGN,13-7,Playoffs: Grand Final (A)
+795819,299407,CGN,13-10,Playoffs: Grand Final (A)
+795819,299408,MDR,13-7,Playoffs: Grand Final (A)
+795819,299409,MDR,13-9,Playoffs: Grand Final (A)
+795819,300375,MDR,13-8,Playoffs: Grand Final (A)
+795819,all,MDR,3-2,Playoffs: Grand Final (A)
+788468,292045,TRT,13-4,Qualifier #1: Round of 128
+788468,292046,TRT,13-4,Qualifier #1: Round of 128
+788468,all,TRT,2-0,Qualifier #1: Round of 128
+788529,292228,Bost,14-12,Qualifier #1: Round of 16
+788529,292229,Bost,13-10,Qualifier #1: Round of 16
+788529,all,Bost,2-0,Qualifier #1: Round of 16
+788534,292243,GS,13-10,Qualifier #1: Round of 8
+788534,292244,GS,13-3,Qualifier #1: Round of 8
+788534,all,GS,2-0,Qualifier #1: Round of 8
+788537,292252,TRT,13-5,Qualifier #1: Round of 4
+788537,292253,TRT,13-9,Qualifier #1: Round of 4
+788537,all,TRT,2-0,Qualifier #1: Round of 4
+788539,292255,MISA,13-7,Qualifier #1: Seed Decider
+788539,292256,TRT,15-13,Qualifier #1: Seed Decider
+788539,292257,TRT,15-13,Qualifier #1: Seed Decider
+788539,all,TRT,2-1,Qualifier #1: Seed Decider
+791825,296917,GS,13-8,Qualifier #2: Round of 16
+791825,296918,GS,13-8,Qualifier #2: Round of 16
+791825,all,GS,2-0,Qualifier #2: Round of 16
+791833,296941,GS,13-5,Qualifier #2: Round of 8
+791833,296942,GS,13-11,Qualifier #2: Round of 8
+791833,all,GS,2-0,Qualifier #2: Round of 8
+791841,296959,GS,13-8,Qualifier #2: Seed Decider
+791841,296960,GS,13-2,Qualifier #2: Seed Decider
+791841,all,GS,2-0,Qualifier #2: Seed Decider
+793633,298180,EF,13-8,Playoffs: Opening (A)
+793633,298181,EF,13-7,Playoffs: Opening (A)
+793633,all,EF,2-0,Playoffs: Opening (A)
+793634,298183,TRT,13-9,Playoffs: Opening (A)
+793634,298184,TRT,13-4,Playoffs: Opening (A)
+793634,all,TRT,2-0,Playoffs: Opening (A)
+793638,298195,PCF,13-10,Playoffs: Opening (B)
+793638,298196,PCF,13-5,Playoffs: Opening (B)
+793638,all,PCF,2-0,Playoffs: Opening (B)
+793639,298198,BJK,13-8,Playoffs: Opening (B)
+793639,298199,GS,13-11,Playoffs: Opening (B)
+793639,298200,GS,13-3,Playoffs: Opening (B)
+793639,all,GS,2-1,Playoffs: Opening (B)
+793635,298186,EF,15-13,Playoffs: Winner's (A)
+793635,298187,EF,13-5,Playoffs: Winner's (A)
+793635,all,EF,2-0,Playoffs: Winner's (A)
+793640,298201,GS,13-6,Playoffs: Winner's (B)
+793640,298202,GS,14-12,Playoffs: Winner's (B)
+793640,all,GS,2-0,Playoffs: Winner's (B)
+793636,298189,MISA,13-7,Playoffs: Elimination (A)
+793636,298190,FF,13-8,Playoffs: Elimination (A)
+793636,298191,FF,13-9,Playoffs: Elimination (A)
+793636,all,FF,2-1,Playoffs: Elimination (A)
+793641,298204,BJK,13-5,Playoffs: Elimination (B)
+793641,298205,BJK,13-4,Playoffs: Elimination (B)
+793641,all,BJK,2-0,Playoffs: Elimination (B)
+793637,298192,TRT,13-6,Playoffs: Decider (A)
+793637,298193,FF,13-6,Playoffs: Decider (A)
+793637,298194,FF,13-5,Playoffs: Decider (A)
+793637,all,FF,2-1,Playoffs: Decider (A)
+793642,298207,PCF,13-5,Playoffs: Decider (B)
+793642,298208,BJK,13-11,Playoffs: Decider (B)
+793642,298209,PCF,13-8,Playoffs: Decider (B)
+793642,all,PCF,2-1,Playoffs: Decider (B)
+794132,298484,EF,13-4,Playoffs: Upper Semifinals
+794132,298485,EF,14-12,Playoffs: Upper Semifinals
+794132,all,EF,2-0,Playoffs: Upper Semifinals
+794133,298487,GS,13-3,Playoffs: Upper Semifinals
+794133,298488,GS,13-2,Playoffs: Upper Semifinals
+794133,all,GS,2-0,Playoffs: Upper Semifinals
+794134,298490,GS,13-7,Playoffs: Upper Final
+794134,298491,GS,13-11,Playoffs: Upper Final
+794134,all,GS,2-0,Playoffs: Upper Final
+794136,298498,PCF,13-4,Playoffs: Lower Round 1
+794136,298499,PCF,13-10,Playoffs: Lower Round 1
+794136,all,PCF,2-0,Playoffs: Lower Round 1
+794137,298501,PCF,13-11,Playoffs: Lower Final
+794137,298502,EF,13-2,Playoffs: Lower Final
+794137,298503,EF,13-9,Playoffs: Lower Final
+794137,298504,EF,13-8,Playoffs: Lower Final
+794137,all,EF,3-1,Playoffs: Lower Final
+794135,298493,GS,13-3,Playoffs: Grand Final
+794135,298494,GS,13-7,Playoffs: Grand Final
+794135,298495,GS,13-11,Playoffs: Grand Final
+794135,all,GS,3-0,Playoffs: Grand Final
+793873,298401,hunt,13-2,Open Qualifier - Day 1: Round of 32 (B)
+793873,all,hunt,1-0,Open Qualifier - Day 1: Round of 32 (B)
+793885,298413,Nirv.25599,13-7,Open Qualifier - Day 1: Round of 32 (B)
+793885,all,Nirv.25599,1-0,Open Qualifier - Day 1: Round of 32 (B)
+793862,298390,30AT,13-5,Open Qualifier - Day 1: Round of 16 (A)
+793862,all,30AT,1-0,Open Qualifier - Day 1: Round of 16 (A)
+793894,298422,NOA,13-2,Open Qualifier - Day 1: Round of 16 (B)
+793894,all,NOA,1-0,Open Qualifier - Day 1: Round of 16 (B)
+793899,298427,NOA,13-4,Open Qualifier - Day 1: Quarterfinals (B)
+793899,all,NOA,1-0,Open Qualifier - Day 1: Quarterfinals (B)
+793901,298429,NOA,13-4,Open Qualifier - Day 1: Semifinals (B)
+793901,all,NOA,1-0,Open Qualifier - Day 1: Semifinals (B)
+793902,298430,NOA,14-12,Open Qualifier - Day 1: Grand Final (B)
+793902,all,NOA,1-0,Open Qualifier - Day 1: Grand Final (B)
+794435,298573,Nirv.25599,13-10,Open Qualifier - Day 2: Round of 32 (B)
+794435,all,Nirv.25599,1-0,Open Qualifier - Day 2: Round of 32 (B)
+794442,298580,DK,18-16,Open Qualifier - Day 2: Round of 16 (B)
+794442,all,DK,1-0,Open Qualifier - Day 2: Round of 16 (B)
+794446,298584,SRP,13-6,Open Qualifier - Day 2: Quarterfinals (B)
+794446,all,SRP,1-0,Open Qualifier - Day 2: Quarterfinals (B)
+794449,298587,IDes,13-3,Open Qualifier - Day 2: Quarterfinals (B)
+794449,all,IDes,1-0,Open Qualifier - Day 2: Quarterfinals (B)
+794451,298589,DK,13-6,Open Qualifier - Day 2: Semifinals (B)
+794451,all,DK,1-0,Open Qualifier - Day 2: Semifinals (B)
+794452,298590,DK,13-11,Open Qualifier - Day 2: Grand Final (B)
+794452,all,DK,1-0,Open Qualifier - Day 2: Grand Final (B)
+795635,299352,FY,13-9,Playoffs: Upper Quarterfinals
+795635,299353,NS,13-7,Playoffs: Upper Quarterfinals
+795635,299354,NS,13-9,Playoffs: Upper Quarterfinals
+795635,all,NS,2-1,Playoffs: Upper Quarterfinals
+795636,299355,NOA,13-10,Playoffs: Upper Quarterfinals
+795636,299356,NOA,13-9,Playoffs: Upper Quarterfinals
+795636,all,NOA,2-0,Playoffs: Upper Quarterfinals
+795637,299358,VL,13-8,Playoffs: Upper Quarterfinals
+795637,299359,DK,13-7,Playoffs: Upper Quarterfinals
+795637,299360,VL,13-4,Playoffs: Upper Quarterfinals
+795637,all,VL,2-1,Playoffs: Upper Quarterfinals
+795638,299361,KRX,13-11,Playoffs: Upper Quarterfinals
+795638,299362,KRX,16-14,Playoffs: Upper Quarterfinals
+795638,all,KRX,2-0,Playoffs: Upper Quarterfinals
+795639,299364,NOA,13-8,Playoffs: Upper Semifinals
+795639,299365,NS,13-7,Playoffs: Upper Semifinals
+795639,299366,NS,13-7,Playoffs: Upper Semifinals
+795639,all,NS,2-1,Playoffs: Upper Semifinals
+795640,299367,VL,13-11,Playoffs: Upper Semifinals
+795640,299368,VL,13-8,Playoffs: Upper Semifinals
+795640,all,VL,2-0,Playoffs: Upper Semifinals
+795643,299378,2B,14-12,Playoffs: Lower Round 1
+795643,299379,2B,13-6,Playoffs: Lower Round 1
+795643,all,2B,2-0,Playoffs: Lower Round 1
+795644,299381,30AT,13-9,Playoffs: Lower Round 1
+795644,299382,30AT,15-13,Playoffs: Lower Round 1
+795644,all,30AT,2-0,Playoffs: Lower Round 1
+795645,299384,2B,13-6,Playoffs: Lower Round 2
+795645,299385,KRX,13-6,Playoffs: Lower Round 2
+795645,299386,KRX,16-14,Playoffs: Lower Round 2
+795645,all,KRX,2-1,Playoffs: Lower Round 2
+795646,299387,NOA,13-5,Playoffs: Lower Round 2
+795646,299388,NOA,13-11,Playoffs: Lower Round 2
+795646,all,NOA,2-0,Playoffs: Lower Round 2
+795641,299371,VL,13-10,Playoffs: Upper Final
+795641,299372,NS,13-10,Playoffs: Upper Final
+795641,300051,NS,13-1,Playoffs: Upper Final
+795641,all,NS,2-1,Playoffs: Upper Final
+795647,299390,NOA,13-4,Playoffs: Lower Round 3
+795647,299391,NOA,13-7,Playoffs: Lower Round 3
+795647,all,NOA,2-0,Playoffs: Lower Round 3
+795648,299393,VL,13-5,Playoffs: Lower Final
+795648,299394,VL,13-11,Playoffs: Lower Final
+795648,299395,VL,13-8,Playoffs: Lower Final
+795648,all,VL,3-0,Playoffs: Lower Final
+795642,299373,NS,13-6,Playoffs: Grand Final
+795642,299374,VL,13-6,Playoffs: Grand Final
+795642,299375,VL,13-9,Playoffs: Grand Final
+795642,299376,VL,13-7,Playoffs: Grand Final
+795642,all,VL,3-1,Playoffs: Grand Final
+793396,297752,FUNC,13-10,Open Qualifier: Upper Round of 16 (B)
+793396,297753,FUNC,13-11,Open Qualifier: Upper Round of 16 (B)
+793396,all,FUNC,2-0,Open Qualifier: Upper Round of 16 (B)
+793448,297908,carr,13-0,Open Qualifier: Upper Round of 16 (D)
+793448,297909,carr,13-2,Open Qualifier: Upper Round of 16 (D)
+793448,all,carr,2-0,Open Qualifier: Upper Round of 16 (D)
+793449,297911,LFT.25539,13-2,Open Qualifier: Upper Round of 16 (D)
+793449,297912,LFT.25539,13-9,Open Qualifier: Upper Round of 16 (D)
+793449,all,LFT.25539,2-0,Open Qualifier: Upper Round of 16 (D)
+793450,297914,Hero,13-1,Open Qualifier: Upper Round of 16 (D)
+793450,297915,Hero,13-3,Open Qualifier: Upper Round of 16 (D)
+793450,all,Hero,2-0,Open Qualifier: Upper Round of 16 (D)
+793451,297917,ENJO,13-6,Open Qualifier: Upper Round of 16 (D)
+793451,297918,ENJO,14-12,Open Qualifier: Upper Round of 16 (D)
+793451,all,ENJO,2-0,Open Qualifier: Upper Round of 16 (D)
+793474,297986,ガッポイ,15-13,Open Qualifier: Upper Round of 16 (E)
+793474,297987,Pxla,13-6,Open Qualifier: Upper Round of 16 (E)
+793474,297988,Pxla,14-12,Open Qualifier: Upper Round of 16 (E)
+793474,all,Pxla,2-1,Open Qualifier: Upper Round of 16 (E)
+793476,297992,SBG(,13-4,Open Qualifier: Upper Round of 16 (E)
+793476,297993,SBG(,13-3,Open Qualifier: Upper Round of 16 (E)
+793476,all,SBG(,2-0,Open Qualifier: Upper Round of 16 (E)
+793477,297995,SZ,13-4,Open Qualifier: Upper Round of 16 (E)
+793477,297996,SZ,13-10,Open Qualifier: Upper Round of 16 (E)
+793477,all,SZ,2-0,Open Qualifier: Upper Round of 16 (E)
+793478,297998,熱血デイ,13-1,Open Qualifier: Upper Round of 16 (E)
+793478,297999,Cat,13-7,Open Qualifier: Upper Round of 16 (E)
+793478,298000,熱血デイ,13-9,Open Qualifier: Upper Round of 16 (E)
+793478,all,熱血デイ,2-1,Open Qualifier: Upper Round of 16 (E)
+793479,298001,HELI,13-11,Open Qualifier: Upper Round of 16 (E)
+793479,298002,HELI,13-6,Open Qualifier: Upper Round of 16 (E)
+793479,all,HELI,2-0,Open Qualifier: Upper Round of 16 (E)
+793480,298004,FAC,13-1,Open Qualifier: Upper Round of 16 (E)
+793480,298005,FAC,13-3,Open Qualifier: Upper Round of 16 (E)
+793480,all,FAC,2-0,Open Qualifier: Upper Round of 16 (E)
+793502,298070,Ques,13-6,Open Qualifier: Upper Round of 16 (F)
+793502,298071,FANC,13-9,Open Qualifier: Upper Round of 16 (F)
+793502,298072,Ques,13-7,Open Qualifier: Upper Round of 16 (F)
+793502,all,Ques,2-1,Open Qualifier: Upper Round of 16 (F)
+793503,298073,AMHR,15-13,Open Qualifier: Upper Round of 16 (F)
+793503,298074,AMHR,13-6,Open Qualifier: Upper Round of 16 (F)
+793503,all,AMHR,2-0,Open Qualifier: Upper Round of 16 (F)
+793505,298079,ASTR.25559,13-7,Open Qualifier: Upper Round of 16 (F)
+793505,298080,ASTR.25559,13-2,Open Qualifier: Upper Round of 16 (F)
+793505,all,ASTR.25559,2-0,Open Qualifier: Upper Round of 16 (F)
+793506,298082,SETO,13-7,Open Qualifier: Upper Round of 16 (F)
+793506,298083,SETO,13-2,Open Qualifier: Upper Round of 16 (F)
+793506,all,SETO,2-0,Open Qualifier: Upper Round of 16 (F)
+793507,298085,UNCH,13-9,Open Qualifier: Upper Round of 16 (F)
+793507,298086,UNCH,13-4,Open Qualifier: Upper Round of 16 (F)
+793507,all,UNCH,2-0,Open Qualifier: Upper Round of 16 (F)
+793508,298088,SIB,13-1,Open Qualifier: Upper Round of 16 (F)
+793508,298089,SIB,13-4,Open Qualifier: Upper Round of 16 (F)
+793508,all,SIB,2-0,Open Qualifier: Upper Round of 16 (F)
+793397,297755,FL,13-5,Open Qualifier: Upper Quarterfinals (B)
+793397,297756,FL,13-11,Open Qualifier: Upper Quarterfinals (B)
+793397,all,FL,2-0,Open Qualifier: Upper Quarterfinals (B)
+793400,297764,FUNC,13-10,Open Qualifier: Upper Quarterfinals (B)
+793400,297765,OZE,13-0,Open Qualifier: Upper Quarterfinals (B)
+793400,all,FUNC,1-1,Open Qualifier: Upper Quarterfinals (B)
+793453,297923,INS,13-1,Open Qualifier: Upper Quarterfinals (D)
+793453,297924,INS,13-0,Open Qualifier: Upper Quarterfinals (D)
+793453,all,INS,2-0,Open Qualifier: Upper Quarterfinals (D)
+793454,297926,carr,13-2,Open Qualifier: Upper Quarterfinals (D)
+793454,297927,The.25536,13-1,Open Qualifier: Upper Quarterfinals (D)
+793454,297928,carr,13-8,Open Qualifier: Upper Quarterfinals (D)
+793454,all,carr,2-1,Open Qualifier: Upper Quarterfinals (D)
+793455,297929,LFT.25539,13-8,Open Qualifier: Upper Quarterfinals (D)
+793455,297930,LFT.25539,13-5,Open Qualifier: Upper Quarterfinals (D)
+793455,all,LFT.25539,2-0,Open Qualifier: Upper Quarterfinals (D)
+793456,297932,zzz,13-8,Open Qualifier: Upper Quarterfinals (D)
+793456,297933,ENJO,13-9,Open Qualifier: Upper Quarterfinals (D)
+793456,297934,ENJO,13-5,Open Qualifier: Upper Quarterfinals (D)
+793456,all,ENJO,2-1,Open Qualifier: Upper Quarterfinals (D)
+793462,297950,RE:I,13-1,Open Qualifier: Lower Round 1 (D)
+793462,297951,RE:I,13-6,Open Qualifier: Lower Round 1 (D)
+793462,all,RE:I,2-0,Open Qualifier: Lower Round 1 (D)
+793481,298007,AMZ,13-4,Open Qualifier: Upper Quarterfinals (E)
+793481,298008,AMZ,13-5,Open Qualifier: Upper Quarterfinals (E)
+793481,all,AMZ,2-0,Open Qualifier: Upper Quarterfinals (E)
+793482,298010,SBG(,13-8,Open Qualifier: Upper Quarterfinals (E)
+793482,298011,SBG(,13-3,Open Qualifier: Upper Quarterfinals (E)
+793482,all,SBG(,2-0,Open Qualifier: Upper Quarterfinals (E)
+793483,298013,SZ,13-8,Open Qualifier: Upper Quarterfinals (E)
+793483,298014,SZ,13-2,Open Qualifier: Upper Quarterfinals (E)
+793483,all,SZ,2-0,Open Qualifier: Upper Quarterfinals (E)
+793484,298016,FAC,13-11,Open Qualifier: Upper Quarterfinals (E)
+793484,298017,HELI,15-13,Open Qualifier: Upper Quarterfinals (E)
+793484,298018,FAC,13-7,Open Qualifier: Upper Quarterfinals (E)
+793484,all,FAC,2-1,Open Qualifier: Upper Quarterfinals (E)
+793490,298034,ワニワニ,13-0,Open Qualifier: Lower Round 1 (E)
+793490,298035,ワニワニ,13-3,Open Qualifier: Lower Round 1 (E)
+793490,all,ワニワニ,2-0,Open Qualifier: Lower Round 1 (E)
+793491,298037,NIXV,13-9,Open Qualifier: Lower Round 1 (E)
+793491,298038,NIXV,13-6,Open Qualifier: Lower Round 1 (E)
+793491,all,NIXV,2-0,Open Qualifier: Lower Round 1 (E)
+793510,298094,AMHR,13-2,Open Qualifier: Upper Quarterfinals (F)
+793510,298095,AMHR,13-3,Open Qualifier: Upper Quarterfinals (F)
+793510,all,AMHR,2-0,Open Qualifier: Upper Quarterfinals (F)
+793511,298097,SETO,13-8,Open Qualifier: Upper Quarterfinals (F)
+793511,298098,ASTR.25559,13-5,Open Qualifier: Upper Quarterfinals (F)
+793511,298099,ASTR.25559,13-11,Open Qualifier: Upper Quarterfinals (F)
+793511,all,ASTR.25559,2-1,Open Qualifier: Upper Quarterfinals (F)
+793512,298100,SIB,14-12,Open Qualifier: Upper Quarterfinals (F)
+793512,298101,SIB,13-6,Open Qualifier: Upper Quarterfinals (F)
+793512,all,SIB,2-0,Open Qualifier: Upper Quarterfinals (F)
+793518,298118,KAMA,13-3,Open Qualifier: Lower Round 1 (F)
+793518,298119,KAMA,13-5,Open Qualifier: Lower Round 1 (F)
+793518,all,KAMA,2-0,Open Qualifier: Lower Round 1 (F)
+793519,298121,OCS,13-4,Open Qualifier: Lower Round 1 (F)
+793519,298122,OCS,13-11,Open Qualifier: Lower Round 1 (F)
+793519,all,OCS,2-0,Open Qualifier: Lower Round 1 (F)
+793401,297767,FL,13-7,Open Qualifier: Upper Semifinals (B)
+793401,297768,FL,13-4,Open Qualifier: Upper Semifinals (B)
+793401,all,FL,2-0,Open Qualifier: Upper Semifinals (B)
+793402,297770,OZE,13-4,Open Qualifier: Upper Semifinals (B)
+793402,297771,CGA,13-10,Open Qualifier: Upper Semifinals (B)
+793402,297772,CGA,13-9,Open Qualifier: Upper Semifinals (B)
+793402,all,CGA,2-1,Open Qualifier: Upper Semifinals (B)
+793411,297797,NPA,13-6,Open Qualifier: Lower Round 2 (B)
+793411,297798,NPA,13-10,Open Qualifier: Lower Round 2 (B)
+793411,all,NPA,2-0,Open Qualifier: Lower Round 2 (B)
+793457,297935,INS,13-6,Open Qualifier: Upper Semifinals (D)
+793457,297936,INS,13-4,Open Qualifier: Upper Semifinals (D)
+793457,all,INS,2-0,Open Qualifier: Upper Semifinals (D)
+793458,297938,LFT.25539,13-6,Open Qualifier: Upper Semifinals (D)
+793458,297939,LFT.25539,13-5,Open Qualifier: Upper Semifinals (D)
+793458,all,LFT.25539,2-0,Open Qualifier: Upper Semifinals (D)
+793465,297959,Hero,13-2,Open Qualifier: Lower Round 2 (D)
+793465,297960,Hero,13-1,Open Qualifier: Lower Round 2 (D)
+793465,all,Hero,2-0,Open Qualifier: Lower Round 2 (D)
+793466,297962,RE:I,15-13,Open Qualifier: Lower Round 2 (D)
+793466,297963,RE:I,13-7,Open Qualifier: Lower Round 2 (D)
+793466,all,RE:I,2-0,Open Qualifier: Lower Round 2 (D)
+793467,297965,NEXT,13-5,Open Qualifier: Lower Round 2 (D)
+793467,297966,もずくフ,13-4,Open Qualifier: Lower Round 2 (D)
+793467,297967,もずくフ,13-9,Open Qualifier: Lower Round 2 (D)
+793467,all,もずくフ,2-1,Open Qualifier: Lower Round 2 (D)
+793485,298019,AMZ,13-9,Open Qualifier: Upper Semifinals (E)
+793485,298020,AMZ,13-7,Open Qualifier: Upper Semifinals (E)
+793485,all,AMZ,2-0,Open Qualifier: Upper Semifinals (E)
+793486,298022,SZ,13-6,Open Qualifier: Upper Semifinals (E)
+793486,298023,SZ,13-2,Open Qualifier: Upper Semifinals (E)
+793486,all,SZ,2-0,Open Qualifier: Upper Semifinals (E)
+793492,298040,HELI,13-2,Open Qualifier: Lower Round 2 (E)
+793492,298041,HELI,13-4,Open Qualifier: Lower Round 2 (E)
+793492,all,HELI,2-0,Open Qualifier: Lower Round 2 (E)
+793493,298043,熱血デイ,13-5,Open Qualifier: Lower Round 2 (E)
+793493,298044,熱血デイ,13-4,Open Qualifier: Lower Round 2 (E)
+793493,all,熱血デイ,2-0,Open Qualifier: Lower Round 2 (E)
+793494,298046,Aura.21923,13-9,Open Qualifier: Lower Round 2 (E)
+793494,298047,ワニワニ,13-10,Open Qualifier: Lower Round 2 (E)
+793494,298048,ワニワニ,13-11,Open Qualifier: Lower Round 2 (E)
+793494,all,ワニワニ,2-1,Open Qualifier: Lower Round 2 (E)
+793495,298049,Pxla,13-7,Open Qualifier: Lower Round 2 (E)
+793495,298050,Pxla,13-9,Open Qualifier: Lower Round 2 (E)
+793495,all,Pxla,2-0,Open Qualifier: Lower Round 2 (E)
+793513,298103,AMHR,13-2,Open Qualifier: Upper Semifinals (F)
+793513,298104,AMHR,13-3,Open Qualifier: Upper Semifinals (F)
+793513,all,AMHR,2-0,Open Qualifier: Upper Semifinals (F)
+793514,298106,ASTR.25559,13-10,Open Qualifier: Upper Semifinals (F)
+793514,298107,ASTR.25559,13-2,Open Qualifier: Upper Semifinals (F)
+793514,all,ASTR.25559,2-0,Open Qualifier: Upper Semifinals (F)
+793520,298124,UNCH,13-2,Open Qualifier: Lower Round 2 (F)
+793520,298125,UNCH,13-7,Open Qualifier: Lower Round 2 (F)
+793520,all,UNCH,2-0,Open Qualifier: Lower Round 2 (F)
+793521,298127,SETO,15-13,Open Qualifier: Lower Round 2 (F)
+793521,298128,SETO,16-14,Open Qualifier: Lower Round 2 (F)
+793521,all,SETO,2-0,Open Qualifier: Lower Round 2 (F)
+793522,298130,KAMA,13-8,Open Qualifier: Lower Round 2 (F)
+793522,298131,KAMA,13-3,Open Qualifier: Lower Round 2 (F)
+793522,all,KAMA,2-0,Open Qualifier: Lower Round 2 (F)
+793375,297690,RC,13-7,Open Qualifier: Upper Final (A)
+793375,298369,RC,13-6,Open Qualifier: Upper Final (A)
+793375,all,RC,2-0,Open Qualifier: Upper Final (A)
+793403,297773,FL,13-1,Open Qualifier: Upper Final (B)
+793403,297774,FL,13-1,Open Qualifier: Upper Final (B)
+793403,all,FL,2-0,Open Qualifier: Upper Final (B)
+793431,297857,MRG,13-7,Open Qualifier: Upper Final (C)
+793431,297858,MRG,13-9,Open Qualifier: Upper Final (C)
+793431,all,MRG,2-0,Open Qualifier: Upper Final (C)
+793459,297941,INS,13-10,Open Qualifier: Upper Final (D)
+793459,297942,INS,13-9,Open Qualifier: Upper Final (D)
+793459,all,INS,2-0,Open Qualifier: Upper Final (D)
+793468,297968,Hero,13-7,Open Qualifier: Lower Round 3 (D)
+793468,297969,Hero,13-6,Open Qualifier: Lower Round 3 (D)
+793468,all,Hero,2-0,Open Qualifier: Lower Round 3 (D)
+793469,297971,RE:I,13-1,Open Qualifier: Lower Round 3 (D)
+793469,297972,RE:I,13-2,Open Qualifier: Lower Round 3 (D)
+793469,all,RE:I,2-0,Open Qualifier: Lower Round 3 (D)
+793487,298025,SZ,13-8,Open Qualifier: Upper Final (E)
+793487,298026,SZ,13-3,Open Qualifier: Upper Final (E)
+793487,all,SZ,2-0,Open Qualifier: Upper Final (E)
+793496,298052,HELI,13-5,Open Qualifier: Lower Round 3 (E)
+793496,298053,HELI,13-5,Open Qualifier: Lower Round 3 (E)
+793496,all,HELI,2-0,Open Qualifier: Lower Round 3 (E)
+793497,298055,ワニワニ,13-8,Open Qualifier: Lower Round 3 (E)
+793497,298056,ワニワニ,14-12,Open Qualifier: Lower Round 3 (E)
+793497,all,ワニワニ,2-0,Open Qualifier: Lower Round 3 (E)
+793515,298109,AMHR,13-11,Open Qualifier: Upper Final (F)
+793515,298110,AMHR,13-9,Open Qualifier: Upper Final (F)
+793515,all,AMHR,2-0,Open Qualifier: Upper Final (F)
+793524,298136,SETO,13-9,Open Qualifier: Lower Round 3 (F)
+793524,298137,SETO,14-12,Open Qualifier: Lower Round 3 (F)
+793524,all,SETO,2-0,Open Qualifier: Lower Round 3 (F)
+793525,298139,OCS,13-11,Open Qualifier: Lower Round 3 (F)
+793525,298140,OCS,13-4,Open Qualifier: Lower Round 3 (F)
+793525,all,OCS,2-0,Open Qualifier: Lower Round 3 (F)
+793414,297806,どこのど,13-2,Open Qualifier: Lower Round 4 (B)
+793414,297807,どこのど,13-5,Open Qualifier: Lower Round 4 (B)
+793414,all,どこのど,2-0,Open Qualifier: Lower Round 4 (B)
+793415,297809,NPA,13-11,Open Qualifier: Lower Round 4 (B)
+793415,297810,NPA,13-2,Open Qualifier: Lower Round 4 (B)
+793415,all,NPA,2-0,Open Qualifier: Lower Round 4 (B)
+793470,297974,carr,13-4,Open Qualifier: Lower Round 4 (D)
+793470,297975,carr,13-11,Open Qualifier: Lower Round 4 (D)
+793470,all,carr,2-0,Open Qualifier: Lower Round 4 (D)
+793471,297977,RE:I,13-4,Open Qualifier: Lower Round 4 (D)
+793471,297978,RE:I,13-10,Open Qualifier: Lower Round 4 (D)
+793471,all,RE:I,2-0,Open Qualifier: Lower Round 4 (D)
+793498,298058,SBG(,13-10,Open Qualifier: Lower Round 4 (E)
+793498,298059,SBG(,15-13,Open Qualifier: Lower Round 4 (E)
+793498,all,SBG(,2-0,Open Qualifier: Lower Round 4 (E)
+793499,298061,FAC,13-11,Open Qualifier: Lower Round 4 (E)
+793499,298062,FAC,13-10,Open Qualifier: Lower Round 4 (E)
+793499,all,FAC,2-0,Open Qualifier: Lower Round 4 (E)
+793526,298142,SETO,13-3,Open Qualifier: Lower Round 4 (F)
+793526,298143,SETO,13-4,Open Qualifier: Lower Round 4 (F)
+793526,all,SETO,2-0,Open Qualifier: Lower Round 4 (F)
+793527,298145,SIB,13-7,Open Qualifier: Lower Round 4 (F)
+793527,298146,SIB,13-6,Open Qualifier: Lower Round 4 (F)
+793527,all,SIB,2-0,Open Qualifier: Lower Round 4 (F)
+793416,297812,どこのど,13-2,Open Qualifier: Lower Round 5 (B)
+793416,297813,どこのど,15-13,Open Qualifier: Lower Round 5 (B)
+793416,all,どこのど,2-0,Open Qualifier: Lower Round 5 (B)
+793472,297980,carr,13-10,Open Qualifier: Lower Round 5 (D)
+793472,297981,carr,13-9,Open Qualifier: Lower Round 5 (D)
+793472,all,carr,2-0,Open Qualifier: Lower Round 5 (D)
+793500,298064,FAC,13-7,Open Qualifier: Lower Round 5 (E)
+793500,298065,FAC,13-7,Open Qualifier: Lower Round 5 (E)
+793500,all,FAC,2-0,Open Qualifier: Lower Round 5 (E)
+793528,298148,SIB,13-4,Open Qualifier: Lower Round 5 (F)
+793528,298149,SETO,13-10,Open Qualifier: Lower Round 5 (F)
+793528,298150,SIB,13-11,Open Qualifier: Lower Round 5 (F)
+793528,all,SIB,2-1,Open Qualifier: Lower Round 5 (F)
+793417,297815,CGA,13-9,Open Qualifier: Lower Final (B)
+793417,297816,CGA,13-11,Open Qualifier: Lower Final (B)
+793417,all,CGA,2-0,Open Qualifier: Lower Final (B)
+793473,297983,LFT.25539,13-1,Open Qualifier: Lower Final (D)
+793473,297984,LFT.25539,13-4,Open Qualifier: Lower Final (D)
+793473,all,LFT.25539,2-0,Open Qualifier: Lower Final (D)
+793501,298067,AMZ,13-2,Open Qualifier: Lower Final (E)
+793501,298068,AMZ,14-12,Open Qualifier: Lower Final (E)
+793501,all,AMZ,2-0,Open Qualifier: Lower Final (E)
+793529,298151,ASTR.25559,13-9,Open Qualifier: Lower Final (F)
+793529,298152,SIB,13-2,Open Qualifier: Lower Final (F)
+793529,298153,ASTR.25559,13-11,Open Qualifier: Lower Final (F)
+793529,all,ASTR.25559,2-1,Open Qualifier: Lower Final (F)
+793376,297692,RC,13-1,Open Qualifier: Grand Final (A)
+793376,297693,RC,13-3,Open Qualifier: Grand Final (A)
+793376,all,RC,2-0,Open Qualifier: Grand Final (A)
+793432,297860,MRG,13-10,Open Qualifier: Grand Final (C)
+793432,297861,MRG,13-8,Open Qualifier: Grand Final (C)
+793432,all,MRG,2-0,Open Qualifier: Grand Final (C)
+793404,297776,FL,13-5,Open Qualifier: Grand Final (B)
+793404,297777,FL,13-2,Open Qualifier: Grand Final (B)
+793404,all,FL,2-0,Open Qualifier: Grand Final (B)
+793460,297944,LFT.25539,13-8,Open Qualifier: Grand Final (D)
+793460,297945,LFT.25539,14-12,Open Qualifier: Grand Final (D)
+793460,all,LFT.25539,2-0,Open Qualifier: Grand Final (D)
+793488,298028,SZ,13-5,Open Qualifier: Grand Final (E)
+793488,298029,AMZ,13-11,Open Qualifier: Grand Final (E)
+793488,298030,SZ,13-7,Open Qualifier: Grand Final (E)
+793488,all,SZ,2-1,Open Qualifier: Grand Final (E)
+793516,298112,ASTR.25559,13-10,Open Qualifier: Grand Final (F)
+793516,298113,AMHR,13-11,Open Qualifier: Grand Final (F)
+793516,298114,AMHR,14-12,Open Qualifier: Grand Final (F)
+793516,all,AMHR,2-1,Open Qualifier: Grand Final (F)
+795959,299431,RC,13-7,Playoffs: Upper Quarterfinals
+795959,299432,RC,13-11,Playoffs: Upper Quarterfinals
+795959,all,RC,2-0,Playoffs: Upper Quarterfinals
+795960,299434,MRG,15-13,Playoffs: Upper Quarterfinals
+795960,299435,DFM,13-11,Playoffs: Upper Quarterfinals
+795960,299436,MRG,13-5,Playoffs: Upper Quarterfinals
+795960,all,MRG,2-1,Playoffs: Upper Quarterfinals
+795961,299437,LFT.25539,13-10,Playoffs: Upper Quarterfinals
+795961,299438,QTD,13-11,Playoffs: Upper Quarterfinals
+795961,299439,QTD,13-2,Playoffs: Upper Quarterfinals
+795961,all,QTD,2-1,Playoffs: Upper Quarterfinals
+795962,299440,FL,13-10,Playoffs: Upper Quarterfinals
+795962,299441,SZ,13-9,Playoffs: Upper Quarterfinals
+795962,299442,SZ,13-9,Playoffs: Upper Quarterfinals
+795962,all,SZ,2-1,Playoffs: Upper Quarterfinals
+795967,299457,DFM,13-3,Playoffs: Lower Round 1
+795967,299458,AMHR,13-5,Playoffs: Lower Round 1
+795967,299459,DFM,13-4,Playoffs: Lower Round 1
+795967,all,DFM,2-1,Playoffs: Lower Round 1
+795968,299460,LFT.25539,13-8,Playoffs: Lower Round 1
+795968,299461,FL,13-7,Playoffs: Lower Round 1
+795968,299462,FL,13-3,Playoffs: Lower Round 1
+795968,all,FL,2-1,Playoffs: Lower Round 1
+795963,299443,MRG,13-6,Playoffs: Upper Semifinals
+795963,299444,MRG,13-2,Playoffs: Upper Semifinals
+795963,all,MRG,2-0,Playoffs: Upper Semifinals
+795964,299446,SZ,13-9,Playoffs: Upper Semifinals
+795964,299447,QTD,13-9,Playoffs: Upper Semifinals
+795964,299448,QTD,13-10,Playoffs: Upper Semifinals
+795964,all,QTD,2-1,Playoffs: Upper Semifinals
+795969,299463,SZ,13-4,Playoffs: Lower Round 2
+795969,299464,SZ,13-10,Playoffs: Lower Round 2
+795969,all,SZ,2-0,Playoffs: Lower Round 2
+795970,299466,RC,13-8,Playoffs: Lower Round 2
+795970,299467,RC,13-11,Playoffs: Lower Round 2
+795970,all,RC,2-0,Playoffs: Lower Round 2
+795971,299469,SZ,13-11,Playoffs: Lower Round 3
+795971,299470,RC,13-10,Playoffs: Lower Round 3
+795971,299471,SZ,13-10,Playoffs: Lower Round 3
+795971,all,SZ,2-1,Playoffs: Lower Round 3
+795965,299449,QTD,13-4,Playoffs: Upper Final
+795965,299450,QTD,13-8,Playoffs: Upper Final
+795965,all,QTD,2-0,Playoffs: Upper Final
+795972,299472,MRG,13-10,Playoffs: Lower Final
+795972,299473,MRG,14-12,Playoffs: Lower Final
+795972,all,MRG,2-0,Playoffs: Lower Final
+795966,299452,QTD,15-13,Playoffs: Grand Final
+795966,299453,QTD,13-5,Playoffs: Grand Final
+795966,299454,QTD,14-12,Playoffs: Grand Final
+795966,all,QTD,3-0,Playoffs: Grand Final
+798083,300432,XIP,13-9,Main Event: Upper Quarterfinals
+798083,300433,XIP,13-6,Main Event: Upper Quarterfinals
+798083,all,XIP,2-0,Main Event: Upper Quarterfinals
+798084,300435,OAS,13-6,Main Event: Upper Quarterfinals
+798084,300436,OAS,13-10,Main Event: Upper Quarterfinals
+798084,all,OAS,2-0,Main Event: Upper Quarterfinals
+798085,300438,FCY,13-2,Main Event: Upper Quarterfinals
+798085,300439,MNM,13-11,Main Event: Upper Quarterfinals
+798085,300440,FCY,13-9,Main Event: Upper Quarterfinals
+798085,all,FCY,2-1,Main Event: Upper Quarterfinals
+798086,300441,SP,13-8,Main Event: Upper Quarterfinals
+798086,300442,JADE,13-11,Main Event: Upper Quarterfinals
+798086,300443,JADE,13-4,Main Event: Upper Quarterfinals
+798086,all,JADE,2-1,Main Event: Upper Quarterfinals
+798087,300444,OAS,13-10,Main Event: Upper Semifinals
+798087,300445,XIP,13-9,Main Event: Upper Semifinals
+798087,300446,XIP,14-12,Main Event: Upper Semifinals
+798087,all,XIP,2-1,Main Event: Upper Semifinals
+798088,300447,JADE,14-12,Main Event: Upper Semifinals
+798088,300448,FCY,14-12,Main Event: Upper Semifinals
+798088,300449,FCY,13-3,Main Event: Upper Semifinals
+798088,all,FCY,2-1,Main Event: Upper Semifinals
+798091,300533,GODX,13-10,Main Event: Lower Round 1
+798091,300546,GODX,13-9,Main Event: Lower Round 1
+798091,all,GODX,2-0,Main Event: Lower Round 1
+798092,300461,SP,13-4,Main Event: Lower Round 1
+798092,300462,MNM,13-11,Main Event: Lower Round 1
+798092,300463,SP,13-4,Main Event: Lower Round 1
+798092,all,SP,2-1,Main Event: Lower Round 1
+798093,300464,GODX,13-11,Main Event: Lower Round 2
+798093,300465,JADE,13-10,Main Event: Lower Round 2
+798093,300466,GODX,13-10,Main Event: Lower Round 2
+798093,all,GODX,2-1,Main Event: Lower Round 2
+798094,300467,SP,13-5,Main Event: Lower Round 2
+798094,300468,OAS,13-6,Main Event: Lower Round 2
+798094,300469,SP,13-8,Main Event: Lower Round 2
+798094,all,SP,2-1,Main Event: Lower Round 2
+798089,300450,XIP,13-7,Main Event: Upper Final
+798089,300673,XIP,16-14,Main Event: Upper Final
+798089,all,XIP,2-0,Main Event: Upper Final
+798095,300470,SP,13-2,Main Event: Lower Round 3
+798095,300471,GODX,13-9,Main Event: Lower Round 3
+798095,300472,SP,14-12,Main Event: Lower Round 3
+798095,all,SP,2-1,Main Event: Lower Round 3
+798096,300473,SP,15-13,Main Event: Lower Final
+798096,300474,SP,13-5,Main Event: Lower Final
+798096,300475,SP,13-9,Main Event: Lower Final
+798096,all,SP,3-0,Main Event: Lower Final
+798090,300453,XIP,13-5,Main Event: Grand Final
+798090,300454,XIP,13-6,Main Event: Grand Final
+798090,300455,XIP,13-3,Main Event: Grand Final
+798090,all,XIP,3-0,Main Event: Grand Final
+801733,301189,SP,13-7,Main Event: Upper Semifinals
+801733,301190,SP,13-8,Main Event: Upper Semifinals
+801733,all,SP,2-0,Main Event: Upper Semifinals
+801734,301192,MZN,13-5,Main Event: Upper Semifinals
+801734,301193,KRN,13-8,Main Event: Upper Semifinals
+801734,301194,MZN,13-10,Main Event: Upper Semifinals
+801734,all,MZN,2-1,Main Event: Upper Semifinals
+801735,301195,MZN,16-14,Main Event: Upper Final
+801735,301196,MZN,15-13,Main Event: Upper Final
+801735,all,MZN,2-0,Main Event: Upper Final
+801737,301203,KRN,15-13,Main Event: Lower Round 1
+801737,301204,KRN,13-7,Main Event: Lower Round 1
+801737,all,KRN,2-0,Main Event: Lower Round 1
+801738,301206,KRN,13-6,Main Event: Lower Final
+801738,301207,SP,13-4,Main Event: Lower Final
+801738,301208,SP,13-3,Main Event: Lower Final
+801738,301209,SP,13-6,Main Event: Lower Final
+801738,all,SP,3-1,Main Event: Lower Final
+801736,301198,SP,13-4,Main Event: Grand Final
+801736,301199,SP,13-8,Main Event: Grand Final
+801736,301200,SP,13-4,Main Event: Grand Final
+801736,all,SP,3-0,Main Event: Grand Final

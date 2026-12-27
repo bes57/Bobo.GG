@@ -145,6 +145,13 @@ VLR_NAME_TO_ORG = {
 # Case-insensitive index — VLR sometimes upper-cases names on the matches page
 # (e.g. "KIWOOM DRX" vs the dict's "Kiwoom DRX"), which otherwise leaves the
 # org as the full name and breaks the logo lookup.
+# Teams new to the board this season (open-qualifier sides, new partners).
+try:
+    from MoreTestingMaybeFiles import SEASON_TEAM_NAMES as _SEASON_TEAM_NAMES
+    for _nm, _oc in _SEASON_TEAM_NAMES.items():
+        VLR_NAME_TO_ORG.setdefault(_nm, _oc)
+except Exception:
+    pass
 _VLR_NAME_TO_ORG_CI = {k.lower(): v for k, v in VLR_NAME_TO_ORG.items()}
 
 # Cloudflare challenge fingerprints — if any of these show up in a response body
@@ -755,12 +762,20 @@ def _resolve_event_url(ev, region):
     if "kickoff" in eid:   stage_tokens = ("kickoff",)
     elif "stage2" in eid:  stage_tokens = ("stage-2", "stage2")
     elif "stage1" in eid:  stage_tokens = ("stage-1", "stage1")
+    # 2027+: Cups replace the league stages. VLR slugs read
+    # "vct-2027-pacific-cups-1"; accept the singular too.
+    elif "cup2" in eid:    stage_tokens = ("cups-2", "cup-2", "cup2")
+    elif "cup1" in eid:    stage_tokens = ("cups-1", "cup-1", "cup1")
     else:                  stage_tokens = ()
 
     def slug_ok(slug):
         s = slug.lower()
         if region in _REGION_SLUG_TOKEN:          # domestic / regional
             if _REGION_SLUG_TOKEN[region] not in s:
+                return False
+            # the season page also lists each event's qualifiers
+            # ("...-kickoff-korea-qualifier") — never resolve to one of those
+            if "qualifier" in s or "last-chance" in s or "latam-final" in s:
                 return False
             return any(t in s for t in stage_tokens)
         # international — match the distinguishing label tokens against the slug

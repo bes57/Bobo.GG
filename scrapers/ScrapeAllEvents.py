@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from MoreTestingMaybeFiles import ALL_EVENTS
 
-LIVE_EVENT_ID = "2026_champions"   # Stage 2 completed 2026-09-06; next live event
+LIVE_EVENT_ID = "2027_kickoff"   # 2026 Champions completed 2026-10-18; next live event
 DATA_DIR = os.path.join(ROOT, "data")
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -40,6 +40,16 @@ ORG_REGIONS = {
     "AG":"CN","XLG":"CN","WOL":"CN","FPX":"CN",
     "JDG":"CN","NOVA":"CN","TEC":"CN","TYL":"CN","TYLOO":"CN",
 }
+ORG_REGIONS.update({"EF":"EMEA","PCF":"EMEA","ULF":"EMEA","APK":"EMEA",
+                    "ENVY":"Americas","2G":"Americas",
+                    "VL":"Pacific","BLD":"Pacific","BME":"Pacific"})
+try:
+    from MoreTestingMaybeFiles import SEASON_TEAMS as _SEASON_TEAMS
+    for _yr_teams in _SEASON_TEAMS.values():
+        for _o, _r in _yr_teams.items():
+            ORG_REGIONS.setdefault(_o, _r)
+except Exception:
+    pass
 
 os.makedirs(DATA_DIR, exist_ok=True)
 

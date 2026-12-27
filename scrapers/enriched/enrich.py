@@ -66,17 +66,42 @@ def _save_json(path: Path, obj):
     tmp.replace(path)
 
 
+def _offseason_match_ids():
+    """MatchIDs of the offseason events behind the preseason ratings
+    (data/preseason_<year>.json -> offseason_events). They are in
+    match_results.csv so the rating solve can read them, but they are not part
+    of the Match Data dataset: most are open-qualifier matches between sides
+    the site does not otherwise cover."""
+    out = set()
+    for pf in DATA.glob("preseason_*.json"):
+        try:
+            events = json.loads(pf.read_text()).get("offseason_events", [])
+        except Exception:
+            continue
+        for eid in events:
+            mp = DATA / "maps" / f"{eid}.csv"
+            if not mp.exists():
+                continue
+            with mp.open() as f:
+                for row in csv.DictReader(f):
+                    mid = (row.get("MatchID") or "").strip()
+                    if mid:
+                        out.add(mid)
+    return out
+
+
 def load_match_list():
     """Distinct MatchIDs from the existing results file, newest-first by date.
 
     `n_maps` is how many maps the site already has for the match — the automated
     path uses it to spot a series whose stats VLR has only half-published."""
     dates = _load_json(MATCH_DATES, {})
+    skip = _offseason_match_ids()
     seen = {}
     with MATCH_RESULTS.open() as f:
         for row in csv.DictReader(f):
             mid = (row.get("MatchID") or "").strip()
-            if not mid:
+            if not mid or mid in skip:
                 continue
             e = seen.setdefault(mid, {"match_id": mid, "date": dates.get(mid),
                                       "_maps": set()})

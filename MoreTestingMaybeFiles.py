@@ -27,6 +27,95 @@ OUTPUT_FILE = os.path.join(os.path.dirname(__file__), "data", "headshots.json")
 # matches for every live event automatically.  To onboard a brand-new event, add one
 # entry below with the correct VLR IDs and dates; no other code changes are needed.
 ALL_EVENTS = [
+    # ── 2027 ──────────────────────────────────────────────────────────
+    # New tournament-first format (Riot, announced 2026-12-08): no league
+    # stages. Each territory runs Kickoff -> Cup 1 -> Cup 2 (12 teams each:
+    # Kickoff = 8 partners + 4 open-qualifier teams, triple elim; Cups =
+    # double elim, top-4 seeds get byes). Top 3 of each Kickoff -> Masters
+    # Seoul; top 3 of each Cup 1 -> Masters Valencia; Cup 2 + Championship
+    # Points -> Champions Austin. Masters = 8-team Swiss (Kickoff/Cup winners
+    # skip it) into double-elim playoffs.
+    # Dates are VLR's (they drive the live-scrape window); VLR ids are filled
+    # where VLR has posted the event, blank ones auto-resolve from /vct-2027.
+    # Labels stay ASCII ("Valencia") — the URL resolver tokenises the label.
+    {
+        "id": "2027_champions",
+        "label": "2027 Champions",
+        "year": 2027,
+        "start": "2027-09-15",
+        "end":   "2027-10-10",
+        "regions": {
+            "International": "https://www.vlr.gg/event/stats/3163/valorant-champions-2027",
+        },
+    },
+    {
+        "id": "2027_cup2",
+        "label": "2027 Cup 2",
+        "year": 2027,
+        "start": "2027-08-05",
+        "end":   "2027-08-29",
+        "regions": {
+            "Americas": "",
+            "EMEA":     "",
+            "Pacific":  "https://www.vlr.gg/event/stats/3193/vct-2027-pacific-cups-2",
+            "CN":       "",
+        },
+    },
+    {
+        "id": "2027_masters_valencia",
+        "label": "2027 Masters Valencia",
+        "year": 2027,
+        "start": "2027-06-05",
+        "end":   "2027-06-20",
+        "regions": {
+            "International": "https://www.vlr.gg/event/stats/3162/valorant-masters-valencia-2027",
+        },
+    },
+    {
+        "id": "2027_cup1",
+        "label": "2027 Cup 1",
+        "year": 2027,
+        "start": "2027-04-29",
+        "end":   "2027-05-23",
+        "regions": {
+            "Americas": "",
+            "EMEA":     "",
+            "Pacific":  "https://www.vlr.gg/event/stats/3192/vct-2027-pacific-cups-1",
+            "CN":       "",
+        },
+    },
+    {
+        "id": "2027_masters_seoul",
+        "label": "2027 Masters Seoul",
+        "year": 2027,
+        "start": "2027-02-19",
+        "end":   "2027-03-07",
+        "regions": {
+            "International": "https://www.vlr.gg/event/stats/3161/valorant-masters-seoul-2027",
+        },
+    },
+    {
+        "id": "2027_china_kickoff",
+        "label": "2027 China Kickoff",
+        "year": 2027,
+        "start": "2027-01-14",
+        "end":   "2027-01-30",
+        "regions": {
+            "CN": "https://www.vlr.gg/event/stats/3182/vct-2027-china-kickoff",
+        },
+    },
+    {
+        "id": "2027_kickoff",
+        "label": "2027 Kickoff",
+        "year": 2027,
+        "start": "2027-01-12",
+        "end":   "2027-02-07",
+        "regions": {
+            "Americas": "https://www.vlr.gg/event/stats/3178/vct-2027-americas-kickoff",
+            "EMEA":     "https://www.vlr.gg/event/stats/3176/vct-2027-emea-kickoff",
+            "Pacific":  "https://www.vlr.gg/event/stats/3181/vct-2027-pacific-kickoff",
+        },
+    },
     # ── EWC-class events (added 2026-07-22) ──────────────────────────
     # ratings_only: feed BenPom team ratings but hidden from all player-facing
     # UIs (leaderboards, dropdowns) — same treatment as CN-only events.
@@ -463,6 +552,68 @@ ALL_EVENTS = [
         },
     },
 ]
+
+
+# ── Season registry ────────────────────────────────────────────────────────
+# CURRENT_SEASON is the single "which year is live" switch: the bare
+# data/rating_timeline.json holds this year, every other year lives in
+# rating_timeline_<year>.json, and the hub/home pages label themselves from it.
+CURRENT_SEASON = max(e["year"] for e in ALL_EVENTS)
+
+# Teams in the season's opening events: org code (VLR tag) -> region.
+# From 2027 a Kickoff is 8 partner teams + 4 open-qualifier teams per
+# territory, so "who is on the board" is a per-season list rather than a fixed
+# franchise set. SEASON_PARTNERS marks the partner teams; the rest earned
+# their slot through qualifiers and are shown as open teams.
+SEASON_TEAMS = {
+    2027: {
+        # Americas
+        "100T": "Americas", "G2": "Americas", "KRÜ": "Americas", "LEV": "Americas",
+        "LOUD": "Americas", "MIBR": "Americas", "NRG": "Americas", "SEN": "Americas",
+        "SRB": "Americas", "2G": "Americas", "9ZG": "Americas", "YFP": "Americas",
+        # EMEA
+        "BBL": "EMEA", "FNC": "EMEA", "FUT": "EMEA", "M8": "EMEA",
+        "KC": "EMEA", "TH": "EMEA", "TL": "EMEA", "VIT": "EMEA",
+        "BAR": "EMEA", "MDR": "EMEA", "MMM": "EMEA", "GS": "EMEA",
+        # Pacific
+        "CR": "Pacific", "FS": "Pacific", "GAM": "Pacific", "GEN": "Pacific",
+        "PRX": "Pacific", "RRQ": "Pacific", "T1": "Pacific", "ZETA": "Pacific",
+        "VL": "Pacific", "QTD": "Pacific", "XIP": "Pacific", "SP": "Pacific",
+        # China
+        "AG": "CN", "EDG": "CN", "BLG": "CN", "JDG": "CN",
+        "TE": "CN", "TYL": "CN", "WBG": "CN", "XLG": "CN",
+        "DRG": "CN", "NOVA": "CN", "AQ": "CN", "AT": "CN",
+    },
+}
+SEASON_PARTNERS = {
+    2027: {
+        "100T", "G2", "KRÜ", "LEV", "LOUD", "MIBR", "NRG", "SEN",
+        "BBL", "FNC", "FUT", "M8", "KC", "TH", "TL", "VIT",
+        "CR", "FS", "GAM", "GEN", "PRX", "RRQ", "T1", "ZETA",
+        "AG", "EDG", "BLG", "JDG", "TE", "TYL", "WBG", "XLG",
+    },
+}
+# VLR full team name -> org code for teams new to the board in 2027 (the
+# upcoming-match scraper only knows the pre-2027 franchise names).
+SEASON_TEAM_NAMES = {
+    "Shopify Rebellion Black": "SRB", "2Game Esports": "2G", "9z Globant": "9ZG",
+    "YFP": "YFP", "Barça eSports": "BAR", "Mandatory": "MDR", "Mix My Miks": "MMM",
+    "Galatasaray": "GS", "Crazy Raccoon": "CR", "GAM Esports": "GAM",
+    "VARREL": "VL", "QT DIG∞": "QTD", "Xipto Esports": "XIP",
+    "Sharper Esports": "SP", "Weibo Gaming": "WBG",
+    "Dragon Ranger Gaming": "DRG", "Nova Esports": "NOVA",
+    "Any Questions Gaming": "AQ", "A Team": "AT",
+}
+
+
+def season_teams(year=None):
+    """org -> region for the given season's board (falls back to the latest
+    season that has a list)."""
+    year = CURRENT_SEASON if year is None else int(year)
+    if year in SEASON_TEAMS:
+        return SEASON_TEAMS[year]
+    past = [y for y in SEASON_TEAMS if y <= year]
+    return SEASON_TEAMS[max(past)] if past else {}
 
 
 def _parse_vlr_stats_url(url):

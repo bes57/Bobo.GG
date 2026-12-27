@@ -46,7 +46,9 @@ STAT_LABELS = {
     "RGT":    "Rating Given Team",
 }
 
-LIVE_EVENT_ID = "2026_champions"   # Stage 2 completed 2026-09-06; it now reads from data/2026_stage2.csv like other past events and re-enters the All-Time aggregates
+from datetime import date as _dt_date
+
+LIVE_EVENT_ID = "2027_kickoff"   # 2026 Champions completed 2026-10-18; it now reads from data/2026_champions.csv like other past events and re-enters the All-Time aggregates
 ALLTIME_ID = "all_time"
 ALLTIME_INTL_ID = "all_time_intl"     # All-Time aggregate, international events only
 ALLTIME_DOM_ID = "all_time_dom"       # All-Time aggregate, domestic/regional events only
@@ -83,6 +85,10 @@ def _alltime_event_filter(alltime_id):
         # partial per-map data shouldn't dilute all-time rankings. It re-enters
         # automatically once it completes (top-level CSV) and LIVE_EVENT_ID moves on.
         if e["id"] == LIVE_EVENT_ID:
+            return False
+        # Events that have not started have nothing to aggregate — and
+        # load_event() would otherwise try to live-scrape each one.
+        if e.get("start") and e["start"] > _dt_date.today().isoformat():
             return False
         if alltime_id == ALLTIME_INTL_ID:
             return _is_international(e)
@@ -687,6 +693,21 @@ ORG_REGIONS = {
     "FPX":  "CN",  "JDG":  "CN",  "NOVA": "CN",  "TEC":  "CN",
     "TYL":  "CN",  "TYLOO":"CN",
 }
+# Later franchise additions that were missing above (their players were being
+# stripped from 2025-26 boards), then every team on the current season's board
+# — from 2027 that includes the open-qualifier teams in each Kickoff/Cup.
+ORG_REGIONS.update({
+    "EF": "EMEA", "PCF": "EMEA", "ULF": "EMEA", "APK": "EMEA",
+    "ENVY": "Americas", "2G": "Americas",
+    "VL": "Pacific", "BLD": "Pacific", "BME": "Pacific",
+})
+try:
+    from MoreTestingMaybeFiles import SEASON_TEAMS as _SEASON_TEAMS
+    for _yr_teams in _SEASON_TEAMS.values():
+        for _o, _r in _yr_teams.items():
+            ORG_REGIONS.setdefault(_o, _r)
+except Exception:
+    pass
 
 # ── Player best-match lookup ──────────────────────────────────────────────────
 
@@ -2279,7 +2300,7 @@ def ranking(stat):
     if stat not in STAT_LABELS:
         return "Unknown stat", 404
 
-    default_id = "2026_stage1"
+    default_id = _most_recent_event_with_data()["id"]
     event_id = request.args.get("event", default_id)
     event = ALLTIME_EVENTS_BY_ID.get(event_id) or next((e for e in ALL_EVENTS if e["id"] == event_id), ALL_EVENTS[0])
     active_region = request.args.get("region", "All")

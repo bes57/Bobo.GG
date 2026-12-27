@@ -80,7 +80,7 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scrapers"))
-from MoreTestingMaybeFiles import ALL_EVENTS
+from MoreTestingMaybeFiles import ALL_EVENTS, CURRENT_SEASON
 
 # TEAM_REGIONS is the site's own org->region map. It is byte-identical to
 # vctmm.benpom.teams.ORG_REGIONS (which is just a re-export of the vendored
@@ -111,13 +111,14 @@ DATA_DIR = os.path.join(ROOT, "data")
 # outputs (e.g. "_not2" = solved with BENPOM_KEEP_UNGAUGED=0) for the hub's
 # include-T2 toggle, without touching the canonical files.
 _OUT_SUFFIX = os.environ.get("BENPOM_OUT_SUFFIX", "")
-OUT_PATH  = os.path.join(DATA_DIR, f"rating_timeline{_OUT_SUFFIX}.json")  # 2026 (live; used by Modern Hub)
+OUT_PATH  = os.path.join(DATA_DIR, f"rating_timeline{_OUT_SUFFIX}.json")  # CURRENT_SEASON (live; used by Modern Hub)
 SITE_MODEL_PATH = os.path.join(DATA_DIR, f"site_model{_OUT_SUFFIX}.json")
 
 def out_path_for_year(year):
-    """Historical years write to rating_timeline_<year>.json. 2026 is live and
-    keeps the bare filename so the Modern Hub doesn't need to change."""
-    if year == 2026:
+    """Historical years write to rating_timeline_<year>.json. The current
+    season (MoreTestingMaybeFiles.CURRENT_SEASON) is live and keeps the bare
+    filename so the Modern Hub doesn't need to change."""
+    if year == CURRENT_SEASON:
         return OUT_PATH
     return os.path.join(DATA_DIR, f"rating_timeline_{year}.json")
 
@@ -194,14 +195,82 @@ for _e in ALL_EVENTS:
         EVENT_DATES.setdefault(_eid, (_e["start"], _e["end"]))
 
 
+# ── Preseason layer (see scrapers/BuildPreseasonRatings.py) ───────────────────
+
+def load_preseason(year=None):
+    """data/preseason_<year>.json as a dict, or None when the season has no
+    preseason file. The file carries each team's player-sum prior, the roster
+    overlap of every past match with the season five, and the list of
+    offseason events that feed the season's day-0 solve."""
+    year = CURRENT_SEASON if year is None else year
+    path = os.path.join(DATA_DIR, f"preseason_{year}.json")
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception as e:
+        print(f"  WARNING: could not read {path}: {e}")
+        return None
+
+
+def _load_offseason_games(pre):
+    """Offseason-event maps as games dated on the season's PRESEASON DAY.
+
+    Dating them there is what keeps history untouched: every solve for a day
+    before the new season sees a chronological prefix that ends before them,
+    so last season's ratings, checkpoints and the beta fit are byte-identical
+    with or without this layer. Rows are flagged `pre` so the walk never
+    reports them as matches."""
+    if not pre:
+        return []
+    pday = datetime.strptime(pre["preseason_day"], "%Y-%m-%d")
+    mr = pd.read_csv(os.path.join(DATA_DIR, "match_results.csv"))
+    mr = mr[mr["MapNum"] != "all"].copy()
+    mr["MapNum"] = mr["MapNum"].astype(str)
+    mr_idx = mr.drop_duplicates(["MatchID", "MapNum"]).set_index(["MatchID", "MapNum"])
+    out = []
+    for eid in pre.get("offseason_events", []):
+        path = os.path.join(DATA_DIR, "maps", f"{eid}.csv")
+        if not os.path.exists(path):
+            continue
+        df = pd.read_csv(path)
+        df["MapNum"] = df["MapNum"].astype(str)
+        df["MapName"] = df["MapName"].astype(str).str.replace("PICK", "", regex=False).str.strip()
+        meta = df.groupby(["MatchID", "MapNum"], sort=False).agg(
+            orgs=("Org", lambda x: list(x.unique())),
+            map_name=("MapName", "first")).reset_index()
+        for _, row in meta.iterrows():
+            key = (int(row["MatchID"]), row["MapNum"])
+            if key not in mr_idx.index:
+                continue
+            winner = mr_idx.loc[key]["WinnerOrg"]
+            losers = [o for o in row["orgs"] if o != winner]
+            if not losers or winner not in row["orgs"]:
+                continue
+            try:
+                wr, lr = map(int, str(mr_idx.loc[key]["Score"]).split("-"))
+            except Exception:
+                continue
+            out.append({"match_id": int(row["MatchID"]), "event_id": eid,
+                        "map_name": row["map_name"], "winner": winner,
+                        "loser": losers[0], "wr": wr, "lr": lr, "date": pday,
+                        "_date_known": True, "pre": True})
+    return out
+
+
 # ── Data loading ───────────────────────────────────────────────────────────────
 
-def load_all_games():
+def load_all_games(include_offseason=False):
     """
     Load every scraped map-level game and attach an actual date.
     Falls back to match_id-rank interpolation within an event if the date
     is not in match_dates.json.
     Returns list of game dicts.
+
+    include_offseason=True appends the current season's offseason games (see
+    _load_offseason_games). The DEFAULT stays False on purpose:
+    testing_lab/engine.py calls load_all_games() for its frozen frame.
     """
     dates_path = os.path.join(DATA_DIR, "match_dates.json")
     match_dates = {}
@@ -323,7 +392,13 @@ def load_all_games():
             gdf.at[i_row, "date"] = start_dt + timedelta(days=int(frac * span))
 
     gdf = gdf.dropna(subset=["date"])
-    return gdf.to_dict("records")
+    games = gdf.to_dict("records")
+    if include_offseason:
+        extra = _load_offseason_games(load_preseason())
+        if extra:
+            print(f"  + {len(extra)} offseason maps dated on the preseason day")
+        games = games + extra
+    return games
 
 
 # ── series enrichment (native ports of the harness helpers) ────────────────────
@@ -378,15 +453,32 @@ class V6Solver:
     branch under the v6 champion config. Gate A checks it against the real
     engine to <= 1e-9 on sampled days at deploy time."""
 
-    def __init__(self, games):
+    def __init__(self, games, preseason="auto"):
         for g in games:
             g["date_s"] = g["date"].strftime("%Y-%m-%d")
         games.sort(key=lambda g: (g["date_s"], g["match_id"]))
         self.games = games
         n_g = len(games)
+        self.pre = load_preseason() if preseason == "auto" else preseason
+        self.is_pre = np.array([bool(g.get("pre")) for g in games])
 
-        teams = sorted({g["winner"] for g in games} | {g["loser"] for g in games})
+        # Team order. The solve pins the scale by replacing the LAST team's
+        # equation with sum(r) = 0, so the order is part of the model: orgs
+        # that only exist in offseason games are slotted in before the last
+        # historical team, never after it. With no games in a prefix such an
+        # org solves to exactly 0 and drops out of the sum, which keeps every
+        # pre-season solve identical to the solve without them.
+        base = sorted({g[k] for g in games if not g.get("pre")
+                       for k in ("winner", "loser")})
+        extra = sorted(({g["winner"] for g in games} | {g["loser"] for g in games}
+                        | set((self.pre or {}).get("teams", {}))) - set(base))
+        teams = (base[:-1] + extra + base[-1:]) if base else extra
         self.teams = teams
+        # The sum(r) = 0 row runs over the historical teams only. Offseason-only
+        # sides carry priors far below zero (open-bracket filler); summing them
+        # in would force the pinned team to absorb hundreds of points.
+        _extra = set(extra)
+        self.sum_row = np.array([0.0 if t in _extra else 1.0 for t in teams])
         self.tidx = {t: i for i, t in enumerate(teams)}
         self.n_t = len(teams)
         self.wi = np.array([self.tidx[g["winner"]] for g in games])
@@ -413,6 +505,7 @@ class V6Solver:
         self._build_po()
         self._build_consistency()
         self._build_year_continuity()
+        self._build_preseason()
 
         self.daily_before = {}       # date_s -> r_vec (chain-solved days only)
         self._chain = None
@@ -423,6 +516,8 @@ class V6Solver:
         self.by_day_match = _derive_day_matches(self.games)
         rows, seen_mid = [], set()
         for (ds, mid), maps in sorted(self.by_day_match.items()):
+            if maps[0].get("pre"):
+                continue          # offseason games are never scored series
             out = _series_outcome(maps)
             if out is None:
                 continue
@@ -516,7 +611,8 @@ class V6Solver:
         # continuity factor per game per possible ref-year, precomputed
         gyears = self.g_date.astype("U4").astype(int)
         ref_years = sorted({int(ds[:4]) for ds in self.g_date} |
-                           {datetime.now().year})
+                           {datetime.now().year} |
+                           ({int(self.pre["year"])} if self.pre else set()))
         cache = {}
 
         def f(org, gyear, ref_year):
@@ -540,8 +636,52 @@ class V6Solver:
             self.cw_by_ref[ry] = cw
             self.cl_by_ref[ry] = cl
 
+    # -- preseason layer --------------------------------------------------------
+    def _build_preseason(self):
+        """Per-game weights and the per-team prior for the preseason season.
+        Everything here is only ever applied when ref_year == self.pre_year."""
+        self.pre_year = None
+        pre = self.pre
+        if not pre:
+            return
+        prm = pre.get("params", {})
+        self.pre_year = int(pre["year"])
+        self.pre_k0 = float(prm.get("PRIOR_K", 12.0))
+        self.pre_h = float(prm.get("PRIOR_HALF_LIFE", 12.0))
+        off_w = float(prm.get("OFFSEASON_WEIGHT", 0.5))
+        ov = pre.get("overlap_lt1", {})
+        # orgs whose current five is known (the board + every side that
+        # played an offseason event) — their past games use roster overlap
+        season = set(pre.get("overlap_orgs") or pre.get("teams", {}))
+        n = len(self.games)
+        # continuity of PAST games for the season's teams = share of that
+        # match's five still on the roster. Other orgs keep v6's factor.
+        cw = self.cw_by_ref.get(self.pre_year, np.ones(n)).copy()
+        cl = self.cl_by_ref.get(self.pre_year, np.ones(n)).copy()
+        gm = np.ones(n)
+        for i, g in enumerate(self.games):
+            if g["winner"] in season:
+                cw[i] = ov.get(f"{g['match_id']}|{g['winner']}", 1.0)
+            if g["loser"] in season:
+                cl[i] = ov.get(f"{g['match_id']}|{g['loser']}", 1.0)
+            if self.is_pre[i]:
+                gm[i] = off_w
+            elif g["date_s"][:4] >= str(self.pre_year):
+                cw[i] = cl[i] = 1.0      # the new season's own games
+        self.pre_cw, self.pre_cl, self.pre_gm = cw, cl, gm
+        self.pre_prior = np.full(self.n_t, np.nan)
+        # unrated offseason opponents: region mean + the estimated T2 offset
+        for org, v in (pre.get("aux_priors") or {}).items():
+            if org in self.tidx:
+                self.pre_prior[self.tidx[org]] = float(v)
+        for org, t in pre.get("teams", {}).items():
+            if org in self.tidx and t.get("prior") is not None:
+                self.pre_prior[self.tidx[org]] = float(t["prior"])
+        # games that count toward fading the prior: real new-season games
+        self.pre_live = (~self.is_pre) & (self.g_date.astype("U4") == str(self.pre_year))
+
     # -- one solve -------------------------------------------------------------
-    def solve(self, n_hist, ref_year, chain):
+    def solve(self, n_hist, ref_year, chain, use_prior=True):
         """Massey solve over the first n_hist games (chronological prefix),
         viewed from a day in ref_year, with region priors from `chain` (the
         previous chain day's solve). Mirrors engine.run()'s inner loop."""
@@ -559,12 +699,17 @@ class V6Solver:
             w_w[rows[iw]] = vals[iw]
             w_l[rows[~iw]] = vals[~iw]
         base = np.sqrt(w_w * w_l)
-        if ref_year in self.cw_by_ref:
+        in_pre = self.pre_year is not None and ref_year == self.pre_year
+        if in_pre:
+            base = base * np.sqrt(self.pre_cw[:n_hist] * self.pre_cl[:n_hist])
+        elif ref_year in self.cw_by_ref:
             base = base * np.sqrt(self.cw_by_ref[ref_year][:n_hist] *
                                   self.cl_by_ref[ref_year][:n_hist])
         mult = np.where(self.champ[:n_hist], CHAMP_MULT, 1.0)
         mult = mult * self.po[:n_hist]
         w = base * mult
+        if in_pre:
+            w = w * self.pre_gm[:n_hist]
 
         wi, li, rdv = self.wi[:n_hist], self.li[:n_hist], self.rd_t[:n_hist]
         M = np.zeros((n_t, n_t))
@@ -584,7 +729,25 @@ class V6Solver:
                     prior[m_reg] = chain[m_reg].mean()
         M[np.diag_indices(n_t)] += REGION_PRIOR_RIDGE
         p += REGION_PRIOR_RIDGE * prior
-        M[-1, :] = 1.0
+        if in_pre and use_prior:
+            # player-sum prior, worth pre_k0 maps on day 0 and halving every
+            # pre_h maps the team plays in the new season
+            live = self.pre_live[:n_hist]
+            played = np.zeros(n_t)
+            np.add.at(played, wi[live], 1.0)
+            np.add.at(played, li[live], 1.0)
+            has = ~np.isnan(self.pre_prior)
+            pv = np.where(has, self.pre_prior, 0.0)
+            k = np.where(has, self.pre_k0 * 0.5 ** (played / self.pre_h), 0.0)
+            M[np.diag_indices(n_t)] += k
+            p += k * pv
+            # Sides outside the four region groups (open-qualifier teams and
+            # their unrated opponents) have no region mean, so the two generic
+            # ridges above pull them to 0 — the level of an average partner
+            # team. Point those ridges at the side's own prior instead.
+            noreg = has & (self.region_idx < 0)
+            p += np.where(noreg, (RIDGE + REGION_PRIOR_RIDGE) * pv, 0.0)
+        M[-1, :] = self.sum_row
         p[-1] = 0.0
         try:
             return np.linalg.solve(M, p)
@@ -605,7 +768,18 @@ class V6Solver:
         all_days = sorted({g["date_s"] for g in self.games})
         # first game dnum per (org, year) for checkpoint membership
         first_in_year = defaultdict(dict)
+        pre_day = (self.pre or {}).get("preseason_day")
+        if self.pre_year is not None:
+            # the season's board is rated from the preseason day on
+            pd0 = int(np.datetime64(pre_day, "D").astype(int))
+            for org in self.pre.get("teams", {}):
+                if org in self.tidx:
+                    first_in_year[org][self.pre_year] = pd0
+            if pre_day not in all_days:
+                all_days = sorted(all_days + [pre_day])
         for i, g in enumerate(self.games):
+            if self.is_pre[i]:
+                continue
             yr = int(g["date_s"][:4])
             for org in (g["winner"], g["loser"]):
                 if yr not in first_in_year[org]:
@@ -631,10 +805,13 @@ class V6Solver:
                 d0 = fy.get(ry)
                 if d0 is not None and d0 <= dnum:
                     ratings[org] = round(float(r_after[self.tidx[org]]), 4)
-            checkpoints.append({"date": day_s, "ratings": ratings})
+            cp = {"date": day_s, "ratings": ratings}
+            if day_s == pre_day:
+                cp["preseason"] = True
+            checkpoints.append(cp)
 
             for (ds, mid), maps in self.by_day_match.items():
-                if ds != day_s:
+                if ds != day_s or maps[0].get("pre"):
                     continue
                 oc = _series_outcome(maps)
                 if oc is None:
@@ -867,7 +1044,7 @@ def main():
     today_s = datetime.now().strftime("%Y-%m-%d")
 
     print("Loading all scraped games with actual dates...")
-    all_games = load_all_games()
+    all_games = load_all_games(include_offseason=True)
     print(f"Loaded {len(all_games)} map games across all events\n")
 
     print("Building v6 walk-forward solve (2023-now)...")

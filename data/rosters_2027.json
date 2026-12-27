@@ -1,0 +1,1455 @@
+{
+ "year": 2027,
+ "scraped": "2026-12-27",
+ "teams": {
+  "100T": {
+   "region": "Americas",
+   "name": "100 Thieves",
+   "partner": true,
+   "vlr_team_id": 120,
+   "players": [
+    {
+     "alias": "vora",
+     "url": "https://www.vlr.gg/player/20140/vora"
+    },
+    {
+     "alias": "Cryocells",
+     "url": "https://www.vlr.gg/player/4147/cryocells"
+    },
+    {
+     "alias": "Asuna",
+     "url": "https://www.vlr.gg/player/601/asuna"
+    },
+    {
+     "alias": "Timotino",
+     "url": "https://www.vlr.gg/player/29893/timotino"
+    },
+    {
+     "alias": "bang",
+     "url": "https://www.vlr.gg/player/3880/bang"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "G2": {
+   "region": "Americas",
+   "name": "G2 Esports",
+   "partner": true,
+   "vlr_team_id": 11058,
+   "players": [
+    {
+     "alias": "kiNgg",
+     "url": "https://www.vlr.gg/player/8549/kingg"
+    },
+    {
+     "alias": "trent",
+     "url": "https://www.vlr.gg/player/15500/trent"
+    },
+    {
+     "alias": "leaf",
+     "url": "https://www.vlr.gg/player/7873/leaf"
+    },
+    {
+     "alias": "Sato",
+     "url": "https://www.vlr.gg/player/21659/sato"
+    },
+    {
+     "alias": "HYUNMIN",
+     "url": "https://www.vlr.gg/player/28400/hyunmin"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "KRÜ": {
+   "region": "Americas",
+   "name": "KRÜ Esports",
+   "partner": true,
+   "vlr_team_id": 2355,
+   "players": [
+    {
+     "alias": "Darker",
+     "url": "https://www.vlr.gg/player/10557/darker"
+    },
+    {
+     "alias": "Shyy",
+     "url": "https://www.vlr.gg/player/24007/shyy"
+    },
+    {
+     "alias": "david",
+     "url": "https://www.vlr.gg/player/12872/david"
+    },
+    {
+     "alias": "raised",
+     "url": "https://www.vlr.gg/player/40858/raised"
+    },
+    {
+     "alias": "benG",
+     "url": "https://www.vlr.gg/player/38857/beng"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/8447/less"
+   ],
+   "note": ""
+  },
+  "LEV": {
+   "region": "Americas",
+   "name": "LEVIATÁN",
+   "partner": true,
+   "vlr_team_id": 2359,
+   "players": [
+    {
+     "alias": "spike",
+     "url": "https://www.vlr.gg/player/21661/spike"
+    },
+    {
+     "alias": "blowz",
+     "url": "https://www.vlr.gg/player/21251/blowz"
+    },
+    {
+     "alias": "Neon",
+     "url": "https://www.vlr.gg/player/29243/neon"
+    },
+    {
+     "alias": "erde",
+     "url": "https://www.vlr.gg/player/29242/erde"
+    },
+    {
+     "alias": "lukxo",
+     "url": "https://www.vlr.gg/player/28716/lukxo"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "LOUD": {
+   "region": "Americas",
+   "name": "LOUD",
+   "partner": true,
+   "vlr_team_id": 6961,
+   "players": [
+    {
+     "alias": "artzin",
+     "url": "https://www.vlr.gg/player/5957/artzin"
+    },
+    {
+     "alias": "basic",
+     "url": "https://www.vlr.gg/player/37354/basic"
+    },
+    {
+     "alias": "DaviH",
+     "url": "https://www.vlr.gg/player/10885/davih"
+    },
+    {
+     "alias": "cortezia",
+     "url": "https://www.vlr.gg/player/5395/cortezia"
+    },
+    {
+     "alias": "tkzin",
+     "url": "https://www.vlr.gg/player/41224/tkzin"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "MIBR": {
+   "region": "Americas",
+   "name": "MIBR",
+   "partner": true,
+   "vlr_team_id": 7386,
+   "players": [],
+   "benched": [
+    "https://www.vlr.gg/player/7603/mazino"
+   ],
+   "note": "only 0 active player(s) listed — roster not fully announced"
+  },
+  "NRG": {
+   "region": "Americas",
+   "name": "NRG",
+   "partner": true,
+   "vlr_team_id": 1034,
+   "players": [
+    {
+     "alias": "Ethan",
+     "url": "https://www.vlr.gg/player/11225/ethan"
+    },
+    {
+     "alias": "mada",
+     "url": "https://www.vlr.gg/player/5132/mada"
+    },
+    {
+     "alias": "eeiu",
+     "url": "https://www.vlr.gg/player/796/eeiu"
+    },
+    {
+     "alias": "skuba",
+     "url": "https://www.vlr.gg/player/11118/skuba"
+    },
+    {
+     "alias": "zekken",
+     "url": "https://www.vlr.gg/player/4004/zekken"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "SEN": {
+   "region": "Americas",
+   "name": "Sentinels",
+   "partner": true,
+   "vlr_team_id": 2,
+   "players": [
+    {
+     "alias": "johnqt",
+     "url": "https://www.vlr.gg/player/1265/johnqt"
+    },
+    {
+     "alias": "keiko",
+     "url": "https://www.vlr.gg/player/11494/keiko"
+    },
+    {
+     "alias": "OXY",
+     "url": "https://www.vlr.gg/player/18796/oxy"
+    },
+    {
+     "alias": "brawk",
+     "url": "https://www.vlr.gg/player/2172/brawk"
+    },
+    {
+     "alias": "canezerra",
+     "url": "https://www.vlr.gg/player/36560/canezerra"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/729/zellsis"
+   ],
+   "note": ""
+  },
+  "SRB": {
+   "region": "Americas",
+   "name": "Shopify Rebellion Black",
+   "partner": false,
+   "vlr_team_id": 9353,
+   "players": [
+    {
+     "alias": "Smoke",
+     "url": "https://www.vlr.gg/player/24228/smoke"
+    },
+    {
+     "alias": "zander",
+     "url": "https://www.vlr.gg/player/8082/zander"
+    },
+    {
+     "alias": "Kyu",
+     "url": "https://www.vlr.gg/player/30470/kyu"
+    },
+    {
+     "alias": "NiSMO",
+     "url": "https://www.vlr.gg/player/4828/nismo"
+    },
+    {
+     "alias": "Boni",
+     "url": "https://www.vlr.gg/player/24553/boni"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "2G": {
+   "region": "Americas",
+   "name": "2Game Esports",
+   "partner": false,
+   "vlr_team_id": 15072,
+   "players": [
+    {
+     "alias": "gobera",
+     "url": "https://www.vlr.gg/player/14950/gobera"
+    },
+    {
+     "alias": "xenom",
+     "url": "https://www.vlr.gg/player/20240/xenom"
+    },
+    {
+     "alias": "prozin",
+     "url": "https://www.vlr.gg/player/1566/prozin"
+    },
+    {
+     "alias": "Zanatsu",
+     "url": "https://www.vlr.gg/player/3455/zanatsu"
+    },
+    {
+     "alias": "frz",
+     "url": "https://www.vlr.gg/player/651/frz"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "9ZG": {
+   "region": "Americas",
+   "name": "9z Globant",
+   "partner": false,
+   "vlr_team_id": 367,
+   "players": [
+    {
+     "alias": "Siduzord",
+     "url": "https://www.vlr.gg/player/3424/siduzord"
+    },
+    {
+     "alias": "Dantedeu5",
+     "url": "https://www.vlr.gg/player/41135/dantedeu5"
+    },
+    {
+     "alias": "Tacolilla",
+     "url": "https://www.vlr.gg/player/3828/tacolilla"
+    },
+    {
+     "alias": "Melser",
+     "url": "https://www.vlr.gg/player/1311/melser"
+    },
+    {
+     "alias": "rubkkoide",
+     "url": "https://www.vlr.gg/player/13860/rubkkoide"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "YFP": {
+   "region": "Americas",
+   "name": "YFP",
+   "partner": false,
+   "vlr_team_id": 5038,
+   "players": [
+    {
+     "alias": "flyuh",
+     "url": "https://www.vlr.gg/player/3685/flyuh"
+    },
+    {
+     "alias": "Jerrwin",
+     "url": "https://www.vlr.gg/player/34057/jerrwin"
+    },
+    {
+     "alias": "moose",
+     "url": "https://www.vlr.gg/player/7458/moose"
+    },
+    {
+     "alias": "Notexxd",
+     "url": "https://www.vlr.gg/player/39021/notexxd"
+    },
+    {
+     "alias": "toozy",
+     "url": "https://www.vlr.gg/player/20959/toozy"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "BBL": {
+   "region": "EMEA",
+   "name": "BBL Esports",
+   "partner": true,
+   "vlr_team_id": 397,
+   "players": [
+    {
+     "alias": "oroni",
+     "url": "https://www.vlr.gg/player/52965/oroni"
+    },
+    {
+     "alias": "ComeBack",
+     "url": "https://www.vlr.gg/player/40591/comeback"
+    },
+    {
+     "alias": "Lar0k",
+     "url": "https://www.vlr.gg/player/31305/lar0k"
+    },
+    {
+     "alias": "Loita",
+     "url": "https://www.vlr.gg/player/24344/loita"
+    },
+    {
+     "alias": "Rosé",
+     "url": "https://www.vlr.gg/player/5565/ros"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/12795/crewen",
+    "https://www.vlr.gg/player/40935/lovers-rock"
+   ],
+   "note": ""
+  },
+  "FNC": {
+   "region": "EMEA",
+   "name": "FNATIC",
+   "partner": true,
+   "vlr_team_id": 2593,
+   "players": [
+    {
+     "alias": "valyn",
+     "url": "https://www.vlr.gg/player/3885/valyn"
+    },
+    {
+     "alias": "marteen",
+     "url": "https://www.vlr.gg/player/10307/marteen"
+    },
+    {
+     "alias": "kaajak",
+     "url": "https://www.vlr.gg/player/9554/kaajak"
+    },
+    {
+     "alias": "Cloud",
+     "url": "https://www.vlr.gg/player/4181/cloud"
+    },
+    {
+     "alias": "Minny",
+     "url": "https://www.vlr.gg/player/23169/minny"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "FUT": {
+   "region": "EMEA",
+   "name": "FUT Esports",
+   "partner": true,
+   "vlr_team_id": 1184,
+   "players": [
+    {
+     "alias": "yetujey",
+     "url": "https://www.vlr.gg/player/8369/yetujey"
+    },
+    {
+     "alias": "aspas",
+     "url": "https://www.vlr.gg/player/8480/aspas"
+    },
+    {
+     "alias": "hezacoil",
+     "url": "https://www.vlr.gg/player/55694/hezacoil"
+    },
+    {
+     "alias": "batujnax",
+     "url": "https://www.vlr.gg/player/18615/batujnax"
+    },
+    {
+     "alias": "Wo0t",
+     "url": "https://www.vlr.gg/player/21328/wo0t"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "M8": {
+   "region": "EMEA",
+   "name": "Gentle Mates",
+   "partner": true,
+   "vlr_team_id": 12694,
+   "players": [
+    {
+     "alias": "Boaster",
+     "url": "https://www.vlr.gg/player/438/boaster"
+    },
+    {
+     "alias": "Alfajer",
+     "url": "https://www.vlr.gg/player/9810/alfajer"
+    },
+    {
+     "alias": "Ruxic",
+     "url": "https://www.vlr.gg/player/18677/ruxic"
+    },
+    {
+     "alias": "kozzy",
+     "url": "https://www.vlr.gg/player/55681/kozzy"
+    },
+    {
+     "alias": "MAGNUM",
+     "url": "https://www.vlr.gg/player/2173/magnum"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "KC": {
+   "region": "EMEA",
+   "name": "Karmine Corp",
+   "partner": true,
+   "vlr_team_id": 8877,
+   "players": [
+    {
+     "alias": "Avez",
+     "url": "https://www.vlr.gg/player/5654/avez"
+    },
+    {
+     "alias": "dos9",
+     "url": "https://www.vlr.gg/player/16215/dos9"
+    },
+    {
+     "alias": "LewN",
+     "url": "https://www.vlr.gg/player/20144/lewn"
+    },
+    {
+     "alias": "SUYGETSU",
+     "url": "https://www.vlr.gg/player/2858/suygetsu"
+    },
+    {
+     "alias": "N4RRATE",
+     "url": "https://www.vlr.gg/player/36245/n4rrate"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/1428/sheydos"
+   ],
+   "note": ""
+  },
+  "TH": {
+   "region": "EMEA",
+   "name": "Team Heretics",
+   "partner": true,
+   "vlr_team_id": 1001,
+   "players": [
+    {
+     "alias": "chloric",
+     "url": "https://www.vlr.gg/player/15639/chloric"
+    },
+    {
+     "alias": "RieNs",
+     "url": "https://www.vlr.gg/player/10971/riens"
+    },
+    {
+     "alias": "benjyfishy",
+     "url": "https://www.vlr.gg/player/29873/benjyfishy"
+    },
+    {
+     "alias": "Jamelinho213",
+     "url": "https://www.vlr.gg/player/57336/jamelinho213"
+    },
+    {
+     "alias": "hiro",
+     "url": "https://www.vlr.gg/player/29867/hiro"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "TL": {
+   "region": "EMEA",
+   "name": "Team Liquid",
+   "partner": true,
+   "vlr_team_id": 474,
+   "players": [
+    {
+     "alias": "nAts",
+     "url": "https://www.vlr.gg/player/457/nats"
+    },
+    {
+     "alias": "GSR",
+     "url": "https://www.vlr.gg/player/50813/gsr"
+    },
+    {
+     "alias": "Kicks",
+     "url": "https://www.vlr.gg/player/11134/kicks"
+    },
+    {
+     "alias": "Kachoww",
+     "url": "https://www.vlr.gg/player/58496/kachoww"
+    },
+    {
+     "alias": "kamo",
+     "url": "https://www.vlr.gg/player/14681/kamo"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "VIT": {
+   "region": "EMEA",
+   "name": "Team Vitality",
+   "partner": true,
+   "vlr_team_id": 2059,
+   "players": [
+    {
+     "alias": "Jamppi",
+     "url": "https://www.vlr.gg/player/9780/jamppi"
+    },
+    {
+     "alias": "jawgemo",
+     "url": "https://www.vlr.gg/player/3993/jawgemo"
+    },
+    {
+     "alias": "PROFEK",
+     "url": "https://www.vlr.gg/player/5554/profek"
+    },
+    {
+     "alias": "Chronicle",
+     "url": "https://www.vlr.gg/player/458/chronicle"
+    },
+    {
+     "alias": "Sayonara",
+     "url": "https://www.vlr.gg/player/33902/sayonara"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "BAR": {
+   "region": "EMEA",
+   "name": "Barça eSports",
+   "partner": false,
+   "vlr_team_id": 14461,
+   "players": [
+    {
+     "alias": "Fit1nho",
+     "url": "https://www.vlr.gg/player/292/fit1nho"
+    },
+    {
+     "alias": "Pa1ze",
+     "url": "https://www.vlr.gg/player/24424/pa1ze"
+    },
+    {
+     "alias": "MONSTEERR",
+     "url": "https://www.vlr.gg/player/3127/monsteerr"
+    },
+    {
+     "alias": "Proxh",
+     "url": "https://www.vlr.gg/player/45494/proxh"
+    },
+    {
+     "alias": "purp0",
+     "url": "https://www.vlr.gg/player/1885/purp0"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "MDR": {
+   "region": "EMEA",
+   "name": "Mandatory",
+   "partner": false,
+   "vlr_team_id": 7967,
+   "players": [
+    {
+     "alias": "starxo",
+     "url": "https://www.vlr.gg/player/565/starxo"
+    },
+    {
+     "alias": "runneR",
+     "url": "https://www.vlr.gg/player/21610/runner"
+    },
+    {
+     "alias": "MiniBoo",
+     "url": "https://www.vlr.gg/player/18350/miniboo"
+    },
+    {
+     "alias": "Veqaj",
+     "url": "https://www.vlr.gg/player/12928/veqaj"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/13258/cyvoph",
+    "https://www.vlr.gg/player/113/hyp"
+   ],
+   "note": "only 4 active player(s) listed — roster not fully announced"
+  },
+  "MMM": {
+   "region": "EMEA",
+   "name": "Mix My Miks",
+   "partner": false,
+   "vlr_team_id": 23069,
+   "players": [
+    {
+     "alias": "nysHAA",
+     "url": "https://www.vlr.gg/player/40587/nyshaa"
+    },
+    {
+     "alias": "ip0TT",
+     "url": "https://www.vlr.gg/player/10137/ip0tt"
+    },
+    {
+     "alias": "Yuta",
+     "url": "https://www.vlr.gg/player/15969/yuta"
+    },
+    {
+     "alias": "Neptunee",
+     "url": "https://www.vlr.gg/player/54973/neptunee"
+    },
+    {
+     "alias": "Tr0mA",
+     "url": "https://www.vlr.gg/player/54425/tr0ma"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "GS": {
+   "region": "EMEA",
+   "name": "Galatasaray",
+   "partner": false,
+   "vlr_team_id": 4572,
+   "players": [
+    {
+     "alias": "nekky",
+     "url": "https://www.vlr.gg/player/12670/nekky"
+    },
+    {
+     "alias": "WerlasS",
+     "url": "https://www.vlr.gg/player/13545/werlass"
+    },
+    {
+     "alias": "Padisah",
+     "url": "https://www.vlr.gg/player/10152/padisah"
+    },
+    {
+     "alias": "Zeask",
+     "url": "https://www.vlr.gg/player/13557/zeask"
+    },
+    {
+     "alias": "Slaughter",
+     "url": "https://www.vlr.gg/player/33551/slaughter"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "CR": {
+   "region": "Pacific",
+   "name": "Crazy Raccoon",
+   "partner": true,
+   "vlr_team_id": 277,
+   "players": [
+    {
+     "alias": "Meiy",
+     "url": "https://www.vlr.gg/player/6672/meiy"
+    },
+    {
+     "alias": "SugarZ3ro",
+     "url": "https://www.vlr.gg/player/6668/sugarz3ro"
+    },
+    {
+     "alias": "CLZ",
+     "url": "https://www.vlr.gg/player/2615/clz"
+    },
+    {
+     "alias": "Akame",
+     "url": "https://www.vlr.gg/player/13002/akame"
+    },
+    {
+     "alias": "Aace",
+     "url": "https://www.vlr.gg/player/43064/aace"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "FS": {
+   "region": "Pacific",
+   "name": "FULL SENSE",
+   "partner": true,
+   "vlr_team_id": 4050,
+   "players": [
+    {
+     "alias": "Kr1stal",
+     "url": "https://www.vlr.gg/player/5796/kr1stal"
+    },
+    {
+     "alias": "JitBoyS",
+     "url": "https://www.vlr.gg/player/13788/jitboys"
+    },
+    {
+     "alias": "Killua",
+     "url": "https://www.vlr.gg/player/13784/killua"
+    },
+    {
+     "alias": "seph1roth",
+     "url": "https://www.vlr.gg/player/27244/seph1roth"
+    },
+    {
+     "alias": "ara",
+     "url": "https://www.vlr.gg/player/11332/ara"
+    }
+   ],
+   "benched": [],
+   "note": "6 active listed; kept the five who played most recently"
+  },
+  "GAM": {
+   "region": "Pacific",
+   "name": "GAM Esports",
+   "partner": true,
+   "vlr_team_id": 23700,
+   "players": [
+    {
+     "alias": "Mihlog",
+     "url": "https://www.vlr.gg/player/36180/mihlog"
+    },
+    {
+     "alias": "gin",
+     "url": "https://www.vlr.gg/player/14254/gin"
+    },
+    {
+     "alias": "K1LLERS",
+     "url": "https://www.vlr.gg/player/8036/k1llers"
+    },
+    {
+     "alias": "Suka",
+     "url": "https://www.vlr.gg/player/14209/suka"
+    },
+    {
+     "alias": "crazyguy",
+     "url": "https://www.vlr.gg/player/1430/crazyguy"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "GEN": {
+   "region": "Pacific",
+   "name": "Gen.G",
+   "partner": true,
+   "vlr_team_id": 17,
+   "players": [
+    {
+     "alias": "Ray",
+     "url": "https://www.vlr.gg/player/60576/ray"
+    },
+    {
+     "alias": "Karon",
+     "url": "https://www.vlr.gg/player/34974/karon"
+    },
+    {
+     "alias": "t3xture",
+     "url": "https://www.vlr.gg/player/9196/t3xture"
+    },
+    {
+     "alias": "Dambi",
+     "url": "https://www.vlr.gg/player/31827/dambi"
+    },
+    {
+     "alias": "MaKo",
+     "url": "https://www.vlr.gg/player/4462/mako"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/62291/xiesta",
+    "https://www.vlr.gg/player/51099/zynx",
+    "https://www.vlr.gg/player/48925/raxcal"
+   ],
+   "note": ""
+  },
+  "PRX": {
+   "region": "Pacific",
+   "name": "Paper Rex",
+   "partner": true,
+   "vlr_team_id": 624,
+   "players": [
+    {
+     "alias": "invy",
+     "url": "https://www.vlr.gg/player/8504/invy"
+    },
+    {
+     "alias": "f0rsakeN",
+     "url": "https://www.vlr.gg/player/9801/f0rsaken"
+    },
+    {
+     "alias": "something",
+     "url": "https://www.vlr.gg/player/17086/something"
+    },
+    {
+     "alias": "primmie",
+     "url": "https://www.vlr.gg/player/25255/primmie"
+    },
+    {
+     "alias": "PatMen",
+     "url": "https://www.vlr.gg/player/13744/patmen"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "RRQ": {
+   "region": "Pacific",
+   "name": "Rex Regum Qeon",
+   "partner": true,
+   "vlr_team_id": 878,
+   "players": [
+    {
+     "alias": "Monyet",
+     "url": "https://www.vlr.gg/player/8497/monyet"
+    },
+    {
+     "alias": "xffero",
+     "url": "https://www.vlr.gg/player/4871/xffero"
+    },
+    {
+     "alias": "Jemkin",
+     "url": "https://www.vlr.gg/player/24895/jemkin"
+    },
+    {
+     "alias": "Autumn",
+     "url": "https://www.vlr.gg/player/872/autumn"
+    },
+    {
+     "alias": "xavi8k",
+     "url": "https://www.vlr.gg/player/7754/xavi8k"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "T1": {
+   "region": "Pacific",
+   "name": "T1",
+   "partner": true,
+   "vlr_team_id": 14,
+   "players": [
+    {
+     "alias": "stax",
+     "url": "https://www.vlr.gg/player/485/stax"
+    },
+    {
+     "alias": "TenZ",
+     "url": "https://www.vlr.gg/player/9/tenz"
+    },
+    {
+     "alias": "BuZz",
+     "url": "https://www.vlr.gg/player/804/buzz"
+    },
+    {
+     "alias": "iZu",
+     "url": "https://www.vlr.gg/player/29833/izu"
+    },
+    {
+     "alias": "crashies",
+     "url": "https://www.vlr.gg/player/4/crashies"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "ZETA": {
+   "region": "Pacific",
+   "name": "ZETA DIVISION",
+   "partner": true,
+   "vlr_team_id": 5448,
+   "players": [
+    {
+     "alias": "Absol",
+     "url": "https://www.vlr.gg/player/34776/absol"
+    },
+    {
+     "alias": "SyouTa",
+     "url": "https://www.vlr.gg/player/12990/syouta"
+    },
+    {
+     "alias": "eKo",
+     "url": "https://www.vlr.gg/player/1960/eko"
+    },
+    {
+     "alias": "KEN",
+     "url": "https://www.vlr.gg/player/45962/ken"
+    },
+    {
+     "alias": "yatsuka",
+     "url": "https://www.vlr.gg/player/29843/yatsuka"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "VL": {
+   "region": "Pacific",
+   "name": "VARREL",
+   "partner": false,
+   "vlr_team_id": 11229,
+   "players": [
+    {
+     "alias": "Raxcal",
+     "url": "https://www.vlr.gg/player/48925/raxcal"
+    },
+    {
+     "alias": "XuNa",
+     "url": "https://www.vlr.gg/player/42733/xuna"
+    },
+    {
+     "alias": "Ash",
+     "url": "https://www.vlr.gg/player/25017/ash"
+    },
+    {
+     "alias": "Foxy9",
+     "url": "https://www.vlr.gg/player/11600/foxy9"
+    },
+    {
+     "alias": "Jinboong",
+     "url": "https://www.vlr.gg/player/4052/jinboong"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "QTD": {
+   "region": "Pacific",
+   "name": "QT DIG∞",
+   "partner": false,
+   "vlr_team_id": 18299,
+   "players": [
+    {
+     "alias": "Kippei",
+     "url": "https://www.vlr.gg/player/48431/kippei"
+    },
+    {
+     "alias": "Misaya",
+     "url": "https://www.vlr.gg/player/10628/misaya"
+    },
+    {
+     "alias": "yuran",
+     "url": "https://www.vlr.gg/player/29840/yuran"
+    },
+    {
+     "alias": "Meteor",
+     "url": "https://www.vlr.gg/player/13039/meteor"
+    },
+    {
+     "alias": "TenTen",
+     "url": "https://www.vlr.gg/player/29839/tenten"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "XIP": {
+   "region": "Pacific",
+   "name": "Xipto Esports",
+   "partner": false,
+   "vlr_team_id": 17167,
+   "players": [
+    {
+     "alias": "canady",
+     "url": "https://www.vlr.gg/player/41702/canady"
+    },
+    {
+     "alias": "doffy",
+     "url": "https://www.vlr.gg/player/48516/doffy"
+    },
+    {
+     "alias": "aLerT",
+     "url": "https://www.vlr.gg/player/2366/alert"
+    },
+    {
+     "alias": "Surf",
+     "url": "https://www.vlr.gg/player/23062/surf"
+    },
+    {
+     "alias": "endoist",
+     "url": "https://www.vlr.gg/player/41694/endoist"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "SP": {
+   "region": "Pacific",
+   "name": "Sharper Esports",
+   "partner": false,
+   "vlr_team_id": 623,
+   "players": [
+    {
+     "alias": "PTC",
+     "url": "https://www.vlr.gg/player/3401/ptc"
+    },
+    {
+     "alias": "Kadoom",
+     "url": "https://www.vlr.gg/player/12098/kadoom"
+    },
+    {
+     "alias": "Apinya",
+     "url": "https://www.vlr.gg/player/15897/apinya"
+    },
+    {
+     "alias": "Laz",
+     "url": "https://www.vlr.gg/player/8582/laz"
+    },
+    {
+     "alias": "niffy",
+     "url": "https://www.vlr.gg/player/19150/niffy"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "AG": {
+   "region": "CN",
+   "name": "All Gamers",
+   "partner": true,
+   "vlr_team_id": 1119,
+   "players": [
+    {
+     "alias": "Shr1mp",
+     "url": "https://www.vlr.gg/player/25494/shr1mp"
+    },
+    {
+     "alias": "Spring",
+     "url": "https://www.vlr.gg/player/14125/spring"
+    },
+    {
+     "alias": "Jinggg",
+     "url": "https://www.vlr.gg/player/7378/jinggg"
+    },
+    {
+     "alias": "K1ra",
+     "url": "https://www.vlr.gg/player/46748/k1ra"
+    },
+    {
+     "alias": "f4ngeer",
+     "url": "https://www.vlr.gg/player/21216/f4ngeer"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "EDG": {
+   "region": "CN",
+   "name": "EDward Gaming",
+   "partner": true,
+   "vlr_team_id": 1120,
+   "players": [
+    {
+     "alias": "yosemite",
+     "url": "https://www.vlr.gg/player/6022/yosemite"
+    },
+    {
+     "alias": "iamgrq",
+     "url": "https://www.vlr.gg/player/58959/iamgrq"
+    },
+    {
+     "alias": "Rossy",
+     "url": "https://www.vlr.gg/player/1129/rossy"
+    },
+    {
+     "alias": "Jieni7",
+     "url": "https://www.vlr.gg/player/51244/jieni7"
+    },
+    {
+     "alias": "stew",
+     "url": "https://www.vlr.gg/player/16924/stew"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "BLG": {
+   "region": "CN",
+   "name": "Bilibili Gaming",
+   "partner": true,
+   "vlr_team_id": 12010,
+   "players": [
+    {
+     "alias": "Smoggy",
+     "url": "https://www.vlr.gg/player/4742/smoggy"
+    },
+    {
+     "alias": "nephh",
+     "url": "https://www.vlr.gg/player/10698/nephh"
+    },
+    {
+     "alias": "whzy",
+     "url": "https://www.vlr.gg/player/4885/whzy"
+    },
+    {
+     "alias": "Knight",
+     "url": "https://www.vlr.gg/player/4774/knight"
+    },
+    {
+     "alias": "alvin",
+     "url": "https://www.vlr.gg/player/17770/alvin"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/62947/yilai",
+    "https://www.vlr.gg/player/56260/bud",
+    "https://www.vlr.gg/player/64029/ft",
+    "https://www.vlr.gg/player/40845/levius"
+   ],
+   "note": "6 active listed; kept the five who played most recently"
+  },
+  "JDG": {
+   "region": "CN",
+   "name": "JD Gaming",
+   "partner": true,
+   "vlr_team_id": 13576,
+   "players": [
+    {
+     "alias": "Yuicaw",
+     "url": "https://www.vlr.gg/player/11218/yuicaw"
+    },
+    {
+     "alias": "jkuro",
+     "url": "https://www.vlr.gg/player/3519/jkuro"
+    },
+    {
+     "alias": "BerLIN",
+     "url": "https://www.vlr.gg/player/7857/berlin"
+    },
+    {
+     "alias": "zhe",
+     "url": "https://www.vlr.gg/player/49476/zhe"
+    },
+    {
+     "alias": "glacier",
+     "url": "https://www.vlr.gg/player/49973/glacier"
+    }
+   ],
+   "benched": [],
+   "note": "6 active listed; kept the five who played most recently"
+  },
+  "TE": {
+   "region": "CN",
+   "name": "Trace Esports",
+   "partner": true,
+   "vlr_team_id": 12685,
+   "players": [
+    {
+     "alias": "CHICHOO",
+     "url": "https://www.vlr.gg/player/15559/chichoo"
+    },
+    {
+     "alias": "nobody",
+     "url": "https://www.vlr.gg/player/3017/nobody"
+    },
+    {
+     "alias": "Nicc",
+     "url": "https://www.vlr.gg/player/11524/nicc"
+    },
+    {
+     "alias": "Kai",
+     "url": "https://www.vlr.gg/player/37494/kai"
+    },
+    {
+     "alias": "deLb",
+     "url": "https://www.vlr.gg/player/10821/delb"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/5011/abo",
+    "https://www.vlr.gg/player/66427/toosy"
+   ],
+   "note": "7 active listed; kept the five who played most recently"
+  },
+  "TYL": {
+   "region": "CN",
+   "name": "TYLOO",
+   "partner": true,
+   "vlr_team_id": 731,
+   "players": [
+    {
+     "alias": "SiuFatBB",
+     "url": "https://www.vlr.gg/player/7849/siufatbb"
+    },
+    {
+     "alias": "Sharks",
+     "url": "https://www.vlr.gg/player/64849/sharks"
+    },
+    {
+     "alias": "splash",
+     "url": "https://www.vlr.gg/player/36685/splash"
+    },
+    {
+     "alias": "slowly",
+     "url": "https://www.vlr.gg/player/41739/slowly"
+    },
+    {
+     "alias": "xihe",
+     "url": "https://www.vlr.gg/player/64854/xihe"
+    }
+   ],
+   "benched": [],
+   "note": ""
+  },
+  "WBG": {
+   "region": "CN",
+   "name": "Weibo Gaming",
+   "partner": true,
+   "vlr_team_id": 1224,
+   "players": [
+    {
+     "alias": "BABYBAY",
+     "url": "https://www.vlr.gg/player/2170/babybay"
+    },
+    {
+     "alias": "Lysoar",
+     "url": "https://www.vlr.gg/player/37489/lysoar"
+    },
+    {
+     "alias": "Erv",
+     "url": "https://www.vlr.gg/player/55085/erv"
+    },
+    {
+     "alias": "heybay",
+     "url": "https://www.vlr.gg/player/4712/heybay"
+    },
+    {
+     "alias": "Satoshi",
+     "url": "https://www.vlr.gg/player/46532/satoshi"
+    }
+   ],
+   "benched": [],
+   "note": "7 active listed; kept the five who played most recently"
+  },
+  "XLG": {
+   "region": "CN",
+   "name": "Xi Lai Gaming",
+   "partner": true,
+   "vlr_team_id": 13581,
+   "players": [
+    {
+     "alias": "d4v41",
+     "url": "https://www.vlr.gg/player/9803/d4v41"
+    },
+    {
+     "alias": "ZmjjKK",
+     "url": "https://www.vlr.gg/player/3520/zmjjkk"
+    },
+    {
+     "alias": "WsLeo",
+     "url": "https://www.vlr.gg/player/24308/wsleo"
+    },
+    {
+     "alias": "happywei",
+     "url": "https://www.vlr.gg/player/37927/happywei"
+    }
+   ],
+   "benched": [],
+   "note": "only 4 active player(s) listed — roster not fully announced"
+  },
+  "DRG": {
+   "region": "CN",
+   "name": "Dragon Ranger Gaming",
+   "partner": false,
+   "vlr_team_id": 11981,
+   "players": [
+    {
+     "alias": "Flex1n",
+     "url": "https://www.vlr.gg/player/4705/flex1n"
+    },
+    {
+     "alias": "Life",
+     "url": "https://www.vlr.gg/player/3028/life"
+    },
+    {
+     "alias": "AAAAY",
+     "url": "https://www.vlr.gg/player/19530/aaaay"
+    },
+    {
+     "alias": "SpiritZ1",
+     "url": "https://www.vlr.gg/player/31753/spiritz1"
+    },
+    {
+     "alias": "lucas",
+     "url": "https://www.vlr.gg/player/19677/lucas"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/55817/verse"
+   ],
+   "note": ""
+  },
+  "NOVA": {
+   "region": "CN",
+   "name": "Nova Esports",
+   "partner": false,
+   "vlr_team_id": 12064,
+   "players": [
+    {
+     "alias": "qiutiaN",
+     "url": "https://www.vlr.gg/player/43007/qiutian"
+    },
+    {
+     "alias": "cb",
+     "url": "https://www.vlr.gg/player/39697/cb"
+    },
+    {
+     "alias": "Ezeir",
+     "url": "https://www.vlr.gg/player/46460/ezeir"
+    },
+    {
+     "alias": "GuanG",
+     "url": "https://www.vlr.gg/player/41054/guang"
+    },
+    {
+     "alias": "swagzor",
+     "url": "https://www.vlr.gg/player/45492/swagzor"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/39060/kodeth",
+    "https://www.vlr.gg/player/34181/green"
+   ],
+   "note": ""
+  },
+  "AQ": {
+   "region": "CN",
+   "name": "Any Questions Gaming",
+   "partner": false,
+   "vlr_team_id": 19531,
+   "players": [
+    {
+     "alias": "Juicy",
+     "url": "https://www.vlr.gg/player/7426/juicy"
+    },
+    {
+     "alias": "Scales",
+     "url": "https://www.vlr.gg/player/39485/scales"
+    },
+    {
+     "alias": "S1Mon",
+     "url": "https://www.vlr.gg/player/13768/s1mon"
+    },
+    {
+     "alias": "5CM",
+     "url": "https://www.vlr.gg/player/47101/5cm"
+    },
+    {
+     "alias": "koalanoob",
+     "url": "https://www.vlr.gg/player/3722/koalanoob"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/58958/yanggg"
+   ],
+   "note": ""
+  },
+  "AT": {
+   "region": "CN",
+   "name": "A Team",
+   "partner": false,
+   "vlr_team_id": 20603,
+   "players": [
+    {
+     "alias": "monk",
+     "url": "https://www.vlr.gg/player/14431/monk"
+    },
+    {
+     "alias": "Folykiki",
+     "url": "https://www.vlr.gg/player/56305/folykiki"
+    },
+    {
+     "alias": "Layla",
+     "url": "https://www.vlr.gg/player/8240/layla"
+    },
+    {
+     "alias": "nizhaoTZH",
+     "url": "https://www.vlr.gg/player/4880/nizhaotzh"
+    },
+    {
+     "alias": "neveR",
+     "url": "https://www.vlr.gg/player/7107/never"
+    }
+   ],
+   "benched": [
+    "https://www.vlr.gg/player/14444/eren",
+    "https://www.vlr.gg/player/42513/dingwei",
+    "https://www.vlr.gg/player/15549/pink",
+    "https://www.vlr.gg/player/14440/chaos"
+   ],
+   "note": ""
+  }
+ }
+}

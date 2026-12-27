@@ -30,7 +30,7 @@ def _chart_payload():
     `m` object (win/loss, opponent, score, rating delta, per-map breakdown) so the
     frontend can draw hover-able green/red match dots like the Modern Hub."""
     try:
-        tl = json.load(open(os.path.join(_ROOT, 'data', 'rating_timeline.json')))
+        tl = json.load(open(os.path.join(_ROOT, 'data', 'rating_timeline_2026.json' if os.path.exists(os.path.join(_ROOT, 'data', 'rating_timeline_2026.json')) else 'rating_timeline.json')))
     except Exception:
         return {'series': {}, 'region': _TEAM_REGION, 'colors': _REGION_COLOR}
     cps = tl.get('checkpoints', [])
@@ -135,7 +135,7 @@ def _bracket_cards():
     try:
         vm = json.load(open(os.path.join(_ROOT, 'data', 'veto_model.json')))
         mr = json.load(open(os.path.join(_ROOT, 'data', 'map_ratings.json')))
-        tl = json.load(open(os.path.join(_ROOT, 'data', 'rating_timeline.json')))
+        tl = json.load(open(os.path.join(_ROOT, 'data', 'rating_timeline_2026.json' if os.path.exists(os.path.join(_ROOT, 'data', 'rating_timeline_2026.json')) else 'rating_timeline.json')))
     except Exception:
         return {}
     snap = '2026_after_london'
