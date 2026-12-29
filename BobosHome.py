@@ -16,6 +16,7 @@ from ChampionshipDNA import article_championship_dna_bp
 from Top10Shanghai import article_top10_shanghai_bp
 from ChampionsGrandFinalsPreview import article_gf_preview_bp
 from OffseasonMoves import article_offseason_moves_bp
+from PreseasonPowerRankings import article_preseason_rankings_bp
 from MapElo import mapelo_bp
 from InternationalEvents import intl_bp
 from MatchDataExplorer import match_data_bp
@@ -34,6 +35,7 @@ app.register_blueprint(article_championship_dna_bp, url_prefix="/articles/champi
 app.register_blueprint(article_top10_shanghai_bp, url_prefix="/articles/top10-champions-shanghai")
 app.register_blueprint(article_gf_preview_bp, url_prefix="/articles/champions-shanghai-grand-finals-preview")
 app.register_blueprint(article_offseason_moves_bp, url_prefix="/articles/offseason-moves")
+app.register_blueprint(article_preseason_rankings_bp, url_prefix="/articles/preseason-power-rankings")
 app.register_blueprint(mapelo_bp, url_prefix="/mapelo")
 app.register_blueprint(intl_bp, url_prefix="/intl")
 app.register_blueprint(match_data_bp, url_prefix="/match-data")
@@ -414,6 +416,11 @@ def _build_alpha_data():
 # article cards, and the /articles/ index). Add a new article here and every
 # page updates and re-sorts by date automatically.
 ARTICLES = [
+    {"href": "/articles/preseason-power-rankings/",
+     "title": "VCT 2027 Preseason BenPom Rankings",
+     "desc": "After building out the model and running tests over historical data, the preseason BenPom ratings for VCT 2027 are available now on Bobo-gg!",
+     "img": "/static/preseason/cover.jpg", "date": "2026-12-29",
+     "cats": ["research", "preview"]},
     {"href": "/articles/offseason-moves/",
      "title": "The best, the worst, and the most surprising moves of the offseason",
      "desc": "This signing of Erde and Lukxo may be the greatest 1-2 punch signing in the history of VCT",
