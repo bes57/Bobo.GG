@@ -108,7 +108,7 @@ ALL_EVENTS = [
         "id": "2027_kickoff",
         "label": "2027 Kickoff",
         "year": 2027,
-        "start": "2027-01-12",
+        "start": "2027-01-11",
         "end":   "2027-02-07",
         "regions": {
             "Americas": "https://www.vlr.gg/event/stats/3178/vct-2027-americas-kickoff",

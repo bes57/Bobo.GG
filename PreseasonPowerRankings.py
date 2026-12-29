@@ -241,6 +241,53 @@ __TIERS__
 """
 
 
+def freeze_snapshot(year=2027):
+    """Rewrite the frozen snapshot from data/preseason_<year>.json. Run by hand
+    (python3 PreseasonPowerRankings.py) when the preseason ratings are rebuilt
+    and the article should follow; the page never reads the live file.
+
+    Each rating is split into three scores that add up to it:
+      prev_year  the returning players' share of the roster prior, plus the
+                 pull of last season's results on it
+      roster     the share of every slot not filled by a returning player
+      offseason  how far the rating moved once offseason results were added
+    A slot's share is a fifth of the region mean plus that player's value."""
+    doc = json.load(open(os.path.join(ROOT, "data", f"preseason_{year}.json"), encoding="utf-8"))
+    rows = []
+    for org, t in doc["teams"].items():
+        share = t["region_mean"] / 5.0
+        ret = [p for p in t["players"] if p["status"] == "returning"]
+        oth = [p for p in t["players"] if p["status"] != "returning"]
+        prev = sum(share + p["value"] for p in ret)
+        rost = sum(share + p["value"] for p in oth) + (5 - len(t["players"])) * share
+        off = t.get("offseason_effect", 0.0)
+        resid = t.get("rating_no_offseason", t["rating"]) - t["prior"]
+        if ret:
+            prev += resid
+        else:
+            rost += resid
+        r, c1, c3 = round(t["rating"], 2), round(prev, 2), round(off, 2)
+        c2 = round(r - c1 - c3, 2)
+        if len(ret) == 5:           # nobody new: rounding leftovers stay with the carried score
+            c1, c2 = round(r - c3, 2), 0.0
+        assert abs(c2 - rost) < 0.03, (org, c2, rost)
+        rows.append({"org": org, "name": t["name"], "region": t["region"], "rating": t["rating"],
+                     "rank": t["rank"], "returning": len(ret), "prev_year": c1, "roster": c2,
+                     "offseason": c3, "offseason_maps": t.get("offseason_maps", 0)})
+    rows.sort(key=lambda x: x["rank"])
+    from datetime import date
+    with open(SNAPSHOT, "w", encoding="utf-8") as fh:
+        json.dump({"as_of": date.today().isoformat(), "source": f"data/preseason_{year}.json",
+                   "teams": rows}, fh, ensure_ascii=False, indent=1)
+    return rows
+
+
 @article_preseason_rankings_bp.route("/")
 def article_preseason_rankings():
     return PAGE_HTML.replace("__TIERS__", _tiers_html())
+
+
+if __name__ == "__main__":
+    for r in freeze_snapshot():
+        print(f"{r['rank']:2d} {r['org']:5s} {r['rating']:+6.2f} = {r['prev_year']:+6.2f} "
+              f"{r['roster']:+6.2f} {r['offseason']:+6.2f}  ({r['returning']} returning)")

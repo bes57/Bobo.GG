@@ -159,11 +159,30 @@
    "name": "MIBR",
    "partner": true,
    "vlr_team_id": 7386,
-   "players": [],
-   "benched": [
-    "https://www.vlr.gg/player/7603/mazino"
+   "players": [
+    {
+     "alias": "dgzin",
+     "url": "https://www.vlr.gg/player/8873/dgzin"
+    },
+    {
+     "alias": "mazino",
+     "url": "https://www.vlr.gg/player/7603/mazino"
+    },
+    {
+     "alias": "Kring",
+     "url": "https://www.vlr.gg/player/32675/kring"
+    },
+    {
+     "alias": "turkish",
+     "url": "https://www.vlr.gg/player/32801/turkish"
+    },
+    {
+     "alias": "phc",
+     "url": "https://www.vlr.gg/player/36433/phc"
+    }
    ],
-   "note": "only 0 active player(s) listed — roster not fully announced"
+   "benched": [],
+   "note": ""
   },
   "NRG": {
    "region": "Americas",

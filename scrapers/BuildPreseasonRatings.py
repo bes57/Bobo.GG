@@ -254,11 +254,36 @@ def scrape_rosters(year):
     print(f"Saved {rosters_path(year)} ({len(out)} teams)")
 
 
+# Rosters confirmed by hand before the VLR team page lists them. Applied only
+# while the scraped page still shows fewer than five active players, so the
+# scrape takes over again once VLR catches up.
+ROSTER_OVERRIDES = {
+    2027: {
+        "MIBR": [   # confirmed 2026-12-29; VLR page listed no active players
+            ("dgzin",   "https://www.vlr.gg/player/8873/dgzin"),
+            ("mazino",  "https://www.vlr.gg/player/7603/mazino"),
+            ("Kring",   "https://www.vlr.gg/player/32675/kring"),
+            ("turkish", "https://www.vlr.gg/player/32801/turkish"),
+            ("phc",     "https://www.vlr.gg/player/36433/phc"),
+        ],
+    },
+}
+
+
 def load_rosters(year):
     p = rosters_path(year)
     if not os.path.exists(p):
         return {}
-    return json.load(open(p)).get("teams", {})
+    teams = json.load(open(p)).get("teams", {})
+    for org, five in ROSTER_OVERRIDES.get(year, {}).items():
+        info = teams.get(org)
+        if info is None or len(info.get("players", [])) >= 5:
+            continue
+        urls = {u for _, u in five}
+        info["players"] = [{"alias": a, "url": u} for a, u in five]
+        info["benched"] = [u for u in info.get("benched", []) if u not in urls]
+        info["note"] = ""
+    return teams
 
 
 # ── player values ─────────────────────────────────────────────────────────────
