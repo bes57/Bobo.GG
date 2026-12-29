@@ -1537,6 +1537,11 @@ MAPELO_HOME_HTML = """
   .pipeline-wrap { position:relative; padding:20px 0 4px; }
   .pipe-stage { display:flex; gap:16px; align-items:flex-start; padding:14px 16px; border-radius:16px; cursor:pointer; transition:background .2s, box-shadow .2s; position:relative; z-index:1; }
   .pipe-stage:hover { background:#faf8fc; }
+  /* The explainer is static: nothing inside it transitions, pulses or flows,
+     stages are not click targets, and there is nothing to replay. */
+  .pipeline-wrap, .pipeline-wrap * { transition:none !important; animation:none !important; }
+  .pipeline-wrap .pipe-stage { cursor:default; }
+  .pipeline-wrap .pipe-particle, .pipe-replay-btn { display:none !important; }
   .pipe-stage.active { background:linear-gradient(135deg,#f3ecfc,#fff); box-shadow:0 0 0 1.5px #c89ee8, 0 4px 16px #9a4ab41a; }
   .pipe-stage.active-current { box-shadow:0 0 0 2px #a060d0, 0 6px 28px #9a4ab438 !important; }
   @keyframes stageGlow { 0%{box-shadow:0 0 0 2px #a060d0,0 6px 28px #9a4ab438} 50%{box-shadow:0 0 0 2.5px #8040c0,0 8px 36px #9a4ab450} 100%{box-shadow:0 0 0 2px #a060d0,0 6px 28px #9a4ab438} }
@@ -1590,6 +1595,15 @@ MAPELO_HOME_HTML = """
   .pg-roster-pct { font-family:'Plus Jakarta Sans',sans-serif; font-size:.68rem; font-weight:800; padding:3px 9px; border-radius:6px; }
   .pg-roster-pct-hi { background:linear-gradient(135deg,#9a4ab4,#5a2a7a); color:white; box-shadow:0 2px 8px #9a4ab433; }
   .pg-roster-pct-lo { background:#f0ecf8; color:#9a7ab4; }
+  .pg-pre-row { grid-template-columns:132px 1fr auto auto; }
+  .pg-pre-name { font-family:'Plus Jakarta Sans',sans-serif; font-size:.74rem; font-weight:800; color:#5a2a7a; }
+  .pg-pre-sub { font-size:.72rem; color:var(--soft); line-height:1.4; text-align:left; }
+  .pipeline-wrap .pipe-stage.active .pipe-graphic { max-height:none; }
+  @media (max-width:720px){
+    .pg-pre-row { grid-template-columns:1fr; gap:4px; }
+    .pg-pre-row .pg-roster-arrow { display:none; }
+    .pg-pre-row .pg-roster-pct { justify-self:start; }
+  }
   /* Region offsets (Stage 6) */
   .pg-regions { display:flex; gap:10px; padding:6px 6px 2px 6px; align-items:center; flex-wrap:wrap; }
   .pg-region { display:flex; flex-direction:column; align-items:center; gap:4px; width:66px; }
@@ -1949,25 +1963,37 @@ MAPELO_HOME_HTML = """
       <div class="model-collapsible" id="model-collapsible">
       <div class="pipeline-wrap" id="pipeline-wrap">
 
-        <!-- Stage 1: Roster Continuity (mainly relevant at start of a season) -->
+        <!-- Stage 1: Preseason Rating (where every team starts a season) -->
         <div class="pipe-stage" id="ps0" data-idx="0" onclick="focusPipe(0)">
           <div class="pipe-num pipe-n0">1</div>
           <div class="pipe-content">
-            <div class="pipe-title">Roster Continuity</div>
-            <div class="pipe-desc">A team that keeps its 5 players carries last year&rsquo;s rating forward as a prior anchor, instead of resetting to zero. Roster turnover penalizes the carry-over: each player swap pulls the prior closer toward 0. Mainly relevant at the start of each season.</div>
+            <div class="pipe-title">Preseason Rating</div>
+            <div class="pipe-desc">Before a team has played a map of the new season, its rating is built from three things: what it did last season, who is on the roster now, and how it played in the offseason. Teams without a VCT record start from a Tier 2 baseline and are placed by their results against each other. Once the season starts, real results take over.</div>
             <div class="pipe-graphic">
               <div class="pg-roster" id="pg5-roster">
-                <div class="pg-roster-team" id="pg5-keep">
-                  <div class="pg-roster-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                  <div class="pg-roster-label">5 / 5 returning</div>
+                <div class="pg-roster-team pg-pre-row show" id="pg5-keep">
+                  <div class="pg-pre-name">Last season</div>
+                  <div class="pg-pre-sub">Each result counts by how much of the lineup that played it is still on the team.</div>
                   <div class="pg-roster-arrow">&rarr;</div>
-                  <div class="pg-roster-pct pg-roster-pct-hi">strong carry-over</div>
+                  <div class="pg-roster-pct pg-roster-pct-hi">5 of 5 back = full &middot; 2 of 5 = 40%</div>
                 </div>
-                <div class="pg-roster-team" id="pg5-swap">
-                  <div class="pg-roster-stars">&#9733;&#9733;<span style="color:#d8d0e0">&#9733;&#9733;&#9733;</span></div>
-                  <div class="pg-roster-label">2 / 5 returning</div>
+                <div class="pg-roster-team pg-pre-row show" id="pg5-swap">
+                  <div class="pg-pre-name">The players</div>
+                  <div class="pg-pre-sub">Each player carries a share of their old team&rsquo;s rating, plus how they rated against their own teammates.</div>
                   <div class="pg-roster-arrow">&rarr;</div>
-                  <div class="pg-roster-pct pg-roster-pct-lo">near-reset</div>
+                  <div class="pg-roster-pct pg-roster-pct-lo">signings add, departures subtract</div>
+                </div>
+                <div class="pg-roster-team pg-pre-row show">
+                  <div class="pg-pre-name">Offseason events</div>
+                  <div class="pg-pre-sub">Red Bull Home Ground, SEN City Classic, Project Blender, the Kickoff qualifiers and the rest.</div>
+                  <div class="pg-roster-arrow">&rarr;</div>
+                  <div class="pg-roster-pct pg-roster-pct-lo">counted as full results</div>
+                </div>
+                <div class="pg-roster-team pg-pre-row show">
+                  <div class="pg-pre-name">Once play starts</div>
+                  <div class="pg-pre-sub">The player-based estimate gives way to what the team does on the server.</div>
+                  <div class="pg-roster-arrow">&rarr;</div>
+                  <div class="pg-roster-pct pg-roster-pct-lo">half its weight every 12 maps</div>
                 </div>
               </div>
             </div>
@@ -2239,7 +2265,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var c = document.getElementById('model-collapsible');
     if (c) c.classList.add('open');
     _pipelineStarted = true;
-    setTimeout(function(){ _runPipeStep(0, _pipelineDone); }, 400);
+    _showPipelineStatic();
   }
 });
 
@@ -2252,7 +2278,7 @@ function toggleModel() {
   btn.lastChild.textContent = ' ' + (open ? 'hide' : 'show');
   if (open && !_pipelineStarted) {
     _pipelineStarted = true;
-    setTimeout(function(){ _runPipeStep(0, _pipelineDone); }, 200);
+    _showPipelineStatic();
   }
 }
 function toggleModelDetails() {
@@ -2265,9 +2291,39 @@ function toggleModelDetails() {
   btn.lastChild.textContent = ' ' + (open ? 'hide' : 'details');
 }
 
-// ── Pipeline animation ──────────────────────────────────────────────────────
+// ── Pipeline ────────────────────────────────────────────────────────────────
+// The explainer is shown complete and static: every stage open, every graphic
+// in its final state, nothing stepping or glowing. (It used to reveal one
+// stage at a time; the stage functions below are kept because they are what
+// draws each graphic — _showPipelineStatic just puts them all in their end
+// state at once, with transitions switched off in CSS.)
 var _pipeTimer = null, _pipeActive = -1;
 var PIPE_N = 7;
+var _pipeStatic = false;
+
+function _showPipelineStatic() {
+  _pipeStatic = true;
+  for (var i = 0; i < PIPE_N; i++) {
+    var st = document.getElementById('ps' + i);
+    if (st) { st.classList.add('active'); st.classList.remove('active-current'); }
+    var pc = document.getElementById('pc' + i);
+    if (pc) pc.classList.add('lit');
+  }
+  ['pg5-keep', 'pg5-swap'].forEach(function(id){ var el = document.getElementById(id); if (el) el.classList.add('show'); });
+  var b1 = document.getElementById('pg0-b1'), b2 = document.getElementById('pg0-b2');
+  if (b1) b1.style.width = '100%';
+  if (b2) b2.style.width = '18%';
+  ['pg1-m','pg1-m1','pg1-m2','pg1-m3','pg1-m4','pg1-ml','pg1-dot','pg1-rv','pg1-r1','pg1-r2','pg1-r3','pg1-rl',
+   'pg1-eq','pg1-pv','pg1-p1','pg1-p2','pg1-p3','pg1-pl'].forEach(function(id){
+    var el = document.getElementById(id); if (el) el.style.opacity = '1'; });
+  _drawDecayCanvas();
+  var chips = document.querySelectorAll('#pg4-veto .pg-map-chip');
+  [[2,'banned'],[5,'banned'],[1,'picked'],[4,'picked'],[0,'banned'],[6,'banned'],[3,'float']].forEach(function(sq){
+    if (chips[sq[0]]) chips[sq[0]].className = 'pg-map-chip ' + sq[1]; });
+  ['pg5-emea','pg5-am','pg5-pac','pg5-cn','pg6-p0','pg6-p1','pg6-p2','pg6-p3','pg6-p4'].forEach(function(id){
+    var el = document.getElementById(id); if (el) el.classList.add('show'); });
+  _pipeActive = PIPE_N - 1;
+}
 
 // ── Stage-specific graphic animations ────────────────────────────────────────
 function _animateScoreBars() {
@@ -2327,7 +2383,7 @@ function _drawDecayCanvas() {
     ctx.fillStyle='#a090b8'; ctx.font='8px DM Sans,sans-serif'; ctx.textAlign='center';
     ctx.fillText('weeks ago', PL+cW/2, H-3);
   }
-  var t=0;
+  var t = _pipeStatic ? STEPS : 0;      // static page: draw the finished curve once
   function step() {
     ctx.clearRect(0,0,W,H);
     drawStatic();
@@ -2400,6 +2456,7 @@ function _animateRoster() {
 }
 
 function focusPipe(idx) {
+  if (_pipeStatic) return;              // static page: clicking a stage does nothing
   for(var i=0;i<PIPE_N;i++) {
     var s=document.getElementById('ps'+i);
     if(!s) continue;
