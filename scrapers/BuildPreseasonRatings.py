@@ -35,7 +35,8 @@ V6Solver as the season's day-0 solve. Four things feed it:
         prior = region_mean
               + sum over the five of
                   A_TEAM * (old team's rating - its region mean) / 5
-                + K_Z    * (player's VLR rating above his teammates, shrunk)
+                + K_Z    * (player's individual number vs his teammates, shrunk;
+                            damage per round since 2026-12-30, see INDIVIDUAL_MEASURE)
               (a player with no rated history who played Challengers the
                year before is valued from that line — a level plus the same
                individual term, read off his T2 team; see T2 PLAYERS by the
@@ -155,6 +156,52 @@ STAR_LOSS_BAR        = 0.05   # one: prior -= WEIGHT x sum over last season's fi
                               # unstable (0 / 30 / 20) and show no held-out gain. The three elite
                               # cases behind it: LOUD 2024 and LEV 2025 after aspas left (-2.3 each),
                               # EG 2024 after Demon1 left (-2.9).
+INDIVIDUAL_MEASURE   = "adr"  # what a player's individual number is built from: "adr" = damage per round
+                              # minus his own five's on the map; "rating" = VLR rating (the model before
+                              # 2026-12-30). VLR rating mixes firepower with staying alive, and only the
+                              # firepower travels with the player. Evidence, nothing tuned (same weight
+                              # K_Z, spread matched by DAMAGE_SCALE): season openers 2024-26, Kickoff
+                              # log-loss -3.7 millinats, team-resampled 90% [-6.4, -1.0]; squared error vs
+                              # first-half strength -0.22 [-0.38, -0.07]; the 654 first-half series AFTER
+                              # Kickoff -1.3 [-2.0, -0.6], all three seasons. ACS and kills per round do
+                              # the same; KAST +6.2, fewer deaths +10.7, assists +9.7 (all worse).
+                              # Independent sample, 335 roster changes 2023-26: with both numbers in one
+                              # regression of the new five's results, damage +22.3 [14.9, 30.5] and
+                              # rating -12.9 [-21.0, -6.5]; same on the 202 mid-season changes that do
+                              # not overlap the openers (+17.2 [5.2, 28.3] vs -11.8 [-21.5, -1.7]);
+                              # damage ahead of rating in all four years, for the departing player too.
+                              # Used in the prior AND the who-left shift. The star-loss charge is left on
+                              # the VLR-rating number exactly as the owner set it (moving it to damage
+                              # lost the gain on later matches: +0.1 [-1.0, +1.1]).
+DAMAGE_SCALE         = 0.0058119  # rating points per 1 ADR above teammates: makes the damage number's
+                              # spread over rostered players equal the rating number's (474 players,
+                              # 2024-26), so K_Z keeps its meaning
+REGION_CARRY         = 0.5    # share of last season's gap BETWEEN Americas, EMEA and Pacific that is
+                              # carried into the new season (1 = all of it, the model before 2026-12-30).
+                              # Each of the three regions' starting level is moved this far toward their
+                              # common mean, in the priors AND in last season's cross-region results
+                              # (BuildRatingTimeline "region_shift"), so a team's place inside its own
+                              # region is untouched. Evidence, 2024-26 walk-forward: on the 159
+                              # international series between the three regions every step of shrinking
+                              # the carried gap lowered log-loss in all three seasons and every step of
+                              # widening it raised it (x0.75 -1.8 millinats, x0.5 -3.3, x0 -5.2, x1.25
+                              # +2.1); first international of the year (32 series) x0.5 -10.2, all three
+                              # seasons. Fitted weight on the carried gap, with the rest of the rating
+                              # free to rescale: -0.48, 90% [-2.27, +0.63]. Model-free: a pair of
+                              # regions' head-to-head map margin one year against the next, 9
+                              # pair-years, slope -0.22 [-0.38, +0.51]. Zero fits best but only ~2.3:1
+                              # over full carry, and three seasons cannot tell 0 from 0.5; 0.5 is the
+                              # fit-weighted middle (~0.4). Re-checked 2026-12-30 on the quantity this
+                              # constant actually multiplies (each region's AVERAGE level among Kickoff
+                              # teams vs the three-region mean, season-only Massey): carry-over into the
+                              # first half +0.74 (by season +0.99/+0.55/+0.56), into the full season
+                              # +0.33 (+0.44/+0.06/+0.92); squared miss of the region level is lowest at
+                              # 0.75 (first half) and 0.25-0.5 (full season), and 0.5 is the best of the
+                              # two combined. Win-based estimators say less, level-based say more; 0.25
+                              # and 0.75 cannot be told apart from 0.5. No major-region cross-play in
+                              # the 2026 offseason, so nothing newer to learn from. CN is NOT in the group: its gap has widened
+                              # every year (fitted weight 2.5 [1.84, 3.24]).
+REGION_CARRY_GROUP   = ("Americas", "EMEA", "Pacific")
 WHO_LEFT_WEIGHT      = 1.0    # carried results shifted for who left, as a multiple of K_Z (0 = off).
                               # On the three season openers ALONE this cannot be told from nothing:
                               # Kickoff log-loss -0.7 millinats [-3, +2]; first-half map-margin squared
@@ -391,12 +438,13 @@ def _map_rows(event_ids):
         if not os.path.exists(p):
             continue
         df = pd.read_csv(p, dtype=str, usecols=lambda c: c in
-                         ("Player", "Org", "ProfileURL", "MatchID", "MapNum", "R2.0"))
+                         ("Player", "Org", "ProfileURL", "MatchID", "MapNum", "R2.0", "ADR"))
         df["eid"] = eid
         rows.append(df)
     a = pd.concat(rows, ignore_index=True)
     a["MatchID"] = a["MatchID"].astype(int)
     a["r"] = pd.to_numeric(a["R2.0"], errors="coerce")
+    a["adr"] = pd.to_numeric(a["ADR"], errors="coerce") if "ADR" in a.columns else np.nan
     return a
 
 
@@ -430,13 +478,21 @@ def build_priors(year):
                        (solver.games[j] for j in solver.team_game_rows[solver.teams[i]][-1:]))]
         regmean[reg] = float(np.mean(r_prev[live])) if live else 0.0
     rating_prev = {t: float(r_prev[i]) for t, i in solver.tidx.items()}
+    # REGION_CARRY: the three major regions start the season with only part of
+    # last season's gap between them. reg_start is the level a region's teams
+    # are built on; regmean stays last season's mean, which a player's old-team
+    # share is still measured against (so in-region order does not move).
+    _grp = [r for r in REGION_CARRY_GROUP if r in regmean]
+    _gm = float(np.mean([regmean[r] for r in _grp])) if _grp else 0.0
+    reg_shift = {reg: ((1.0 - REGION_CARRY) * (regmean[reg] - _gm) if reg in _grp else 0.0) for reg in regmean}
+    reg_start = {reg: regmean[reg] - reg_shift[reg] for reg in regmean}
     # each region's absolute level: mean rating + the cross-region offset the
     # site model fits on international results (data/site_model.json)
     try:
         _xoff = json.load(open(os.path.join(DATA_DIR, "site_model.json"))).get("xregion_offsets", {})
     except Exception:
         _xoff = {}
-    reg_level = {reg: regmean[reg] + float(_xoff.get(reg, 0.0)) for reg in regmean}
+    reg_level = {reg: reg_start[reg] + float(_xoff.get(reg, 0.0)) for reg in regmean}
 
     # player history: registered events + this offseason's events
     reg_ids = [e["id"] for e in MTF.ALL_EVENTS]
@@ -447,11 +503,19 @@ def build_priors(year):
     h = a[(a["date"] >= lo) & (a["date"] < pday) & a["r"].notna()].copy()
     h["tm"] = h.groupby(["MatchID", "MapNum", "Org"])["r"].transform("mean")
     h["z"] = h["r"] - h["tm"]
+    # the individual number (INDIVIDUAL_MEASURE): damage per round vs his own
+    # five on the map, in rating-number units; falls back to the rating number
+    # on the rare map with no ADR
+    if INDIVIDUAL_MEASURE == "adr":
+        h["zi"] = DAMAGE_SCALE * (h["adr"] - h.groupby(["MatchID", "MapNum", "Org"])["adr"].transform("mean"))
+        h["zi"] = h["zi"].fillna(h["z"])
+    else:
+        h["zi"] = h["z"]
     # A player's value is "a fifth of his old team + how he ran against his
     # teammates", so only maps played for a team that HAS a rating count.
     # Someone whose whole record is with unrated T2 sides is "no history".
     h = h[h["Org"].isin(set(rating_prev))]
-    pstat = h.groupby("ProfileURL").agg(z=("z", "mean"), n=("z", "size"), r=("r", "mean")).to_dict("index")
+    pstat = h.groupby("ProfileURL").agg(z=("z", "mean"), zi=("zi", "mean"), n=("z", "size"), r=("r", "mean")).to_dict("index")
     porg = defaultdict(lambda: defaultdict(int))
     for (pu, org), nn in h.groupby(["ProfileURL", "Org"]).size().items():
         porg[pu][org] = int(nn)
@@ -503,7 +567,8 @@ def build_priors(year):
         reg = teams.get(org) or info.get("region") or ""
         partner = bool(info.get("partner"))
         five = info.get("players", [])
-        rm = regmean.get(reg, 0.0)
+        rm = reg_start.get(reg, 0.0)
+        rm_last = regmean.get(reg, 0.0)
         prior = rm
         plist = []
         for p in five:
@@ -524,7 +589,7 @@ def build_priors(year):
             for o, c in orgs.items():
                 if o in rating_prev:
                     o_reg = reg_of.get(o) or MTF.season_teams(year).get(o) or reg
-                    base += (rating_prev[o] - regmean.get(o_reg, rm)) * c
+                    base += (rating_prev[o] - regmean.get(o_reg, rm_last)) * c
                     # Cross-region credit: a player carries his old team's
                     # ABSOLUTE level, so a move between regions also carries
                     # the gap between the two regions' levels (region mean +
@@ -534,14 +599,14 @@ def build_priors(year):
                         xr += CROSS_REGION_CREDIT * (reg_level[o_reg] - reg_level[reg]) * c
             base = (base + xr) / nn
             xr /= nn
-            zs = st["z"] * st["n"] / (st["n"] + Z_SHRINK_MAPS)
+            zs = st["zi"] * st["n"] / (st["n"] + Z_SHRINK_MAPS)
             v = A_TEAM * base / 5.0 + K_Z * zs
             main_org = max(orgs, key=orgs.get)
             plist.append({"alias": p["alias"], "url": p["url"], "presumed": bool(p.get("presumed")),
                           "status": ("returning" if orgs.get(org, 0) >= 0.5 * nn and porg_season[p["url"]].get(org, 0) > 0
                                      else "incoming"),
                           "from": main_org, "maps": int(st["n"]), "vlr_rating": round(st["r"], 3),
-                          "z": round(st["z"], 3), "team_share": round(A_TEAM * base / 5.0, 3),
+                          "z": round(st["z"], 3), "zi": round(st["zi"], 3), "team_share": round(A_TEAM * base / 5.0, 3),
                           "cross_region": round(A_TEAM * xr / 5.0, 3),
                           "individual": round(K_Z * zs, 3), "value": round(v, 3)})
             prior += v
@@ -620,7 +685,7 @@ def build_priors(year):
     # (-0.7 [-3, +2]) because the prior already charges departures through
     # the stayers' own values — this just stops the carried results arguing
     # the other way.
-    zo = h.groupby(["ProfileURL", "Org"])["z"].agg(["mean", "size"])
+    zo = h.groupby(["ProfileURL", "Org"])["zi"].agg(["mean", "size"])
     zo = {k: v["mean"] * v["size"] / (v["size"] + Z_SHRINK_MAPS) for k, v in zo.to_dict("index").items()}
     carry_adj = {}
     for (mid, org), five in mros.items():
@@ -643,6 +708,8 @@ def build_priors(year):
                    "T2_LEVEL_ESTABLISHED": T2_LEVEL_ESTABLISHED, "T2_LEVEL_NEW": T2_LEVEL_NEW,
                    "T2_SHRINK_ROUNDS": T2_SHRINK_ROUNDS, "WHO_LEFT_WEIGHT": WHO_LEFT_WEIGHT,
                    "STAR_LOSS_WEIGHT": STAR_LOSS_WEIGHT, "STAR_LOSS_BAR": STAR_LOSS_BAR,
+                   "REGION_CARRY": REGION_CARRY,
+                   "INDIVIDUAL_MEASURE": INDIVIDUAL_MEASURE, "DAMAGE_SCALE": DAMAGE_SCALE,
                    "PRIOR_K": PRIOR_K, "PRIOR_HALF_LIFE": PRIOR_HALF_LIFE,
                    "OFFSEASON_WEIGHT": OFFSEASON_WEIGHT},
         "offseason_events": off_ids,
@@ -671,7 +738,12 @@ def build_priors(year):
             "offseason_weight": "x0 and x2+ worse than x0.5-x1",
             "t2_top_offset_evidence": "13 T2 play-in sides, 2026: mean -2.44, median -3.00 vs region mean",
         },
-        "region_means": {k: round(v, 4) for k, v in regmean.items()},
+        # region_means = the level each region STARTS the season on (after
+        # REGION_CARRY); region_means_last = last season's closing means;
+        # region_shift = last minus start, read by the timeline solver
+        "region_means": {k: round(v, 4) for k, v in reg_start.items()},
+        "region_means_last": {k: round(v, 4) for k, v in regmean.items()},
+        "region_shift": {k: round(v, 4) for k, v in reg_shift.items()},
         "region_levels": {k: round(v, 4) for k, v in reg_level.items()},
         "t2_top_offset": T2_TOP_OFFSET, "filler_offset": FILLER_SEED,
         "aux": aux, "aux_priors": {},

@@ -351,7 +351,7 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 {region_rows('Americas', {'MIBR', 'LOUD'})}
 </table></div>
 <p class="note">MIBR is #{mibr['wl']['reg_rank']} of {mibr['wl']['reg_n']} in Americas without the star charge and #{mibr['star']['reg_rank']} with it. Its overall rank comes from the region:
- the model rates Americas {f(DOC['region_means']['Americas'] - DOC['region_means']['EMEA'])} above EMEA and {f(DOC['region_means']['Americas'] - DOC['region_means']['Pacific'])} above Pacific on last season's results.</p>
+ the model rates Americas {f(DOC.get('region_means_last', DOC['region_means'])['Americas'] - DOC.get('region_means_last', DOC['region_means'])['EMEA'])} above EMEA and {f(DOC.get('region_means_last', DOC['region_means'])['Americas'] - DOC.get('region_means_last', DOC['region_means'])['Pacific'])} above Pacific on last season's results.</p>
 </section>
 
 <section>

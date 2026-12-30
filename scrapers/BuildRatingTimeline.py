@@ -509,6 +509,7 @@ class V6Solver:
 
         self.daily_before = {}       # date_s -> r_vec (chain-solved days only)
         self._chain = None
+        self._chain_pre = False      # True once _chain was solved inside the preseason season
 
     # -- series table (native port of harness.load_series validity) ----------
     def _build_series(self):
@@ -677,6 +678,19 @@ class V6Solver:
             for i, g in enumerate(self.games):
                 adj[i] = (ca.get(f"{g['match_id']}|{g['winner']}", 0.0)
                           - ca.get(f"{g['match_id']}|{g['loser']}", 0.0))
+        # REGION_CARRY (BuildPreseasonRatings): each region's starting level is
+        # its closing level minus "region_shift". The priors in the file are
+        # already built on the shifted level; last season's cross-region
+        # results are shifted to match, so the carried games and the priors
+        # agree on the gap. Offseason and new-season games are evidence about
+        # the new season and are left as played.
+        rs = pre.get("region_shift") or {}
+        dv = np.array([float(rs.get(REGS[ri], 0.0)) if 0 <= ri < len(REGS) else 0.0
+                       for ri in self.region_idx])
+        self.pre_reg_dv = dv
+        if np.any(dv != 0.0):
+            old = (~self.is_pre) & (self.g_date.astype("U4") < str(self.pre_year))
+            adj = adj - np.where(old, dv[self.wi] - dv[self.li], 0.0)
         self.pre_adj = adj
         self.pre_prior = np.full(self.n_t, np.nan)
         # unrated offseason opponents: region mean + the estimated T2 offset
@@ -734,10 +748,16 @@ class V6Solver:
         M[np.diag_indices(n_t)] += RIDGE
         prior = np.zeros(n_t)
         if chain is not None:
+            # a chain solved BEFORE the preseason season still carries last
+            # season's region levels; the season's own chain already has the
+            # REGION_CARRY shift in it
+            old_chain = in_pre and not (chain is self._chain and self._chain_pre)
             for ri_ in range(4):
                 m_reg = self.region_idx == ri_
                 if m_reg.sum() >= 4:
                     prior[m_reg] = chain[m_reg].mean()
+                    if old_chain:
+                        prior[m_reg] -= self.pre_reg_dv[m_reg]
         M[np.diag_indices(n_t)] += REGION_PRIOR_RIDGE
         p += REGION_PRIOR_RIDGE * prior
         if in_pre and use_prior:
@@ -804,6 +824,7 @@ class V6Solver:
             if day_s in grid and n_before >= MIN_HIST_GAMES:
                 r_before = self.solve(n_before, ry, self._chain)
                 self._chain = r_before
+                self._chain_pre = self.pre_year is not None and ry == self.pre_year
                 self.daily_before[day_s] = r_before
             else:
                 r_before = self.solve(n_before, ry, self._chain)
@@ -861,6 +882,7 @@ class V6Solver:
             if n_b >= MIN_HIST_GAMES:
                 r = self.solve(n_b, int(today_s[:4]), self._chain)
                 self._chain = r
+                self._chain_pre = self.pre_year is not None and int(today_s[:4]) == self.pre_year
                 self.daily_before[today_s] = r
         self.asof_day = max(self.daily_before) if self.daily_before else None
         return dict(out)

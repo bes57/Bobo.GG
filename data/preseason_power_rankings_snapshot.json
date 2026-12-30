@@ -1,17 +1,17 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "source": "data/preseason_2027.json",
  "teams": [
   {
    "org": "100T",
    "name": "100 Thieves",
    "region": "Americas",
-   "rating": 7.5001,
+   "rating": 6.9294,
    "rank": 1,
    "returning": 5,
-   "prev_year": 7.56,
+   "prev_year": 6.9,
    "roster": 0.0,
-   "offseason": -0.06,
+   "offseason": 0.03,
    "offseason_maps": 18,
    "five": [
     {
@@ -47,12 +47,12 @@
    "org": "LEV",
    "name": "LEVIATÁN",
    "region": "Americas",
-   "rating": 7.3838,
+   "rating": 6.5127,
    "rank": 2,
    "returning": 3,
-   "prev_year": 2.39,
-   "roster": 4.41,
-   "offseason": 0.58,
+   "prev_year": 2.24,
+   "roster": 3.58,
+   "offseason": 0.69,
    "offseason_maps": 13,
    "five": [
     {
@@ -106,12 +106,12 @@
    "org": "G2",
    "name": "G2 Esports",
    "region": "Americas",
-   "rating": 5.8807,
+   "rating": 5.0854,
    "rank": 3,
    "returning": 2,
-   "prev_year": 3.45,
-   "roster": 2.79,
-   "offseason": -0.36,
+   "prev_year": 2.26,
+   "roster": 2.95,
+   "offseason": -0.12,
    "offseason_maps": 16,
    "five": [
     {
@@ -173,12 +173,12 @@
    "org": "VIT",
    "name": "Team Vitality",
    "region": "EMEA",
-   "rating": 4.3506,
+   "rating": 4.3019,
    "rank": 4,
    "returning": 4,
-   "prev_year": 4.57,
-   "roster": 0.43,
-   "offseason": -0.65,
+   "prev_year": 3.66,
+   "roster": 1.19,
+   "offseason": -0.55,
    "offseason_maps": 10,
    "five": [
     {
@@ -221,15 +221,233 @@
    ]
   },
   {
+   "org": "PRX",
+   "name": "Paper Rex",
+   "region": "Pacific",
+   "rating": 4.0394,
+   "rank": 5,
+   "returning": 3,
+   "prev_year": 1.74,
+   "roster": 2.4,
+   "offseason": -0.1,
+   "offseason_maps": 0,
+   "five": [
+    {
+     "alias": "invy",
+     "img": "https://owcdn.net/img/69735f4a21e3b.png",
+     "new": false
+    },
+    {
+     "alias": "f0rsakeN",
+     "img": "https://owcdn.net/img/69735f135cf21.png",
+     "new": false
+    },
+    {
+     "alias": "something",
+     "img": "https://owcdn.net/img/69735f396861f.png",
+     "new": false
+    },
+    {
+     "alias": "primmie",
+     "img": "https://owcdn.net/img/6944047b31bc9.png",
+     "new": true
+    },
+    {
+     "alias": "PatMen",
+     "img": "https://owcdn.net/img/6a19607c9c6c7.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "primmie",
+     "from": "FS"
+    },
+    {
+     "alias": "PatMen",
+     "from": "GE"
+    }
+   ],
+   "out": [
+    {
+     "alias": "d4v41",
+     "to": "XLG"
+    },
+    {
+     "alias": "Jinggg",
+     "to": "AG"
+    }
+   ]
+  },
+  {
+   "org": "FNC",
+   "name": "FNATIC",
+   "region": "EMEA",
+   "rating": 3.8169,
+   "rank": 6,
+   "returning": 2,
+   "prev_year": -0.15,
+   "roster": 2.83,
+   "offseason": 1.14,
+   "offseason_maps": 35,
+   "five": [
+    {
+     "alias": "valyn",
+     "img": "https://owcdn.net/img/65e4660ee20e5.png",
+     "new": true
+    },
+    {
+     "alias": "marteen",
+     "img": "https://owcdn.net/img/6977651551705.png",
+     "new": true
+    },
+    {
+     "alias": "kaajak",
+     "img": "https://owcdn.net/img/687e2c5192fe5.png",
+     "new": false
+    },
+    {
+     "alias": "Cloud",
+     "img": "https://owcdn.net/img/646bd06211000.png",
+     "new": false
+    },
+    {
+     "alias": "Minny",
+     "img": "https://owcdn.net/img/697765bb6904c.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "valyn",
+     "from": "G2"
+    },
+    {
+     "alias": "marteen",
+     "from": "M8"
+    },
+    {
+     "alias": "Minny",
+     "from": "M8"
+    }
+   ],
+   "out": [
+    {
+     "alias": "Boaster",
+     "to": "M8"
+    },
+    {
+     "alias": "Alfajer",
+     "to": "M8"
+    },
+    {
+     "alias": "crashies",
+     "to": "T1"
+    }
+   ]
+  },
+  {
+   "org": "KC",
+   "name": "Karmine Corp",
+   "region": "EMEA",
+   "rating": 3.7383,
+   "rank": 7,
+   "returning": 5,
+   "prev_year": 3.69,
+   "roster": 0.0,
+   "offseason": 0.05,
+   "offseason_maps": 0,
+   "five": [
+    {
+     "alias": "Avez",
+     "img": "https://owcdn.net/img/63e4aecb51963.png",
+     "new": false
+    },
+    {
+     "alias": "dos9",
+     "img": "https://owcdn.net/img/69e903fd4c11a.png",
+     "new": false
+    },
+    {
+     "alias": "LewN",
+     "img": "https://owcdn.net/img/680a9297edd81.png",
+     "new": false
+    },
+    {
+     "alias": "SUYGETSU",
+     "img": "https://owcdn.net/img/642eabfbd9478.png",
+     "new": false
+    },
+    {
+     "alias": "N4RRATE",
+     "img": "https://owcdn.net/img/6974146682328.png",
+     "new": false
+    }
+   ],
+   "in": [],
+   "out": []
+  },
+  {
+   "org": "TL",
+   "name": "Team Liquid",
+   "region": "EMEA",
+   "rating": 3.7244,
+   "rank": 8,
+   "returning": 4,
+   "prev_year": 2.12,
+   "roster": 1.82,
+   "offseason": -0.22,
+   "offseason_maps": 5,
+   "five": [
+    {
+     "alias": "nAts",
+     "img": "https://owcdn.net/img/69735612b9b30.png",
+     "new": false
+    },
+    {
+     "alias": "GSR",
+     "img": "",
+     "new": false
+    },
+    {
+     "alias": "Kicks",
+     "img": "https://owcdn.net/img/677d6506baa65.png",
+     "new": false
+    },
+    {
+     "alias": "Kachoww",
+     "img": "/static/headshots/kachoww.png",
+     "new": true
+    },
+    {
+     "alias": "kamo",
+     "img": "https://owcdn.net/img/697355a36ffa7.png",
+     "new": false
+    }
+   ],
+   "in": [
+    {
+     "alias": "Kachoww",
+     "from": "FF"
+    }
+   ],
+   "out": [
+    {
+     "alias": "trexx",
+     "to": ""
+    }
+   ]
+  },
+  {
    "org": "LOUD",
    "name": "LOUD",
    "region": "Americas",
-   "rating": 4.3135,
-   "rank": 5,
+   "rating": 3.6924,
+   "rank": 9,
    "returning": 2,
-   "prev_year": 1.93,
-   "roster": 3.54,
-   "offseason": -1.16,
+   "prev_year": 2.86,
+   "roster": 2.04,
+   "offseason": -1.21,
    "offseason_maps": 20,
    "five": [
     {
@@ -291,12 +509,12 @@
    "org": "SEN",
    "name": "Sentinels",
    "region": "Americas",
-   "rating": 4.1923,
-   "rank": 6,
+   "rating": 3.3404,
+   "rank": 10,
    "returning": 1,
-   "prev_year": 0.75,
-   "roster": 4.03,
-   "offseason": -0.59,
+   "prev_year": -0.34,
+   "roster": 3.99,
+   "offseason": -0.31,
    "offseason_maps": 22,
    "five": [
     {
@@ -363,292 +581,15 @@
    ]
   },
   {
-   "org": "FNC",
-   "name": "FNATIC",
-   "region": "EMEA",
-   "rating": 3.9716,
-   "rank": 7,
-   "returning": 2,
-   "prev_year": -0.79,
-   "roster": 3.29,
-   "offseason": 1.47,
-   "offseason_maps": 35,
-   "five": [
-    {
-     "alias": "valyn",
-     "img": "https://owcdn.net/img/65e4660ee20e5.png",
-     "new": true
-    },
-    {
-     "alias": "marteen",
-     "img": "https://owcdn.net/img/6977651551705.png",
-     "new": true
-    },
-    {
-     "alias": "kaajak",
-     "img": "https://owcdn.net/img/687e2c5192fe5.png",
-     "new": false
-    },
-    {
-     "alias": "Cloud",
-     "img": "https://owcdn.net/img/646bd06211000.png",
-     "new": false
-    },
-    {
-     "alias": "Minny",
-     "img": "https://owcdn.net/img/697765bb6904c.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "valyn",
-     "from": "G2"
-    },
-    {
-     "alias": "marteen",
-     "from": "M8"
-    },
-    {
-     "alias": "Minny",
-     "from": "M8"
-    }
-   ],
-   "out": [
-    {
-     "alias": "Boaster",
-     "to": "M8"
-    },
-    {
-     "alias": "Alfajer",
-     "to": "M8"
-    },
-    {
-     "alias": "crashies",
-     "to": "T1"
-    }
-   ]
-  },
-  {
-   "org": "PRX",
-   "name": "Paper Rex",
-   "region": "Pacific",
-   "rating": 3.7619,
-   "rank": 8,
-   "returning": 3,
-   "prev_year": 1.6,
-   "roster": 2.26,
-   "offseason": -0.1,
-   "offseason_maps": 0,
-   "five": [
-    {
-     "alias": "invy",
-     "img": "https://owcdn.net/img/69735f4a21e3b.png",
-     "new": false
-    },
-    {
-     "alias": "f0rsakeN",
-     "img": "https://owcdn.net/img/69735f135cf21.png",
-     "new": false
-    },
-    {
-     "alias": "something",
-     "img": "https://owcdn.net/img/69735f396861f.png",
-     "new": false
-    },
-    {
-     "alias": "primmie",
-     "img": "https://owcdn.net/img/6944047b31bc9.png",
-     "new": true
-    },
-    {
-     "alias": "PatMen",
-     "img": "https://owcdn.net/img/6a19607c9c6c7.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "primmie",
-     "from": "FS"
-    },
-    {
-     "alias": "PatMen",
-     "from": "GE"
-    }
-   ],
-   "out": [
-    {
-     "alias": "d4v41",
-     "to": "XLG"
-    },
-    {
-     "alias": "Jinggg",
-     "to": "AG"
-    }
-   ]
-  },
-  {
-   "org": "NRG",
-   "name": "NRG",
-   "region": "Americas",
-   "rating": 3.6282,
-   "rank": 9,
-   "returning": 3,
-   "prev_year": 2.02,
-   "roster": 1.78,
-   "offseason": -0.17,
-   "offseason_maps": 0,
-   "five": [
-    {
-     "alias": "Ethan",
-     "img": "https://owcdn.net/img/6974068bad561.png",
-     "new": false
-    },
-    {
-     "alias": "mada",
-     "img": "https://owcdn.net/img/697406cf6b086.png",
-     "new": false
-    },
-    {
-     "alias": "eeiu",
-     "img": "https://owcdn.net/img/6984ecacc0ffe.png",
-     "new": true
-    },
-    {
-     "alias": "skuba",
-     "img": "https://owcdn.net/img/6974067806f34.png",
-     "new": false
-    },
-    {
-     "alias": "zekken",
-     "img": "https://owcdn.net/img/69742b2cdd6c3.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "eeiu",
-     "from": "FUR"
-    },
-    {
-     "alias": "zekken",
-     "from": "MIBR"
-    }
-   ],
-   "out": [
-    {
-     "alias": "brawk",
-     "to": "SEN"
-    },
-    {
-     "alias": "keiko",
-     "to": "SEN"
-    }
-   ]
-  },
-  {
-   "org": "KC",
-   "name": "Karmine Corp",
-   "region": "EMEA",
-   "rating": 3.6182,
-   "rank": 10,
-   "returning": 5,
-   "prev_year": 3.57,
-   "roster": 0.0,
-   "offseason": 0.05,
-   "offseason_maps": 0,
-   "five": [
-    {
-     "alias": "Avez",
-     "img": "https://owcdn.net/img/63e4aecb51963.png",
-     "new": false
-    },
-    {
-     "alias": "dos9",
-     "img": "https://owcdn.net/img/69e903fd4c11a.png",
-     "new": false
-    },
-    {
-     "alias": "LewN",
-     "img": "https://owcdn.net/img/680a9297edd81.png",
-     "new": false
-    },
-    {
-     "alias": "SUYGETSU",
-     "img": "https://owcdn.net/img/642eabfbd9478.png",
-     "new": false
-    },
-    {
-     "alias": "N4RRATE",
-     "img": "https://owcdn.net/img/6974146682328.png",
-     "new": false
-    }
-   ],
-   "in": [],
-   "out": []
-  },
-  {
-   "org": "TL",
-   "name": "Team Liquid",
-   "region": "EMEA",
-   "rating": 3.328,
-   "rank": 11,
-   "returning": 4,
-   "prev_year": 2.15,
-   "roster": 1.37,
-   "offseason": -0.19,
-   "offseason_maps": 5,
-   "five": [
-    {
-     "alias": "nAts",
-     "img": "https://owcdn.net/img/69735612b9b30.png",
-     "new": false
-    },
-    {
-     "alias": "GSR",
-     "img": "",
-     "new": false
-    },
-    {
-     "alias": "Kicks",
-     "img": "https://owcdn.net/img/677d6506baa65.png",
-     "new": false
-    },
-    {
-     "alias": "Kachoww",
-     "img": "https://owcdn.net/img/69bea0ef6d14c.png",
-     "new": true
-    },
-    {
-     "alias": "kamo",
-     "img": "https://owcdn.net/img/697355a36ffa7.png",
-     "new": false
-    }
-   ],
-   "in": [
-    {
-     "alias": "Kachoww",
-     "from": "FF"
-    }
-   ],
-   "out": [
-    {
-     "alias": "trexx",
-     "to": ""
-    }
-   ]
-  },
-  {
    "org": "GEN",
    "name": "Gen.G",
    "region": "Pacific",
-   "rating": 3.1915,
-   "rank": 12,
+   "rating": 3.2948,
+   "rank": 11,
    "returning": 2,
-   "prev_year": 1.84,
-   "roster": 1.51,
-   "offseason": -0.16,
+   "prev_year": 1.33,
+   "roster": 2.11,
+   "offseason": -0.15,
    "offseason_maps": 11,
    "five": [
     {
@@ -707,15 +648,200 @@
    ]
   },
   {
+   "org": "NRG",
+   "name": "NRG",
+   "region": "Americas",
+   "rating": 3.0437,
+   "rank": 12,
+   "returning": 3,
+   "prev_year": 2.03,
+   "roster": 1.18,
+   "offseason": -0.17,
+   "offseason_maps": 0,
+   "five": [
+    {
+     "alias": "Ethan",
+     "img": "https://owcdn.net/img/6974068bad561.png",
+     "new": false
+    },
+    {
+     "alias": "mada",
+     "img": "https://owcdn.net/img/697406cf6b086.png",
+     "new": false
+    },
+    {
+     "alias": "eeiu",
+     "img": "https://owcdn.net/img/6984ecacc0ffe.png",
+     "new": true
+    },
+    {
+     "alias": "skuba",
+     "img": "https://owcdn.net/img/6974067806f34.png",
+     "new": false
+    },
+    {
+     "alias": "zekken",
+     "img": "https://owcdn.net/img/69742b2cdd6c3.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "eeiu",
+     "from": "FUR"
+    },
+    {
+     "alias": "zekken",
+     "from": "MIBR"
+    }
+   ],
+   "out": [
+    {
+     "alias": "brawk",
+     "to": "SEN"
+    },
+    {
+     "alias": "keiko",
+     "to": "SEN"
+    }
+   ]
+  },
+  {
+   "org": "BBL",
+   "name": "BBL Esports",
+   "region": "EMEA",
+   "rating": 2.9236,
+   "rank": 13,
+   "returning": 3,
+   "prev_year": 1.08,
+   "roster": 2.29,
+   "offseason": -0.45,
+   "offseason_maps": 2,
+   "five": [
+    {
+     "alias": "oroni",
+     "img": "",
+     "new": true
+    },
+    {
+     "alias": "ComeBack",
+     "img": "https://owcdn.net/img/69778b427222d.png",
+     "new": true
+    },
+    {
+     "alias": "Lar0k",
+     "img": "https://owcdn.net/img/697974e4d16d5.png",
+     "new": false
+    },
+    {
+     "alias": "Loita",
+     "img": "https://owcdn.net/img/6979752e8d3fa.png",
+     "new": false
+    },
+    {
+     "alias": "Rosé",
+     "img": "https://owcdn.net/img/6979757c1322c.png",
+     "new": false
+    }
+   ],
+   "in": [
+    {
+     "alias": "oroni",
+     "from": "BJK"
+    },
+    {
+     "alias": "ComeBack",
+     "from": "TH"
+    }
+   ],
+   "out": [
+    {
+     "alias": "Crewen",
+     "to": ""
+    },
+    {
+     "alias": "lovers rock",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "org": "TH",
+   "name": "Team Heretics",
+   "region": "EMEA",
+   "rating": 2.6227,
+   "rank": 14,
+   "returning": 2,
+   "prev_year": 1.29,
+   "roster": 1.37,
+   "offseason": -0.04,
+   "offseason_maps": 0,
+   "five": [
+    {
+     "alias": "chloric",
+     "img": "https://owcdn.net/img/6713dbadc55cd.png",
+     "new": true
+    },
+    {
+     "alias": "RieNs",
+     "img": "https://owcdn.net/img/69778b71c9366.png",
+     "new": false
+    },
+    {
+     "alias": "benjyfishy",
+     "img": "https://owcdn.net/img/69778b2bf3e20.png",
+     "new": false
+    },
+    {
+     "alias": "Jamelinho213",
+     "img": "https://owcdn.net/img/6a4be273ebe2b.png",
+     "new": true
+    },
+    {
+     "alias": "hiro",
+     "img": "https://owcdn.net/img/67925026116a0.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "chloric",
+     "from": "NAVI"
+    },
+    {
+     "alias": "Jamelinho213",
+     "from": "SGE"
+    },
+    {
+     "alias": "hiro",
+     "from": "NAVI"
+    }
+   ],
+   "out": [
+    {
+     "alias": "Wo0t",
+     "to": "FUT"
+    },
+    {
+     "alias": "koshmaras",
+     "to": ""
+    },
+    {
+     "alias": "Boo",
+     "to": ""
+    }
+   ]
+  },
+  {
    "org": "MIBR",
    "name": "MIBR",
    "region": "Americas",
-   "rating": 2.8557,
-   "rank": 13,
+   "rating": 2.3156,
+   "rank": 15,
    "returning": 1,
-   "prev_year": -1.04,
-   "roster": 3.84,
-   "offseason": 0.06,
+   "prev_year": -1.09,
+   "roster": 3.34,
+   "offseason": 0.07,
    "offseason_maps": 0,
    "five": [
     {
@@ -782,128 +908,61 @@
    ]
   },
   {
-   "org": "TH",
-   "name": "Team Heretics",
-   "region": "EMEA",
-   "rating": 2.7768,
-   "rank": 14,
-   "returning": 2,
-   "prev_year": 1.35,
-   "roster": 1.47,
-   "offseason": -0.04,
-   "offseason_maps": 0,
-   "five": [
-    {
-     "alias": "chloric",
-     "img": "https://owcdn.net/img/6713dbadc55cd.png",
-     "new": true
-    },
-    {
-     "alias": "RieNs",
-     "img": "https://owcdn.net/img/69778b71c9366.png",
-     "new": false
-    },
-    {
-     "alias": "benjyfishy",
-     "img": "https://owcdn.net/img/69778b2bf3e20.png",
-     "new": false
-    },
-    {
-     "alias": "Jamelinho213",
-     "img": "https://owcdn.net/img/6a4be273ebe2b.png",
-     "new": true
-    },
-    {
-     "alias": "hiro",
-     "img": "https://owcdn.net/img/67925026116a0.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "chloric",
-     "from": "NAVI"
-    },
-    {
-     "alias": "Jamelinho213",
-     "from": "SGE"
-    },
-    {
-     "alias": "hiro",
-     "from": "NAVI"
-    }
-   ],
-   "out": [
-    {
-     "alias": "Wo0t",
-     "to": "FUT"
-    },
-    {
-     "alias": "koshmaras",
-     "to": ""
-    },
-    {
-     "alias": "Boo",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "BBL",
-   "name": "BBL Esports",
-   "region": "EMEA",
-   "rating": 2.6551,
-   "rank": 15,
+   "org": "T1",
+   "name": "T1",
+   "region": "Pacific",
+   "rating": 2.2928,
+   "rank": 16,
    "returning": 3,
-   "prev_year": 1.17,
-   "roster": 1.94,
-   "offseason": -0.45,
-   "offseason_maps": 2,
+   "prev_year": 1.91,
+   "roster": 1.08,
+   "offseason": -0.7,
+   "offseason_maps": 10,
    "five": [
     {
-     "alias": "oroni",
-     "img": "",
+     "alias": "stax",
+     "img": "https://owcdn.net/img/696cbe19de8ff.png",
+     "new": false
+    },
+    {
+     "alias": "TenZ",
+     "img": "https://owcdn.net/img/6416950ce6638.png",
      "new": true
     },
     {
-     "alias": "ComeBack",
-     "img": "https://owcdn.net/img/69778b427222d.png",
+     "alias": "BuZz",
+     "img": "https://owcdn.net/img/696cbe96ec066.png",
+     "new": false
+    },
+    {
+     "alias": "iZu",
+     "img": "https://owcdn.net/img/696cbeb2ce31f.png",
+     "new": false
+    },
+    {
+     "alias": "crashies",
+     "img": "https://owcdn.net/img/687e2c376a05d.png",
      "new": true
-    },
-    {
-     "alias": "Lar0k",
-     "img": "https://owcdn.net/img/697974e4d16d5.png",
-     "new": false
-    },
-    {
-     "alias": "Loita",
-     "img": "https://owcdn.net/img/6979752e8d3fa.png",
-     "new": false
-    },
-    {
-     "alias": "Rosé",
-     "img": "https://owcdn.net/img/6979757c1322c.png",
-     "new": false
     }
    ],
    "in": [
     {
-     "alias": "oroni",
-     "from": "BJK"
+     "alias": "TenZ",
+     "from": ""
     },
     {
-     "alias": "ComeBack",
-     "from": "TH"
+     "alias": "crashies",
+     "from": "FNC"
     }
    ],
    "out": [
     {
-     "alias": "Crewen",
+     "alias": "Munchkin",
      "to": ""
     },
     {
-     "alias": "lovers rock",
-     "to": ""
+     "alias": "Meteor",
+     "to": "QTD"
     }
    ]
   },
@@ -911,12 +970,12 @@
    "org": "FUT",
    "name": "FUT Esports",
    "region": "EMEA",
-   "rating": 2.3521,
-   "rank": 16,
+   "rating": 2.2765,
+   "rank": 17,
    "returning": 1,
-   "prev_year": -0.35,
-   "roster": 3.14,
-   "offseason": -0.44,
+   "prev_year": -0.56,
+   "roster": 3.26,
+   "offseason": -0.42,
    "offseason_maps": 4,
    "five": [
     {
@@ -983,15 +1042,65 @@
    ]
   },
   {
+   "org": "GS",
+   "name": "Galatasaray",
+   "region": "EMEA",
+   "rating": 2.1626,
+   "rank": 18,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": 0.63,
+   "offseason": 1.53,
+   "offseason_maps": 24,
+   "five": [
+    {
+     "alias": "nekky",
+     "img": "https://owcdn.net/img/6b291890e1e2b.png",
+     "new": true
+    },
+    {
+     "alias": "WerlasS",
+     "img": "https://owcdn.net/img/6b29189d10aaf.png",
+     "new": true
+    },
+    {
+     "alias": "Padisah",
+     "img": "https://owcdn.net/img/6b2918a8f20ff.png",
+     "new": true
+    },
+    {
+     "alias": "Zeask",
+     "img": "https://owcdn.net/img/6b2918a39849e.png",
+     "new": true
+    },
+    {
+     "alias": "Slaughter",
+     "img": "https://owcdn.net/img/6b29189685d6b.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "nekky",
+     "from": "EF"
+    },
+    {
+     "alias": "Slaughter",
+     "from": "CLK"
+    }
+   ],
+   "out": []
+  },
+  {
    "org": "M8",
    "name": "Gentle Mates",
    "region": "EMEA",
-   "rating": 2.1648,
-   "rank": 17,
+   "rating": 2.0216,
+   "rank": 19,
    "returning": 0,
    "prev_year": -2.98,
-   "roster": 3.54,
-   "offseason": 1.6,
+   "roster": 3.29,
+   "offseason": 1.71,
    "offseason_maps": 9,
    "five": [
     {
@@ -1066,110 +1175,187 @@
    ]
   },
   {
-   "org": "T1",
-   "name": "T1",
+   "org": "VL",
+   "name": "VARREL",
    "region": "Pacific",
-   "rating": 2.1087,
-   "rank": 18,
-   "returning": 3,
-   "prev_year": 1.65,
-   "roster": 1.06,
-   "offseason": -0.6,
-   "offseason_maps": 10,
+   "rating": 1.8203,
+   "rank": 20,
+   "returning": 2,
+   "prev_year": 0.74,
+   "roster": 0.79,
+   "offseason": 0.29,
+   "offseason_maps": 15,
    "five": [
     {
-     "alias": "stax",
-     "img": "https://owcdn.net/img/696cbe19de8ff.png",
-     "new": false
-    },
-    {
-     "alias": "TenZ",
-     "img": "https://owcdn.net/img/6416950ce6638.png",
+     "alias": "Raxcal",
+     "img": "https://owcdn.net/img/688488102c9bb.png",
      "new": true
     },
     {
-     "alias": "BuZz",
-     "img": "https://owcdn.net/img/696cbe96ec066.png",
+     "alias": "XuNa",
+     "img": "",
      "new": false
     },
     {
-     "alias": "iZu",
-     "img": "https://owcdn.net/img/696cbeb2ce31f.png",
+     "alias": "Ash",
+     "img": "",
+     "new": true
+    },
+    {
+     "alias": "Foxy9",
+     "img": "https://owcdn.net/img/676ba0170dbab.png",
      "new": false
     },
     {
-     "alias": "crashies",
-     "img": "https://owcdn.net/img/687e2c376a05d.png",
+     "alias": "Jinboong",
+     "img": "https://owcdn.net/img/674037baea139.png",
      "new": true
     }
    ],
    "in": [
     {
-     "alias": "TenZ",
-     "from": ""
+     "alias": "Raxcal",
+     "from": "GEN"
     },
     {
-     "alias": "crashies",
-     "from": "FNC"
+     "alias": "Ash",
+     "from": "GEN"
+    },
+    {
+     "alias": "Jinboong",
+     "from": ""
     }
    ],
    "out": [
     {
-     "alias": "Munchkin",
+     "alias": "oonzmlp",
      "to": ""
     },
     {
-     "alias": "Meteor",
-     "to": "QTD"
+     "alias": "Zexy",
+     "to": ""
+    },
+    {
+     "alias": "C1ndeR",
+     "to": ""
+    },
+    {
+     "alias": "Klaus",
+     "to": ""
     }
    ]
   },
   {
-   "org": "GS",
-   "name": "Galatasaray",
+   "org": "MDR",
+   "name": "Mandatory",
    "region": "EMEA",
-   "rating": 2.0298,
-   "rank": 19,
+   "rating": 1.7412,
+   "rank": 21,
    "returning": 0,
    "prev_year": 0.0,
-   "roster": 0.51,
-   "offseason": 1.52,
-   "offseason_maps": 24,
+   "roster": 3.35,
+   "offseason": -1.61,
+   "offseason_maps": 21,
    "five": [
     {
-     "alias": "nekky",
-     "img": "https://owcdn.net/img/6b291890e1e2b.png",
+     "alias": "starxo",
+     "img": "https://owcdn.net/img/697767895bac5.png",
      "new": true
     },
     {
-     "alias": "WerlasS",
-     "img": "https://owcdn.net/img/6b29189d10aaf.png",
+     "alias": "runneR",
+     "img": "https://owcdn.net/img/65e9ef0c3da3d.png",
      "new": true
     },
     {
-     "alias": "Padisah",
-     "img": "https://owcdn.net/img/6b2918a8f20ff.png",
+     "alias": "MiniBoo",
+     "img": "https://owcdn.net/img/697356d4e6f01.png",
      "new": true
     },
     {
-     "alias": "Zeask",
-     "img": "https://owcdn.net/img/6b2918a39849e.png",
-     "new": true
-    },
-    {
-     "alias": "Slaughter",
-     "img": "https://owcdn.net/img/6b29189685d6b.png",
+     "alias": "Veqaj",
+     "img": "https://owcdn.net/img/689668c152fdd.png",
      "new": true
     }
    ],
    "in": [
     {
-     "alias": "nekky",
-     "from": "EF"
+     "alias": "starxo",
+     "from": "M8"
     },
     {
-     "alias": "Slaughter",
-     "from": "CLK"
+     "alias": "runneR",
+     "from": "JL"
+    },
+    {
+     "alias": "MiniBoo",
+     "from": "TL"
+    },
+    {
+     "alias": "Veqaj",
+     "from": "FNC"
+    }
+   ],
+   "out": []
+  },
+  {
+   "org": "9ZG",
+   "name": "9z Globant",
+   "region": "Americas",
+   "rating": 1.5577,
+   "rank": 22,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": 0.72,
+   "offseason": 0.84,
+   "offseason_maps": 18,
+   "five": [
+    {
+     "alias": "Siduzord",
+     "img": "https://owcdn.net/img/697ab5bc954bf.png",
+     "new": true
+    },
+    {
+     "alias": "Dantedeu5",
+     "img": "https://owcdn.net/img/69e64fdcabd75.png",
+     "new": true
+    },
+    {
+     "alias": "Tacolilla",
+     "img": "https://owcdn.net/img/65dc03ac2e2dd.png",
+     "new": true
+    },
+    {
+     "alias": "Melser",
+     "img": "https://owcdn.net/img/687bf97be0429.png",
+     "new": true
+    },
+    {
+     "alias": "rubkkoide",
+     "img": "https://owcdn.net/img/69ebd90c0b6de.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "Siduzord",
+     "from": "INTZ"
+    },
+    {
+     "alias": "Dantedeu5",
+     "from": "KRÜ"
+    },
+    {
+     "alias": "Tacolilla",
+     "from": "BST"
+    },
+    {
+     "alias": "Melser",
+     "from": "BST"
+    },
+    {
+     "alias": "rubkkoide",
+     "from": "SHI"
     }
    ],
    "out": []
@@ -1178,12 +1364,12 @@
    "org": "SRB",
    "name": "Shopify Rebellion Black",
    "region": "Americas",
-   "rating": 2.0195,
-   "rank": 20,
+   "rating": 1.5097,
+   "rank": 23,
    "returning": 0,
    "prev_year": 0.0,
-   "roster": 0.93,
-   "offseason": 1.09,
+   "roster": 0.37,
+   "offseason": 1.14,
    "offseason_maps": 32,
    "five": [
     {
@@ -1229,14 +1415,314 @@
    "out": []
   },
   {
+   "org": "BAR",
+   "name": "Barça eSports",
+   "region": "EMEA",
+   "rating": 1.3504,
+   "rank": 24,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": 0.67,
+   "offseason": 0.68,
+   "offseason_maps": 15,
+   "five": [
+    {
+     "alias": "Fit1nho",
+     "img": "https://owcdn.net/img/6af1e57f844c5.png",
+     "new": true
+    },
+    {
+     "alias": "Pa1ze",
+     "img": "https://owcdn.net/img/6af1e59780ca6.png",
+     "new": true
+    },
+    {
+     "alias": "MONSTEERR",
+     "img": "https://owcdn.net/img/6af1e5917fef6.png",
+     "new": true
+    },
+    {
+     "alias": "Proxh",
+     "img": "https://owcdn.net/img/6af1e59e795b7.png",
+     "new": true
+    },
+    {
+     "alias": "purp0",
+     "img": "https://owcdn.net/img/6af1e5a4dcb52.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "Pa1ze",
+     "from": "JL"
+    },
+    {
+     "alias": "MONSTEERR",
+     "from": "SGE"
+    },
+    {
+     "alias": "Proxh",
+     "from": "M8"
+    },
+    {
+     "alias": "purp0",
+     "from": "TL"
+    }
+   ],
+   "out": []
+  },
+  {
+   "org": "CR",
+   "name": "Crazy Raccoon",
+   "region": "Pacific",
+   "rating": 1.3003,
+   "rank": 25,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": 1.3,
+   "offseason": 0.0,
+   "offseason_maps": 0,
+   "five": [
+    {
+     "alias": "Meiy",
+     "img": "https://owcdn.net/img/674037871e878.png",
+     "new": true
+    },
+    {
+     "alias": "SugarZ3ro",
+     "img": "https://owcdn.net/img/6a3f3a7b079c3.png",
+     "new": true
+    },
+    {
+     "alias": "CLZ",
+     "img": "https://owcdn.net/img/697225a8e3781.png",
+     "new": true
+    },
+    {
+     "alias": "Akame",
+     "img": "https://owcdn.net/img/674037c47365d.png",
+     "new": true
+    },
+    {
+     "alias": "Aace",
+     "img": "https://owcdn.net/img/69722581d2be1.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "Meiy",
+     "from": "DFM"
+    },
+    {
+     "alias": "SugarZ3ro",
+     "from": "ZETA"
+    },
+    {
+     "alias": "CLZ",
+     "from": "FL"
+    },
+    {
+     "alias": "Akame",
+     "from": "DFM"
+    },
+    {
+     "alias": "Aace",
+     "from": "FL"
+    }
+   ],
+   "out": []
+  },
+  {
+   "org": "RRQ",
+   "name": "Rex Regum Qeon",
+   "region": "Pacific",
+   "rating": 0.9534,
+   "rank": 26,
+   "returning": 3,
+   "prev_year": 0.2,
+   "roster": 0.82,
+   "offseason": -0.07,
+   "offseason_maps": 6,
+   "five": [
+    {
+     "alias": "Monyet",
+     "img": "https://owcdn.net/img/6821f747b910a.png",
+     "new": false
+    },
+    {
+     "alias": "xffero",
+     "img": "https://owcdn.net/img/6821f77c54827.png",
+     "new": false
+    },
+    {
+     "alias": "Jemkin",
+     "img": "https://owcdn.net/img/6821f75962425.png",
+     "new": false
+    },
+    {
+     "alias": "Autumn",
+     "img": "https://owcdn.net/img/6a196072ced4f.png",
+     "new": true
+    },
+    {
+     "alias": "xavi8k",
+     "img": "https://owcdn.net/img/6a1960983a0b5.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "Autumn",
+     "from": "GE"
+    },
+    {
+     "alias": "xavi8k",
+     "from": "GE"
+    }
+   ],
+   "out": [
+    {
+     "alias": "Xan",
+     "to": ""
+    },
+    {
+     "alias": "crazyguy",
+     "to": "GAM"
+    }
+   ]
+  },
+  {
+   "org": "AG",
+   "name": "All Gamers",
+   "region": "CN",
+   "rating": 0.9166,
+   "rank": 27,
+   "returning": 3,
+   "prev_year": -0.85,
+   "roster": 0.68,
+   "offseason": 1.09,
+   "offseason_maps": 15,
+   "five": [
+    {
+     "alias": "Shr1mp",
+     "img": "https://owcdn.net/img/67e2eb755cab7.png",
+     "new": false
+    },
+    {
+     "alias": "Spring",
+     "img": "https://owcdn.net/img/677d1dbded193.png",
+     "new": true
+    },
+    {
+     "alias": "Jinggg",
+     "img": "https://owcdn.net/img/69735f0889a6b.png",
+     "new": true
+    },
+    {
+     "alias": "K1ra",
+     "img": "https://owcdn.net/img/677fbe754983a.png",
+     "new": false
+    },
+    {
+     "alias": "f4ngeer",
+     "img": "",
+     "new": false
+    }
+   ],
+   "in": [
+    {
+     "alias": "Spring",
+     "from": "WOL"
+    },
+    {
+     "alias": "Jinggg",
+     "from": "PRX"
+    }
+   ],
+   "out": [
+    {
+     "alias": "iamgrq",
+     "to": "EDG"
+    },
+    {
+     "alias": "Bai",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "org": "YFP",
+   "name": "YFP",
+   "region": "Americas",
+   "rating": 0.4818,
+   "rank": 28,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": -0.14,
+   "offseason": 0.62,
+   "offseason_maps": 40,
+   "five": [
+    {
+     "alias": "flyuh",
+     "img": "",
+     "new": true
+    },
+    {
+     "alias": "Jerrwin",
+     "img": "",
+     "new": true
+    },
+    {
+     "alias": "moose",
+     "img": "https://owcdn.net/img/66193fcfde2a8.png",
+     "new": true
+    },
+    {
+     "alias": "Notexxd",
+     "img": "",
+     "new": true
+    },
+    {
+     "alias": "toozy",
+     "img": "",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "flyuh",
+     "from": "QOR"
+    },
+    {
+     "alias": "Jerrwin",
+     "from": "SEN"
+    },
+    {
+     "alias": "moose",
+     "from": "QOR"
+    },
+    {
+     "alias": "Notexxd",
+     "from": "C9"
+    },
+    {
+     "alias": "toozy",
+     "from": "NBG"
+    }
+   ],
+   "out": []
+  },
+  {
    "org": "KRÜ",
    "name": "KRÜ Esports",
    "region": "Americas",
-   "rating": 1.572,
-   "rank": 21,
+   "rating": 0.2619,
+   "rank": 29,
    "returning": 1,
-   "prev_year": -1.88,
-   "roster": 3.45,
+   "prev_year": -2.18,
+   "roster": 2.44,
    "offseason": 0.0,
    "offseason_maps": 0,
    "five": [
@@ -1308,426 +1794,53 @@
    ]
   },
   {
-   "org": "9ZG",
-   "name": "9z Globant",
-   "region": "Americas",
-   "rating": 1.5154,
-   "rank": 22,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": 0.43,
-   "offseason": 1.09,
-   "offseason_maps": 18,
-   "five": [
-    {
-     "alias": "Siduzord",
-     "img": "https://owcdn.net/img/697ab5bc954bf.png",
-     "new": true
-    },
-    {
-     "alias": "Dantedeu5",
-     "img": "https://owcdn.net/img/69e64fdcabd75.png",
-     "new": true
-    },
-    {
-     "alias": "Tacolilla",
-     "img": "https://owcdn.net/img/65dc03ac2e2dd.png",
-     "new": true
-    },
-    {
-     "alias": "Melser",
-     "img": "https://owcdn.net/img/687bf97be0429.png",
-     "new": true
-    },
-    {
-     "alias": "rubkkoide",
-     "img": "https://owcdn.net/img/69ebd90c0b6de.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "Siduzord",
-     "from": "INTZ"
-    },
-    {
-     "alias": "Dantedeu5",
-     "from": "KRÜ"
-    },
-    {
-     "alias": "Tacolilla",
-     "from": "BST"
-    },
-    {
-     "alias": "Melser",
-     "from": "BST"
-    },
-    {
-     "alias": "rubkkoide",
-     "from": "SHI"
-    }
-   ],
-   "out": []
-  },
-  {
-   "org": "VL",
-   "name": "VARREL",
+   "org": "SP",
+   "name": "Sharper Esports",
    "region": "Pacific",
-   "rating": 1.3759,
-   "rank": 23,
-   "returning": 2,
-   "prev_year": 0.64,
-   "roster": 0.52,
-   "offseason": 0.22,
-   "offseason_maps": 15,
+   "rating": -0.0779,
+   "rank": 30,
+   "returning": 4,
+   "prev_year": 0.33,
+   "roster": -0.19,
+   "offseason": -0.22,
+   "offseason_maps": 29,
    "five": [
     {
-     "alias": "Raxcal",
-     "img": "https://owcdn.net/img/688488102c9bb.png",
-     "new": true
-    },
-    {
-     "alias": "XuNa",
-     "img": "",
+     "alias": "PTC",
+     "img": "https://owcdn.net/img/698dc49c526de.png",
      "new": false
     },
     {
-     "alias": "Ash",
-     "img": "",
-     "new": true
-    },
-    {
-     "alias": "Foxy9",
-     "img": "https://owcdn.net/img/676ba0170dbab.png",
+     "alias": "Kadoom",
+     "img": "https://owcdn.net/img/698dc4b48a423.png",
      "new": false
     },
     {
-     "alias": "Jinboong",
-     "img": "https://owcdn.net/img/674037baea139.png",
+     "alias": "Apinya",
+     "img": "https://owcdn.net/img/698dc4c753dfa.png",
+     "new": false
+    },
+    {
+     "alias": "Laz",
+     "img": "https://owcdn.net/img/698dc4bd93ac4.png",
+     "new": false
+    },
+    {
+     "alias": "niffy",
+     "img": "https://owcdn.net/img/6410217bbd7e5.png",
      "new": true
     }
    ],
    "in": [
     {
-     "alias": "Raxcal",
-     "from": "GEN"
-    },
-    {
-     "alias": "Ash",
-     "from": "GEN"
-    },
-    {
-     "alias": "Jinboong",
+     "alias": "niffy",
      "from": ""
     }
    ],
    "out": [
     {
-     "alias": "oonzmlp",
+     "alias": "NIZ",
      "to": ""
-    },
-    {
-     "alias": "Zexy",
-     "to": ""
-    },
-    {
-     "alias": "C1ndeR",
-     "to": ""
-    },
-    {
-     "alias": "Klaus",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "MDR",
-   "name": "Mandatory",
-   "region": "EMEA",
-   "rating": 1.278,
-   "rank": 24,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": 2.74,
-   "offseason": -1.46,
-   "offseason_maps": 21,
-   "five": [
-    {
-     "alias": "starxo",
-     "img": "https://owcdn.net/img/697767895bac5.png",
-     "new": true
-    },
-    {
-     "alias": "runneR",
-     "img": "https://owcdn.net/img/65e9ef0c3da3d.png",
-     "new": true
-    },
-    {
-     "alias": "MiniBoo",
-     "img": "https://owcdn.net/img/697356d4e6f01.png",
-     "new": true
-    },
-    {
-     "alias": "Veqaj",
-     "img": "https://owcdn.net/img/689668c152fdd.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "starxo",
-     "from": "M8"
-    },
-    {
-     "alias": "runneR",
-     "from": "JL"
-    },
-    {
-     "alias": "MiniBoo",
-     "from": "TL"
-    },
-    {
-     "alias": "Veqaj",
-     "from": "FNC"
-    }
-   ],
-   "out": []
-  },
-  {
-   "org": "AG",
-   "name": "All Gamers",
-   "region": "CN",
-   "rating": 1.2353,
-   "rank": 25,
-   "returning": 3,
-   "prev_year": -0.24,
-   "roster": 0.4,
-   "offseason": 1.08,
-   "offseason_maps": 15,
-   "five": [
-    {
-     "alias": "Shr1mp",
-     "img": "https://owcdn.net/img/67e2eb755cab7.png",
-     "new": false
-    },
-    {
-     "alias": "Spring",
-     "img": "https://owcdn.net/img/677d1dbded193.png",
-     "new": true
-    },
-    {
-     "alias": "Jinggg",
-     "img": "https://owcdn.net/img/69735f0889a6b.png",
-     "new": true
-    },
-    {
-     "alias": "K1ra",
-     "img": "https://owcdn.net/img/677fbe754983a.png",
-     "new": false
-    },
-    {
-     "alias": "f4ngeer",
-     "img": "",
-     "new": false
-    }
-   ],
-   "in": [
-    {
-     "alias": "Spring",
-     "from": "WOL"
-    },
-    {
-     "alias": "Jinggg",
-     "from": "PRX"
-    }
-   ],
-   "out": [
-    {
-     "alias": "iamgrq",
-     "to": "EDG"
-    },
-    {
-     "alias": "Bai",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "BAR",
-   "name": "Barça eSports",
-   "region": "EMEA",
-   "rating": 1.0253,
-   "rank": 26,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": 0.3,
-   "offseason": 0.73,
-   "offseason_maps": 15,
-   "five": [
-    {
-     "alias": "Fit1nho",
-     "img": "https://owcdn.net/img/6af1e57f844c5.png",
-     "new": true
-    },
-    {
-     "alias": "Pa1ze",
-     "img": "https://owcdn.net/img/6af1e59780ca6.png",
-     "new": true
-    },
-    {
-     "alias": "MONSTEERR",
-     "img": "https://owcdn.net/img/6af1e5917fef6.png",
-     "new": true
-    },
-    {
-     "alias": "Proxh",
-     "img": "https://owcdn.net/img/6af1e59e795b7.png",
-     "new": true
-    },
-    {
-     "alias": "purp0",
-     "img": "https://owcdn.net/img/6af1e5a4dcb52.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "Pa1ze",
-     "from": "JL"
-    },
-    {
-     "alias": "MONSTEERR",
-     "from": "SGE"
-    },
-    {
-     "alias": "Proxh",
-     "from": "M8"
-    },
-    {
-     "alias": "purp0",
-     "from": "TL"
-    }
-   ],
-   "out": []
-  },
-  {
-   "org": "CR",
-   "name": "Crazy Raccoon",
-   "region": "Pacific",
-   "rating": 0.8025,
-   "rank": 27,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": 0.8,
-   "offseason": 0.0,
-   "offseason_maps": 0,
-   "five": [
-    {
-     "alias": "Meiy",
-     "img": "https://owcdn.net/img/674037871e878.png",
-     "new": true
-    },
-    {
-     "alias": "SugarZ3ro",
-     "img": "https://owcdn.net/img/6a3f3a7b079c3.png",
-     "new": true
-    },
-    {
-     "alias": "CLZ",
-     "img": "https://owcdn.net/img/697225a8e3781.png",
-     "new": true
-    },
-    {
-     "alias": "Akame",
-     "img": "https://owcdn.net/img/674037c47365d.png",
-     "new": true
-    },
-    {
-     "alias": "Aace",
-     "img": "https://owcdn.net/img/69722581d2be1.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "Meiy",
-     "from": "DFM"
-    },
-    {
-     "alias": "SugarZ3ro",
-     "from": "ZETA"
-    },
-    {
-     "alias": "CLZ",
-     "from": "FL"
-    },
-    {
-     "alias": "Akame",
-     "from": "DFM"
-    },
-    {
-     "alias": "Aace",
-     "from": "FL"
-    }
-   ],
-   "out": []
-  },
-  {
-   "org": "RRQ",
-   "name": "Rex Regum Qeon",
-   "region": "Pacific",
-   "rating": 0.7476,
-   "rank": 28,
-   "returning": 3,
-   "prev_year": -0.06,
-   "roster": 0.87,
-   "offseason": -0.06,
-   "offseason_maps": 6,
-   "five": [
-    {
-     "alias": "Monyet",
-     "img": "https://owcdn.net/img/6821f747b910a.png",
-     "new": false
-    },
-    {
-     "alias": "xffero",
-     "img": "https://owcdn.net/img/6821f77c54827.png",
-     "new": false
-    },
-    {
-     "alias": "Jemkin",
-     "img": "https://owcdn.net/img/6821f75962425.png",
-     "new": false
-    },
-    {
-     "alias": "Autumn",
-     "img": "https://owcdn.net/img/6a196072ced4f.png",
-     "new": true
-    },
-    {
-     "alias": "xavi8k",
-     "img": "https://owcdn.net/img/6a1960983a0b5.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "Autumn",
-     "from": "GE"
-    },
-    {
-     "alias": "xavi8k",
-     "from": "GE"
-    }
-   ],
-   "out": [
-    {
-     "alias": "Xan",
-     "to": ""
-    },
-    {
-     "alias": "crazyguy",
-     "to": "GAM"
     }
    ]
   },
@@ -1735,12 +1848,12 @@
    "org": "2G",
    "name": "2Game Esports",
    "region": "Americas",
-   "rating": 0.5716,
-   "rank": 29,
+   "rating": -0.0819,
+   "rank": 31,
    "returning": 3,
-   "prev_year": 0.14,
-   "roster": -0.97,
-   "offseason": 1.4,
+   "prev_year": -0.94,
+   "roster": -0.6,
+   "offseason": 1.46,
    "offseason_maps": 16,
    "five": [
     {
@@ -1791,76 +1904,14 @@
    ]
   },
   {
-   "org": "YFP",
-   "name": "YFP",
-   "region": "Americas",
-   "rating": 0.4113,
-   "rank": 30,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": -0.61,
-   "offseason": 1.02,
-   "offseason_maps": 40,
-   "five": [
-    {
-     "alias": "flyuh",
-     "img": "",
-     "new": true
-    },
-    {
-     "alias": "Jerrwin",
-     "img": "",
-     "new": true
-    },
-    {
-     "alias": "moose",
-     "img": "https://owcdn.net/img/66193fcfde2a8.png",
-     "new": true
-    },
-    {
-     "alias": "Notexxd",
-     "img": "",
-     "new": true
-    },
-    {
-     "alias": "toozy",
-     "img": "",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "flyuh",
-     "from": "QOR"
-    },
-    {
-     "alias": "Jerrwin",
-     "from": "SEN"
-    },
-    {
-     "alias": "moose",
-     "from": "QOR"
-    },
-    {
-     "alias": "Notexxd",
-     "from": "C9"
-    },
-    {
-     "alias": "toozy",
-     "from": "NBG"
-    }
-   ],
-   "out": []
-  },
-  {
    "org": "MMM",
    "name": "Mix My Miks",
    "region": "EMEA",
-   "rating": -0.3753,
-   "rank": 31,
+   "rating": -0.3017,
+   "rank": 32,
    "returning": 0,
    "prev_year": 0.0,
-   "roster": 0.07,
+   "roster": 0.15,
    "offseason": -0.45,
    "offseason_maps": 2,
    "five": [
@@ -1915,72 +1966,73 @@
    "out": []
   },
   {
-   "org": "WBG",
-   "name": "Weibo Gaming",
-   "region": "CN",
-   "rating": -0.3996,
-   "rank": 32,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": -0.4,
-   "offseason": 0.0,
-   "offseason_maps": 0,
+   "org": "ZETA",
+   "name": "ZETA DIVISION",
+   "region": "Pacific",
+   "rating": -0.3343,
+   "rank": 33,
+   "returning": 3,
+   "prev_year": -0.65,
+   "roster": -0.2,
+   "offseason": 0.52,
+   "offseason_maps": 10,
    "five": [
     {
-     "alias": "BABYBAY",
-     "img": "https://owcdn.net/img/6224a67aabf26.png",
-     "new": true
+     "alias": "Absol",
+     "img": "https://owcdn.net/img/6a3f3b4e52bf5.png",
+     "new": false
     },
     {
-     "alias": "Lysoar",
-     "img": "https://owcdn.net/img/677d1df2d375a.png",
-     "new": true
+     "alias": "SyouTa",
+     "img": "https://owcdn.net/img/6a3f3a8513b83.png",
+     "new": false
     },
     {
-     "alias": "Erv",
+     "alias": "eKo",
+     "img": "https://owcdn.net/img/6a3f3a9e662ce.png",
+     "new": false
+    },
+    {
+     "alias": "KEN",
      "img": "",
      "new": true
     },
     {
-     "alias": "heybay",
-     "img": "https://owcdn.net/img/67f0f41c3f3b5.png",
-     "new": true
-    },
-    {
-     "alias": "Satoshi",
-     "img": "https://owcdn.net/img/6739e1ee74231.png",
+     "alias": "yatsuka",
+     "img": "https://owcdn.net/img/682d95bed801b.png",
      "new": true
     }
    ],
    "in": [
     {
-     "alias": "BABYBAY",
-     "from": "G2"
+     "alias": "KEN",
+     "from": ""
     },
     {
-     "alias": "Lysoar",
-     "from": "XLG"
-    },
-    {
-     "alias": "Erv",
-     "from": "TYL"
-    },
-    {
-     "alias": "heybay",
-     "from": "NOVA"
+     "alias": "yatsuka",
+     "from": "DFM"
     }
    ],
-   "out": []
+   "out": [
+    {
+     "alias": "SugarZ3ro",
+     "to": "CR"
+    },
+    {
+     "alias": "Xdll",
+     "to": ""
+    }
+   ]
   },
   {
    "org": "TYL",
    "name": "TYLOO",
    "region": "CN",
-   "rating": -0.7301,
-   "rank": 33,
+   "rating": -0.5663,
+   "rank": 34,
    "returning": 3,
-   "prev_year": 1.08,
-   "roster": -1.62,
+   "prev_year": 1.26,
+   "roster": -1.64,
    "offseason": -0.19,
    "offseason_maps": 0,
    "five": [
@@ -2035,11 +2087,11 @@
    "org": "NOVA",
    "name": "Nova Esports",
    "region": "CN",
-   "rating": -0.8534,
-   "rank": 34,
+   "rating": -0.7253,
+   "rank": 35,
    "returning": 4,
-   "prev_year": -0.48,
-   "roster": -0.5,
+   "prev_year": -0.44,
+   "roster": -0.42,
    "offseason": 0.13,
    "offseason_maps": 16,
    "five": [
@@ -2078,293 +2130,15 @@
    "out": []
   },
   {
-   "org": "ZETA",
-   "name": "ZETA DIVISION",
-   "region": "Pacific",
-   "rating": -0.8902,
-   "rank": 35,
-   "returning": 3,
-   "prev_year": -1.2,
-   "roster": -0.5,
-   "offseason": 0.81,
-   "offseason_maps": 10,
-   "five": [
-    {
-     "alias": "Absol",
-     "img": "https://owcdn.net/img/6a3f3b4e52bf5.png",
-     "new": false
-    },
-    {
-     "alias": "SyouTa",
-     "img": "https://owcdn.net/img/6a3f3a8513b83.png",
-     "new": false
-    },
-    {
-     "alias": "eKo",
-     "img": "https://owcdn.net/img/6a3f3a9e662ce.png",
-     "new": false
-    },
-    {
-     "alias": "KEN",
-     "img": "",
-     "new": true
-    },
-    {
-     "alias": "yatsuka",
-     "img": "https://owcdn.net/img/682d95bed801b.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "KEN",
-     "from": ""
-    },
-    {
-     "alias": "yatsuka",
-     "from": "DFM"
-    }
-   ],
-   "out": [
-    {
-     "alias": "SugarZ3ro",
-     "to": "CR"
-    },
-    {
-     "alias": "Xdll",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "SP",
-   "name": "Sharper Esports",
-   "region": "Pacific",
-   "rating": -1.1927,
-   "rank": 36,
-   "returning": 4,
-   "prev_year": -0.55,
-   "roster": -0.31,
-   "offseason": -0.33,
-   "offseason_maps": 29,
-   "five": [
-    {
-     "alias": "PTC",
-     "img": "https://owcdn.net/img/698dc49c526de.png",
-     "new": false
-    },
-    {
-     "alias": "Kadoom",
-     "img": "https://owcdn.net/img/698dc4b48a423.png",
-     "new": false
-    },
-    {
-     "alias": "Apinya",
-     "img": "https://owcdn.net/img/698dc4c753dfa.png",
-     "new": false
-    },
-    {
-     "alias": "Laz",
-     "img": "https://owcdn.net/img/698dc4bd93ac4.png",
-     "new": false
-    },
-    {
-     "alias": "niffy",
-     "img": "https://owcdn.net/img/6410217bbd7e5.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "niffy",
-     "from": ""
-    }
-   ],
-   "out": [
-    {
-     "alias": "NIZ",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "BLG",
-   "name": "Bilibili Gaming",
-   "region": "CN",
-   "rating": -1.2333,
-   "rank": 37,
-   "returning": 3,
-   "prev_year": -1.06,
-   "roster": -0.9,
-   "offseason": 0.73,
-   "offseason_maps": 7,
-   "five": [
-    {
-     "alias": "Smoggy",
-     "img": "https://owcdn.net/img/677fe435edc57.png",
-     "new": true
-    },
-    {
-     "alias": "nephh",
-     "img": "https://owcdn.net/img/677fdff5be5db.png",
-     "new": false
-    },
-    {
-     "alias": "whzy",
-     "img": "https://owcdn.net/img/677fdfcb36dac.png",
-     "new": false
-    },
-    {
-     "alias": "Knight",
-     "img": "https://owcdn.net/img/677fdffe244c5.png",
-     "new": false
-    },
-    {
-     "alias": "alvin",
-     "img": "",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "Smoggy",
-     "from": "EDG"
-    },
-    {
-     "alias": "alvin",
-     "from": "M80"
-    }
-   ],
-   "out": [
-    {
-     "alias": "FT",
-     "to": ""
-    },
-    {
-     "alias": "rushia",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "XLG",
-   "name": "Xi Lai Gaming",
-   "region": "CN",
-   "rating": -1.712,
-   "rank": 38,
-   "returning": 3,
-   "prev_year": -2.54,
-   "roster": 0.83,
-   "offseason": -0.0,
-   "offseason_maps": 0,
-   "five": [
-    {
-     "alias": "d4v41",
-     "img": "https://owcdn.net/img/69735f207c9bf.png",
-     "new": true
-    },
-    {
-     "alias": "ZmjjKK",
-     "img": "https://owcdn.net/img/677fe40edf9da.png",
-     "new": true
-    },
-    {
-     "alias": "WsLeo",
-     "img": "https://owcdn.net/img/6585b7ad2cb28.png",
-     "new": false
-    },
-    {
-     "alias": "happywei",
-     "img": "https://owcdn.net/img/6782528e85d4c.png",
-     "new": false
-    },
-    {
-     "alias": "NoMan",
-     "img": "",
-     "new": false
-    }
-   ],
-   "in": [
-    {
-     "alias": "d4v41",
-     "from": "PRX"
-    },
-    {
-     "alias": "ZmjjKK",
-     "from": "EDG"
-    }
-   ],
-   "out": [
-    {
-     "alias": "Lysoar",
-     "to": "WBG"
-    },
-    {
-     "alias": "Rarga",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "GAM",
-   "name": "GAM Esports",
-   "region": "Pacific",
-   "rating": -1.8165,
-   "rank": 39,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": -1.82,
-   "offseason": 0.0,
-   "offseason_maps": 0,
-   "five": [
-    {
-     "alias": "Mihlog",
-     "img": "https://owcdn.net/img/6577d689a5aae.png",
-     "new": true
-    },
-    {
-     "alias": "gin",
-     "img": "https://owcdn.net/img/60b27a5e08f3f.png",
-     "new": true
-    },
-    {
-     "alias": "K1LLERS",
-     "img": "https://owcdn.net/img/621c9dd24c1b7.png",
-     "new": true
-    },
-    {
-     "alias": "Suka",
-     "img": "https://owcdn.net/img/66adbb4968162.png",
-     "new": true
-    },
-    {
-     "alias": "crazyguy",
-     "img": "https://owcdn.net/img/6821f7746590a.png",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "K1LLERS",
-     "from": "GG"
-    },
-    {
-     "alias": "crazyguy",
-     "from": "RRQ"
-    }
-   ],
-   "out": []
-  },
-  {
    "org": "QTD",
    "name": "QT DIG∞",
    "region": "Pacific",
-   "rating": -1.9136,
-   "rank": 40,
+   "rating": -0.9789,
+   "rank": 36,
    "returning": 3,
-   "prev_year": -3.1,
-   "roster": 0.12,
-   "offseason": 1.07,
+   "prev_year": -2.93,
+   "roster": 1.0,
+   "offseason": 0.95,
    "offseason_maps": 16,
    "five": [
     {
@@ -2415,15 +2189,123 @@
    ]
   },
   {
+   "org": "WBG",
+   "name": "Weibo Gaming",
+   "region": "CN",
+   "rating": -1.2417,
+   "rank": 37,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": -1.24,
+   "offseason": 0.0,
+   "offseason_maps": 0,
+   "five": [
+    {
+     "alias": "BABYBAY",
+     "img": "https://owcdn.net/img/6224a67aabf26.png",
+     "new": true
+    },
+    {
+     "alias": "Lysoar",
+     "img": "https://owcdn.net/img/677d1df2d375a.png",
+     "new": true
+    },
+    {
+     "alias": "Erv",
+     "img": "",
+     "new": true
+    },
+    {
+     "alias": "heybay",
+     "img": "https://owcdn.net/img/67f0f41c3f3b5.png",
+     "new": true
+    },
+    {
+     "alias": "Satoshi",
+     "img": "https://owcdn.net/img/6739e1ee74231.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "BABYBAY",
+     "from": "G2"
+    },
+    {
+     "alias": "Lysoar",
+     "from": "XLG"
+    },
+    {
+     "alias": "Erv",
+     "from": "TYL"
+    },
+    {
+     "alias": "heybay",
+     "from": "NOVA"
+    }
+   ],
+   "out": []
+  },
+  {
+   "org": "GAM",
+   "name": "GAM Esports",
+   "region": "Pacific",
+   "rating": -1.2539,
+   "rank": 38,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": -1.25,
+   "offseason": 0.0,
+   "offseason_maps": 0,
+   "five": [
+    {
+     "alias": "Mihlog",
+     "img": "https://owcdn.net/img/6577d689a5aae.png",
+     "new": true
+    },
+    {
+     "alias": "gin",
+     "img": "https://owcdn.net/img/60b27a5e08f3f.png",
+     "new": true
+    },
+    {
+     "alias": "K1LLERS",
+     "img": "https://owcdn.net/img/621c9dd24c1b7.png",
+     "new": true
+    },
+    {
+     "alias": "Suka",
+     "img": "https://owcdn.net/img/66adbb4968162.png",
+     "new": true
+    },
+    {
+     "alias": "crazyguy",
+     "img": "https://owcdn.net/img/6821f7746590a.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "K1LLERS",
+     "from": "GG"
+    },
+    {
+     "alias": "crazyguy",
+     "from": "RRQ"
+    }
+   ],
+   "out": []
+  },
+  {
    "org": "XIP",
    "name": "Xipto Esports",
    "region": "Pacific",
-   "rating": -2.0,
-   "rank": 41,
+   "rating": -1.4162,
+   "rank": 39,
    "returning": 5,
-   "prev_year": -3.23,
+   "prev_year": -2.69,
    "roster": 0.0,
-   "offseason": 1.23,
+   "offseason": 1.27,
    "offseason_maps": 10,
    "five": [
     {
@@ -2456,132 +2338,133 @@
    "out": []
   },
   {
-   "org": "TE",
-   "name": "Trace Esports",
+   "org": "XLG",
+   "name": "Xi Lai Gaming",
    "region": "CN",
-   "rating": -2.539,
-   "rank": 42,
-   "returning": 2,
-   "prev_year": -0.78,
-   "roster": -1.24,
-   "offseason": -0.52,
-   "offseason_maps": 8,
+   "rating": -1.4167,
+   "rank": 40,
+   "returning": 3,
+   "prev_year": -2.77,
+   "roster": 1.33,
+   "offseason": 0.02,
+   "offseason_maps": 0,
    "five": [
     {
-     "alias": "CHICHOO",
-     "img": "https://owcdn.net/img/677fe4289bb34.png",
+     "alias": "d4v41",
+     "img": "https://owcdn.net/img/69735f207c9bf.png",
      "new": true
     },
     {
-     "alias": "nobody",
-     "img": "https://owcdn.net/img/677fe4210de6e.png",
+     "alias": "ZmjjKK",
+     "img": "https://owcdn.net/img/677fe40edf9da.png",
      "new": true
     },
     {
-     "alias": "Nicc",
-     "img": "https://owcdn.net/img/6782611e6a470.png",
-     "new": true
-    },
-    {
-     "alias": "Kai",
-     "img": "https://owcdn.net/img/67f0f409bdfc4.png",
+     "alias": "WsLeo",
+     "img": "https://owcdn.net/img/6585b7ad2cb28.png",
      "new": false
     },
     {
-     "alias": "deLb",
-     "img": "https://owcdn.net/img/677fbe994eb91.png",
+     "alias": "happywei",
+     "img": "https://owcdn.net/img/6782528e85d4c.png",
+     "new": false
+    },
+    {
+     "alias": "NoMan",
+     "img": "",
      "new": false
     }
    ],
    "in": [
     {
-     "alias": "CHICHOO",
-     "from": "EDG"
+     "alias": "d4v41",
+     "from": "PRX"
     },
     {
-     "alias": "nobody",
+     "alias": "ZmjjKK",
      "from": "EDG"
-    },
-    {
-     "alias": "Nicc",
-     "from": "DRG"
     }
    ],
    "out": [
     {
-     "alias": "LuoK1ng",
-     "to": ""
+     "alias": "Lysoar",
+     "to": "WBG"
     },
     {
-     "alias": "FengF",
-     "to": ""
-    },
-    {
-     "alias": "FKEY",
+     "alias": "Rarga",
      "to": ""
     }
    ]
   },
   {
-   "org": "AQ",
-   "name": "Any Questions Gaming",
+   "org": "BLG",
+   "name": "Bilibili Gaming",
    "region": "CN",
-   "rating": -2.7043,
-   "rank": 43,
-   "returning": 0,
-   "prev_year": 0.0,
-   "roster": -3.29,
-   "offseason": 0.59,
-   "offseason_maps": 23,
+   "rating": -1.8038,
+   "rank": 41,
+   "returning": 3,
+   "prev_year": -1.55,
+   "roster": -1.02,
+   "offseason": 0.77,
+   "offseason_maps": 7,
    "five": [
     {
-     "alias": "Juicy",
-     "img": "https://owcdn.net/img/677d1e0000b8e.png",
+     "alias": "Smoggy",
+     "img": "https://owcdn.net/img/677fe435edc57.png",
      "new": true
     },
     {
-     "alias": "Scales",
-     "img": "https://owcdn.net/img/6848f4745a824.png",
-     "new": true
+     "alias": "nephh",
+     "img": "https://owcdn.net/img/677fdff5be5db.png",
+     "new": false
     },
     {
-     "alias": "S1Mon",
-     "img": "https://owcdn.net/img/677fe418eaaf8.png",
-     "new": true
+     "alias": "whzy",
+     "img": "https://owcdn.net/img/677fdfcb36dac.png",
+     "new": false
     },
     {
-     "alias": "5CM",
-     "img": "https://owcdn.net/img/6848f51407674.png",
-     "new": true
+     "alias": "Knight",
+     "img": "https://owcdn.net/img/677fdffe244c5.png",
+     "new": false
     },
     {
-     "alias": "koalanoob",
-     "img": "https://owcdn.net/img/6984ecbcc0f22.png",
+     "alias": "alvin",
+     "img": "",
      "new": true
     }
    ],
    "in": [
     {
-     "alias": "Scales",
-     "from": "TYL"
+     "alias": "Smoggy",
+     "from": "EDG"
     },
     {
-     "alias": "koalanoob",
-     "from": "FUR"
+     "alias": "alvin",
+     "from": "M80"
     }
    ],
-   "out": []
+   "out": [
+    {
+     "alias": "FT",
+     "to": ""
+    },
+    {
+     "alias": "rushia",
+     "to": ""
+    }
+   ]
   },
   {
    "org": "FS",
    "name": "FULL SENSE",
    "region": "Pacific",
-   "rating": -2.8451,
-   "rank": 44,
+   "rating": -2.2295,
+   "rank": 42,
    "returning": 3,
-   "prev_year": -3.33,
-   "roster": 0.56,
-   "offseason": -0.08,
+   "prev_year": -2.59,
+   "roster": 0.48,
+   "offseason": -0.12,
    "offseason_maps": 0,
    "five": [
     {
@@ -2632,15 +2515,116 @@
    ]
   },
   {
+   "org": "AQ",
+   "name": "Any Questions Gaming",
+   "region": "CN",
+   "rating": -2.3017,
+   "rank": 43,
+   "returning": 0,
+   "prev_year": 0.0,
+   "roster": -2.71,
+   "offseason": 0.41,
+   "offseason_maps": 23,
+   "five": [
+    {
+     "alias": "Juicy",
+     "img": "https://owcdn.net/img/677d1e0000b8e.png",
+     "new": true
+    },
+    {
+     "alias": "Scales",
+     "img": "https://owcdn.net/img/6848f4745a824.png",
+     "new": true
+    },
+    {
+     "alias": "S1Mon",
+     "img": "https://owcdn.net/img/677fe418eaaf8.png",
+     "new": true
+    },
+    {
+     "alias": "5CM",
+     "img": "https://owcdn.net/img/6848f51407674.png",
+     "new": true
+    },
+    {
+     "alias": "koalanoob",
+     "img": "https://owcdn.net/img/6984ecbcc0f22.png",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "Scales",
+     "from": "TYL"
+    },
+    {
+     "alias": "koalanoob",
+     "from": "FUR"
+    }
+   ],
+   "out": []
+  },
+  {
+   "org": "JDG",
+   "name": "JD Gaming",
+   "region": "CN",
+   "rating": -3.0121,
+   "rank": 44,
+   "returning": 4,
+   "prev_year": -1.94,
+   "roster": -0.65,
+   "offseason": -0.42,
+   "offseason_maps": 5,
+   "five": [
+    {
+     "alias": "Yuicaw",
+     "img": "https://owcdn.net/img/677d1d79e76fc.png",
+     "new": false
+    },
+    {
+     "alias": "jkuro",
+     "img": "https://owcdn.net/img/6780d3d43a117.png",
+     "new": false
+    },
+    {
+     "alias": "BerLIN",
+     "img": "https://owcdn.net/img/6780cc73ecfb7.png",
+     "new": false
+    },
+    {
+     "alias": "zhe",
+     "img": "https://owcdn.net/img/6739e1d4086dd.png",
+     "new": false
+    },
+    {
+     "alias": "glacier",
+     "img": "",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "glacier",
+     "from": "WOL"
+    }
+   ],
+   "out": [
+    {
+     "alias": "crownfisher",
+     "to": ""
+    }
+   ]
+  },
+  {
    "org": "EDG",
    "name": "EDward Gaming",
    "region": "CN",
-   "rating": -2.9642,
+   "rating": -3.1725,
    "rank": 45,
    "returning": 1,
-   "prev_year": -1.97,
-   "roster": -0.57,
-   "offseason": -0.42,
+   "prev_year": -1.67,
+   "roster": -1.05,
+   "offseason": -0.45,
    "offseason_maps": 2,
    "five": [
     {
@@ -2707,111 +2691,68 @@
    ]
   },
   {
-   "org": "JDG",
-   "name": "JD Gaming",
+   "org": "TE",
+   "name": "Trace Esports",
    "region": "CN",
-   "rating": -3.3093,
+   "rating": -3.3246,
    "rank": 46,
-   "returning": 4,
-   "prev_year": -1.51,
-   "roster": -1.39,
-   "offseason": -0.41,
-   "offseason_maps": 5,
+   "returning": 2,
+   "prev_year": -0.39,
+   "roster": -2.38,
+   "offseason": -0.55,
+   "offseason_maps": 8,
    "five": [
     {
-     "alias": "Yuicaw",
-     "img": "https://owcdn.net/img/677d1d79e76fc.png",
-     "new": false
-    },
-    {
-     "alias": "jkuro",
-     "img": "https://owcdn.net/img/6780d3d43a117.png",
-     "new": false
-    },
-    {
-     "alias": "BerLIN",
-     "img": "https://owcdn.net/img/6780cc73ecfb7.png",
-     "new": false
-    },
-    {
-     "alias": "zhe",
-     "img": "https://owcdn.net/img/6739e1d4086dd.png",
-     "new": false
-    },
-    {
-     "alias": "glacier",
-     "img": "",
+     "alias": "CHICHOO",
+     "img": "https://owcdn.net/img/677fe4289bb34.png",
      "new": true
+    },
+    {
+     "alias": "nobody",
+     "img": "https://owcdn.net/img/677fe4210de6e.png",
+     "new": true
+    },
+    {
+     "alias": "Nicc",
+     "img": "https://owcdn.net/img/6782611e6a470.png",
+     "new": true
+    },
+    {
+     "alias": "Kai",
+     "img": "https://owcdn.net/img/67f0f409bdfc4.png",
+     "new": false
+    },
+    {
+     "alias": "deLb",
+     "img": "https://owcdn.net/img/677fbe994eb91.png",
+     "new": false
     }
    ],
    "in": [
     {
-     "alias": "glacier",
-     "from": "WOL"
+     "alias": "CHICHOO",
+     "from": "EDG"
+    },
+    {
+     "alias": "nobody",
+     "from": "EDG"
+    },
+    {
+     "alias": "Nicc",
+     "from": "DRG"
     }
    ],
    "out": [
     {
-     "alias": "crownfisher",
-     "to": ""
-    }
-   ]
-  },
-  {
-   "org": "AT",
-   "name": "A Team",
-   "region": "CN",
-   "rating": -4.6653,
-   "rank": 47,
-   "returning": 3,
-   "prev_year": -3.04,
-   "roster": -1.3,
-   "offseason": -0.33,
-   "offseason_maps": 20,
-   "five": [
-    {
-     "alias": "monk",
-     "img": "https://owcdn.net/img/677fbe91d1c1d.png",
-     "new": false
-    },
-    {
-     "alias": "Folykiki",
-     "img": "",
-     "new": false
-    },
-    {
-     "alias": "Layla",
-     "img": "https://owcdn.net/img/6833222e70ab8.png",
-     "new": false
-    },
-    {
-     "alias": "nizhaoTZH",
-     "img": "https://owcdn.net/img/677fbe61a3c45.png",
-     "new": true
-    },
-    {
-     "alias": "neveR",
-     "img": "",
-     "new": true
-    }
-   ],
-   "in": [
-    {
-     "alias": "nizhaoTZH",
-     "from": ""
-    },
-    {
-     "alias": "neveR",
-     "from": "BFG"
-    }
-   ],
-   "out": [
-    {
-     "alias": "Eren",
+     "alias": "LuoK1ng",
      "to": ""
     },
     {
-     "alias": "Dingwei",
+     "alias": "FengF",
+     "to": ""
+    },
+    {
+     "alias": "FKEY",
      "to": ""
     }
    ]
@@ -2820,11 +2761,11 @@
    "org": "DRG",
    "name": "Dragon Ranger Gaming",
    "region": "CN",
-   "rating": -5.7379,
-   "rank": 48,
+   "rating": -4.7522,
+   "rank": 47,
    "returning": 3,
-   "prev_year": -5.98,
-   "roster": -0.46,
+   "prev_year": -4.36,
+   "roster": -1.09,
    "offseason": 0.7,
    "offseason_maps": 12,
    "five": [
@@ -2875,6 +2816,65 @@
     },
     {
      "alias": "Verse",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "org": "AT",
+   "name": "A Team",
+   "region": "CN",
+   "rating": -4.7738,
+   "rank": 48,
+   "returning": 3,
+   "prev_year": -3.28,
+   "roster": -1.29,
+   "offseason": -0.2,
+   "offseason_maps": 20,
+   "five": [
+    {
+     "alias": "monk",
+     "img": "https://owcdn.net/img/677fbe91d1c1d.png",
+     "new": false
+    },
+    {
+     "alias": "Folykiki",
+     "img": "",
+     "new": false
+    },
+    {
+     "alias": "Layla",
+     "img": "https://owcdn.net/img/6833222e70ab8.png",
+     "new": false
+    },
+    {
+     "alias": "nizhaoTZH",
+     "img": "https://owcdn.net/img/677fbe61a3c45.png",
+     "new": true
+    },
+    {
+     "alias": "neveR",
+     "img": "",
+     "new": true
+    }
+   ],
+   "in": [
+    {
+     "alias": "nizhaoTZH",
+     "from": ""
+    },
+    {
+     "alias": "neveR",
+     "from": "BFG"
+    }
+   ],
+   "out": [
+    {
+     "alias": "Eren",
+     "to": ""
+    },
+    {
+     "alias": "Dingwei",
      "to": ""
     }
    ]

@@ -36,7 +36,7 @@ TIERS = [
 PARTS = [
     ("Previous year x roster retention", "prev_year"),
     ("Roster changes",                   "roster"),
-    ("Offseason performances",           "offseason"),
+    ("Offseason performance",           "offseason"),
 ]
 
 
@@ -90,9 +90,9 @@ def _note_html(by_org):
 
       <ul class="notes">
         <li>A rating of 0.00 is an average team. The three numbers under each team add up to its rating, so each one is the part of the rating that comes from that source.</li>
-        <li>Previous year x roster retention: the part carried over from last season by the players who stayed. It is naturally lower for teams that kept fewer players, since fewer players are carrying anything over. Who stayed matters as much as how many. G2 only kept two players (Trent and Leaf), which should make this low, but the model rates those two well, Trent especially, so G2 still get {v("G2", "prev_year")}. SEN are the opposite: the model likes JohnQT, but he is the only player they kept, so SEN&rsquo;s is just {v("SEN", "prev_year")}.</li>
-        <li>Roster changes: the part of the rating that comes from the new players. It is not a comparison against the players they replaced. LOUD have a high {v("LOUD", "roster")} because three of their five are new and the model likes Basic and Cortezia. That does not mean bringing them in for Lukxo and Erde was an upgrade (it wasn&rsquo;t).</li>
-        <li>Offseason performances: how much the rating moved once offseason results were added. Teams that didn&rsquo;t play an offseason event can still move a little, because teams in a region are tied together by last season&rsquo;s results: when the teams you played move, you move slightly with them. PRX didn&rsquo;t play one and still moved by {v("PRX", "offseason")}.</li>
+        <li>Previous year x roster retention: the part carried over from last season by the players who stayed. It is naturally lower for teams that kept fewer players, since fewer players are carrying anything over. 100T kept all five and get {v("100T", "prev_year")}; SEN kept one (JohnQT) and get {v("SEN", "prev_year")}. Who stayed matters as much as how many. Gen.G only kept two players (Karon and t3xture), but the model rates t3xture very highly, so Gen.G get {v("GEN", "prev_year")}, more than BBL ({v("BBL", "prev_year")}), who kept three.</li>
+        <li>Roster changes: the part of the rating that comes from the new players. It is not a comparison against the players they replaced. LOUD get {v("LOUD", "roster")} because three of their five are new. That does not mean bringing them in for Lukxo and Erde was an upgrade (it wasn&rsquo;t).</li>
+        <li>Offseason performance: how much the rating moved once offseason results were added. Teams that didn&rsquo;t play an offseason event can still move a little, because teams in a region are tied together by last season&rsquo;s results: when the teams you played move, you move slightly with them. PRX didn&rsquo;t play one and still moved by {v("PRX", "offseason")}.</li>
       </ul>
 """
 

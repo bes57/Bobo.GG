@@ -2597,6 +2597,10 @@ var TEAM_COLORS = {
   ONG:'#8D6E63', SP:'#26A69A', BST:'#7E57C2', QTD:'#5C6BC0',
   M80:'#EF6C00', XIP:'#00897B', FX:'#C0CA33', AT:'#F06292',
   KBG:'#455A64',
+  // new to the 2027 board (taken from each team's logo)
+  YFP:'#1031E0', BAR:'#A50044', MDR:'#E81D36', MMM:'#981318',
+  GS:'#F09000', CR:'#D00C16', GAM:'#FEBF10', WBG:'#E7172E',
+  SRB:'#000000', '9ZG':'#000000', AQ:'#101721',
 };
 var LOGO_SCALES = { ZETA: 0.72 };
 
@@ -2759,6 +2763,8 @@ function _computeGlobalYRange(data) {
     });
   });
   var bound = Math.max(1, Math.ceil(peak));
+  // a rating right under the top gridline gets clipped by the plot edge: add a step
+  if (bound - peak < 0.5) bound += 1;
   _chartYMin = -bound; _chartYMax = bound;
 }
 
@@ -9160,6 +9166,10 @@ const TEAM_COLORS = {
   ONG:'#8D6E63', SP:'#26A69A', BST:'#7E57C2', QTD:'#5C6BC0',
   M80:'#EF6C00', XIP:'#00897B', FX:'#C0CA33', AT:'#F06292',
   KBG:'#455A64',
+  // new to the 2027 board (taken from each team's logo)
+  YFP:'#1031E0', BAR:'#A50044', MDR:'#E81D36', MMM:'#981318',
+  GS:'#F09000', CR:'#D00C16', GAM:'#FEBF10', WBG:'#E7172E',
+  SRB:'#000000', '9ZG':'#000000', AQ:'#101721',
 };
 
 // Per-team logo size multipliers — some logos render too large inside the circle
@@ -10270,7 +10280,10 @@ function _computeGlobalYRange(data) {
       if (v > peak) peak = v;
     });
   });
-  const bound = Math.max(1, Math.ceil(peak));  // at least ±1 so the axis isn't degenerate
+  let bound = Math.max(1, Math.ceil(peak));  // at least ±1 so the axis isn't degenerate
+  // A rating sitting right under the top gridline (e.g. +6.93 on a ±7 axis)
+  // gets its logo and label clipped by the plot edge: give it another step.
+  if (bound - peak < 0.5) bound += 1;
   _chartYMin = -bound;
   _chartYMax =  bound;
 }
