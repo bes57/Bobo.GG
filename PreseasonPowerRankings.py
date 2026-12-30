@@ -54,6 +54,49 @@ def _cls(v):
 
 _tiers_cache = None
 
+
+def _five_html(t):
+    """The starting five: headshot with the name underneath."""
+    five = t.get("five") or []
+    if not five:
+        return ""
+    cells = []
+    for p in five:
+        alias = escape(p["alias"], quote=True)
+        pic = (f'<img class="hs" src="{escape(p["img"], quote=True)}" alt="" loading="lazy">' if p.get("img")
+               else f'<span class="hs hs-none">{escape(p["alias"][:1].upper())}</span>')
+        cells.append(f'<div class="pl">{pic}<span class="pn">{alias}</span></div>')
+    return f'<div class="five">{"".join(cells)}</div>'
+
+
+def _moves_html(t):
+    """Who came in and who left; sits under the Roster changes bubble."""
+    def names(items, key):
+        return ", ".join(escape(x["alias"]) + (f' <span class="mvo">({escape(x[key])})</span>' if x.get(key) else "")
+                         for x in items)
+    moves = ""
+    if t.get("in"):
+        moves += f'<div class="mv"><span class="mvl">In</span><span class="mvt">{names(t["in"], "from")}</span></div>'
+    if t.get("out"):
+        moves += f'<div class="mv"><span class="mvl">Out</span><span class="mvt">{names(t["out"], "to")}</span></div>'
+    return f'<div class="moves">{moves}</div>' if moves else ""
+
+
+def _note_html(by_org):
+    """The note above the ranked list. Its example numbers are read from the
+    same frozen snapshot as the list, so the two cannot drift apart."""
+    v = lambda org, key: _fmt(by_org[org][key]) if org in by_org else ""
+    return f"""      <p>Below is the complete BenPom ranking of every team competing in Kickoff 2027, with a breakdown of how those scores came to be. A quick note on the breakdowns:</p>
+
+      <ul class="notes">
+        <li>A rating of 0.00 is an average team. The three numbers under each team add up to its rating, so each one is the part of the rating that comes from that source.</li>
+        <li>Previous year x roster retention: the part carried over from last season by the players who stayed. It is naturally lower for teams that kept fewer players, since fewer players are carrying anything over. Who stayed matters as much as how many. G2 only kept two players (Trent and Leaf), which should make this low, but the model rates those two well, Trent especially, so G2 still get {v("G2", "prev_year")}. SEN are the opposite: the model likes JohnQT, but he is the only player they kept, so SEN&rsquo;s is just {v("SEN", "prev_year")}.</li>
+        <li>Roster changes: the part of the rating that comes from the new players. It is not a comparison against the players they replaced. LOUD have a high {v("LOUD", "roster")} because three of their five are new and the model likes Basic and Cortezia. That does not mean bringing them in for Lukxo and Erde was an upgrade (it wasn&rsquo;t).</li>
+        <li>Offseason performances: how much the rating moved once offseason results were added. Teams that didn&rsquo;t play an offseason event can still move a little, because teams in a region are tied together by last season&rsquo;s results: when the teams you played move, you move slightly with them. PRX didn&rsquo;t play one and still moved by {v("PRX", "offseason")}.</li>
+      </ul>
+"""
+
+
 def _tiers_html():
     global _tiers_cache
     if _tiers_cache is not None:
@@ -69,7 +112,18 @@ def _tiers_html():
             if t["rating"] >= lo:
                 buckets[letter].append(t)
                 break
-    out = ['      <div class="tiers">']
+    # in-region rank, for the region filter
+    seen = {}
+    for t in teams:
+        seen[t["region"]] = seen.get(t["region"], 0) + 1
+        t["rrank"] = seen[t["region"]]
+    # the same control sits above the tier list and above the ranked list; the two stay in step
+    rfilter = ('      <div class="rfilter">'
+               + '<button type="button" class="rf on" data-r="all">All</button>'
+               + "".join(f'<button type="button" class="rf" data-r="{r}">{lab}</button>'
+                         for r, lab in (("Americas", "Americas"), ("EMEA", "EMEA"), ("Pacific", "Pacific"), ("CN", "China")))
+               + '</div>')
+    out = ['      <hr class="secbreak">', rfilter, '      <div class="tiers">']
     for letter, cls, _, rng in TIERS:
         out.append('        <div class="tier">')
         out.append(f'          <div class="tier-head {cls}"><div class="tier-letter">{letter}</div>'
@@ -79,13 +133,17 @@ def _tiers_html():
             org, name = t["org"], escape(t["name"], quote=True)
             sign = "+" if t["rating"] >= 0 else "&minus;"
             out.append(
-                f'            <a class="chip" href="#rank-{t["rank"]}" '
+                f'            <a class="chip" href="#rank-{t["rank"]}" data-region="{t["region"]}" '
+                f'data-rank="{t["rank"]}" data-rrank="{t["rrank"]}" '
                 f'title="{name} &middot; {sign}{abs(t["rating"]):.2f}">'
                 f'<span class="rk">#{t["rank"]}</span>'
                 f'<img src="/static/logos/{quote(org)}.png" alt="{name}" loading="lazy"></a>')
         out.append('          </div>')
         out.append('        </div>')
     out.append('      </div>')
+    out.append('      <hr class="secbreak">')
+    out.append(_note_html({t["org"]: t for t in teams}))
+    out.append(rfilter)
 
     # Ranked list: every team in order with its rating, and underneath it the
     # three scores that add up to that rating.
@@ -98,12 +156,13 @@ def _tiers_html():
             f'<span class="part-v {_cls(t[key])}">{_fmt(t[key])}</span></div>'
             for label, key in PARTS)
         out.append(
-            f'        <div class="rrow" id="rank-{t["rank"]}">'
+            f'        <div class="rrow" id="rank-{t["rank"]}" data-region="{t["region"]}" '
+            f'data-rank="{t["rank"]}" data-rrank="{t["rrank"]}">'
             f'<div class="rtop"><span class="rnum {tier_of[org]}">{t["rank"]}</span>'
             f'<img class="rlogo" src="/static/logos/{quote(org)}.png" alt="" loading="lazy">'
             f'<a class="rname" href="/team/{quote(org)}" target="_blank" rel="noopener">{name}</a>'
             f'<span class="rrating">{_fmt(t["rating"])}</span></div>'
-            f'<div class="parts">{parts}</div></div>')
+            f'<div class="parts">{parts}{_moves_html(t)}</div>{_five_html(t)}</div>')
     out.append('      </div>')
     _tiers_cache = "\n".join(out)
     return _tiers_cache
@@ -146,14 +205,27 @@ PAGE_HTML = """
                     text-decoration-thickness:1px; text-underline-offset:2px; }
   .content .xlink:hover { color:#5b21b6; }
   .content ul.notes { margin:0 0 24px; padding-left:22px; }
+  .content p.outro { margin:34px 0 0; }
   .content ul.notes li { font-size:1rem; font-weight:300; line-height:1.8; color:var(--ink); margin-bottom:12px; }
 
+  .content .secbreak { border:0; border-top:1px solid var(--ink); margin:44px 0 40px; }
+  /* Region filter: All, or one region with its own 1..N ranking */
+  .rfilter { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:0 0 22px; }
+  .rf { font-family:'Plus Jakarta Sans',sans-serif; font-size:.84rem; font-weight:800; color:#6f6283; background:#fff;
+        border:1px solid #e6deee; border-radius:999px; padding:8px 18px; cursor:pointer; transition:background .15s, color .15s, border-color .15s; }
+  .rf:hover { color:var(--ink); border-color:#cfc2e2; }
+  .rf.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .rf.on[data-r="Americas"] { background:rgba(234,88,12,.13); color:#c2410c; border-color:#ea580c; }
+  .rf.on[data-r="EMEA"]     { background:rgba(22,163,74,.13); color:#15803d; border-color:#16a34a; }
+  .rf.on[data-r="Pacific"]  { background:rgba(37,99,235,.13); color:#1d4ed8; border-color:#2563eb; }
+  .rf.on[data-r="CN"]       { background:rgba(219,39,119,.13); color:#be185d; border-color:#db2777; }
+  .chip[hidden], .rrow[hidden] { display:none !important; }
   /* Tier list: one flat row per tier, 13 logos across, wider than the text
      column so the whole list fits on one screen */
   .tiers { position:relative; left:50%; transform:translateX(-50%);
            width:min(1120px, calc(100vw - 64px));
            background:#fff; border:1px solid #e6deee; border-radius:12px; overflow:hidden;
-           margin:36px 0 8px; box-shadow:0 4px 24px #0000000a; }
+           margin:0; box-shadow:0 4px 24px #0000000a; }
   .tier { display:grid; grid-template-columns:84px 1fr; border-bottom:1px solid #e6deee; }
   .tier:last-child { border-bottom:none; }
   .tier-head { display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -167,7 +239,7 @@ PAGE_HTML = """
   .tier-letter { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.9rem; font-weight:800; line-height:1; }
   .tier-range { font-family:'Plus Jakarta Sans',sans-serif; font-size:.62rem; font-weight:700;
                 white-space:nowrap; opacity:.95; }
-  .tier-teams { display:grid; grid-template-columns:repeat(13,1fr); gap:6px; padding:8px 10px; align-content:center; }
+  .tier-teams { display:grid; grid-template-columns:repeat(13,1fr); gap:6px; padding:8px 10px; align-content:start; }
   .chip { position:relative; display:flex; align-items:center; justify-content:center;
           aspect-ratio:1; padding:26% 14% 10%; border:1px solid #ebe5f1; border-radius:7px;
           background:#fff; text-decoration:none; transition:border-color .15s; }
@@ -179,11 +251,12 @@ PAGE_HTML = """
   /* Ranked list under the tier list: one row per team, three score bubbles below it */
   html { scroll-behavior:smooth; }
   .rlist { background:#fff; border:1px solid #e6deee; border-radius:12px; overflow:hidden;
-           margin:28px 0 8px; box-shadow:0 4px 24px #0000000a; }
-  .rrow { padding:14px 18px 16px; border-bottom:1px solid #efe9f4; scroll-margin-top:92px; }
+           margin:0 0 8px; box-shadow:0 4px 24px #0000000a; }
+  .rrow { padding:20px 22px 20px; border-bottom:1px solid #efe9f4; scroll-margin-top:92px; }
   .rrow:last-child { border-bottom:none; }
-  .rrow:target { background:#f6f0fd; }
-  .rtop { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .rrow.flash { animation:rowflash 1.8s ease-out; }
+  @keyframes rowflash { 0% { background:#e6d8fb; } 60% { background:#f3ecfd; } 100% { background:transparent; } }
+  .rtop { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
   .rnum { flex:0 0 34px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center;
           font-family:'Plus Jakarta Sans',sans-serif; font-size:.82rem; font-weight:800; color:#fff; }
   .rnum.s { background:#e74c3c; } .rnum.a { background:#e67e22; } .rnum.b { background:#d4a017; }
@@ -200,6 +273,19 @@ PAGE_HTML = """
   .part-l { font-size:.74rem; font-weight:500; color:#6f6283; line-height:1.2; }
   .part-v { font-family:'Plus Jakarta Sans',sans-serif; font-size:.86rem; font-weight:800;
             font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .moves { grid-column:1 / -1; padding:4px 0 0; display:flex; flex-direction:column; align-items:center; gap:4px; white-space:nowrap; }
+  .mv { display:flex; align-items:baseline; gap:8px; font-size:.8rem; line-height:1.4; }
+  .mvl { flex:0 0 auto; font-family:'Plus Jakarta Sans',sans-serif; font-size:.66rem; font-weight:800; letter-spacing:.06em;
+         text-transform:uppercase; color:#8a7d9c; }
+  .mvt { color:var(--ink); font-weight:400; }
+  .mvo { color:#8a7d9c; }
+  .five { display:flex; justify-content:center; gap:14px; margin-top:16px; }
+  .pl { display:flex; flex-direction:column; align-items:center; gap:6px; width:96px; }
+  .hs { width:76px; height:76px; border-radius:12px; object-fit:cover; object-position:top; background:#f3eefb; display:block; }
+  .hs-none { display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif;
+             font-weight:800; font-size:1.5rem; color:#a79cb8; }
+  .pn { font-family:'Plus Jakarta Sans',sans-serif; font-size:.8rem; font-weight:700; color:var(--ink); line-height:1.1;
+        max-width:96px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; }
   .part-v.pos { color:#1e8e4e; } .part-v.neg { color:#c0392b; } .part-v.zero { color:#8a7d9c; }
 </style>
 </head>
@@ -233,9 +319,127 @@ PAGE_HTML = """
 
 __TIERS__
 
+      <p class="outro">You can explore BenPom more at its live hub within Bobo-gg. Navigate to it <a class="xlink" href="/mapelo/modern/">here</a>, or use the tab at the top of the page.</p>
+
     </div>
   </div>
 </div>
+<script>
+// Tier-list logos jump to the team's row and flash it once. The jump is done
+// here rather than by the #rank-N link itself so the address bar keeps no
+// hash: nothing stays highlighted, and a reload does not jump back down.
+(function() {
+  document.querySelectorAll('.tiers a.chip').forEach(function(a) {
+    a.addEventListener('click', function(ev) {
+      var row = document.getElementById(a.getAttribute('href').slice(1));
+      if (!row) return;
+      ev.preventDefault();
+      row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      row.classList.remove('flash');
+      void row.offsetWidth;                 // restart the animation on a repeat click
+      row.classList.add('flash');
+    });
+  });
+  document.querySelectorAll('.rrow').forEach(function(r) {
+    r.addEventListener('animationend', function() { r.classList.remove('flash'); });
+  });
+  if (location.hash.indexOf('#rank-') === 0 && history.replaceState) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+})();
+
+// Region filter. "All" shows the overall ranking; a region shows only its
+// teams, renumbered 1..N. Teams that stay slide from where they were to where
+// they land (first/last/invert/play); teams that come in fade up.
+(function() {
+  var btns  = Array.prototype.slice.call(document.querySelectorAll('.rfilter .rf'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.tiers a.chip, .rlist .rrow'));
+  if (!btns.length || !items.length) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = 'all', timer = null;
+
+  function setRank(el, region) {
+    var n = region === 'all' ? el.getAttribute('data-rank') : el.getAttribute('data-rrank');
+    var k = el.querySelector('.rk'), r = el.querySelector('.rnum');
+    if (k) k.textContent = '#' + n;
+    if (r) r.textContent = n;
+  }
+
+  function apply(region, anchor) {
+    var vh = window.innerHeight, first = new Map();
+    var a0 = anchor ? anchor.getBoundingClientRect().top : 0;
+    items.forEach(function(el) {
+      el.style.transition = 'none'; el.style.transform = ''; el.style.opacity = '';
+      if (!el.hidden) first.set(el, el.getBoundingClientRect());
+    });
+    items.forEach(function(el) {
+      var show = region === 'all' || el.getAttribute('data-region') === region;
+      el.hidden = !show;
+      if (show) setRank(el, region);
+    });
+    // the tier list above changes height: keep the button that was clicked under the cursor
+    if (anchor) {
+      var shift = anchor.getBoundingClientRect().top - a0;
+      if (shift) window.scrollBy({ top: shift, left: 0, behavior: 'instant' });
+    }
+    if (calm) { items.forEach(function(el) { el.style.transition = ''; }); return; }
+    var moving = [];
+    items.forEach(function(el) {
+      if (el.hidden) return;
+      var last = el.getBoundingClientRect();
+      if (last.bottom < -80 || last.top > vh + 80) return;            // lands off screen: nothing to show
+      var f = first.get(el);
+      var wasNear = f && f.bottom > -vh && f.top < 2 * vh;
+      if (wasNear) {
+        var dx = f.left - last.left, dy = f.top - last.top;
+        if (!dx && !dy) return;
+        el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      } else {
+        el.style.opacity = '0'; el.style.transform = 'translateY(12px)';
+      }
+      moving.push(el);
+    });
+    void document.body.offsetWidth;                                     // commit the starting positions
+    moving.forEach(function(el) {
+      el.style.transition = 'transform .3s cubic-bezier(.2,.7,.2,1), opacity .24s ease';
+      el.style.transform = ''; el.style.opacity = '';
+    });
+    clearTimeout(timer);
+    timer = setTimeout(function() {
+      items.forEach(function(el) { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; });
+    }, 380);
+  }
+
+  // The tier list is a fixed stencil: every tier keeps the height it has with
+  // all 48 teams in it, however few (or none) are showing. Worked out from the
+  // grid itself, so it holds at any width and in any filter state.
+  function lockStencil() {
+    document.querySelectorAll('.tiers .tier').forEach(function(tier) {
+      var tt = tier.querySelector('.tier-teams');
+      if (!tt) return;
+      var cs = getComputedStyle(tt), cols = cs.gridTemplateColumns.split(' ').filter(Boolean);
+      var w = parseFloat(cols[0]) || 0, gap = parseFloat(cs.rowGap) || 0;
+      var rows = Math.max(1, Math.ceil(tt.querySelectorAll('.chip').length / Math.max(cols.length, 1)));
+      var edge = getComputedStyle(tier);
+      tier.style.minHeight = (rows * w + (rows - 1) * gap + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+                              + parseFloat(edge.borderTopWidth) + parseFloat(edge.borderBottomWidth)) + 'px';
+    });
+  }
+  lockStencil();
+  window.addEventListener('resize', lockStencil);
+  window.addEventListener('load', lockStencil);
+
+  btns.forEach(function(b) {
+    b.addEventListener('click', function() {
+      var r = b.getAttribute('data-r');
+      if (r === current) return;
+      current = r;
+      btns.forEach(function(x) { x.classList.toggle('on', x.getAttribute('data-r') === r); });
+      apply(r, b);
+    });
+  });
+})();
+</script>
 </body>
 </html>
 """
@@ -253,6 +457,32 @@ def freeze_snapshot(year=2027):
       offseason  how far the rating moved once offseason results were added
     A slot's share is a fifth of the region mean plus that player's value."""
     doc = json.load(open(os.path.join(ROOT, "data", f"preseason_{year}.json"), encoding="utf-8"))
+    try:
+        shots = json.load(open(os.path.join(ROOT, "data", "headshots.json"), encoding="utf-8"))
+    except Exception:
+        shots = {}
+    now_at = {p["url"]: o for o, tt in doc["teams"].items() for p in tt["players"]}
+    same = lambda tag, o: str(tag or "").replace(".", "").upper() == o.replace(".", "").upper()
+
+    def lineup(org, t):
+        """Starting five with headshots, who came in (and from where), who left (and to where)."""
+        five, ins = [], []
+        for p in t["players"]:
+            new = p["status"] != "returning"
+            five.append({"alias": p["alias"], "img": shots.get(p["url"]) or shots.get(p["alias"]) or "", "new": new})
+            if not new:
+                continue
+            origin = p.get("from") if p["status"] == "incoming" else (p.get("t2") or {}).get("team")
+            if origin and same(origin, org):
+                origin = None                      # no earlier team on file (e.g. only offseason events for this one)
+                if p["status"] == "no_history":
+                    continue                       # came up with this same team from Challengers: not a signing
+            if p["status"] == "no_history" and not origin and "departed" not in t:
+                continue                           # open team with nothing on file for him: cannot call it a move
+            ins.append({"alias": p["alias"], "from": origin or ""})
+        outs = [{"alias": d["alias"], "to": now_at.get(d["url"], "")} for d in t.get("departed", [])]
+        return five, ins, outs
+
     rows = []
     for org, t in doc["teams"].items():
         share = t["region_mean"] / 5.0
@@ -262,6 +492,8 @@ def freeze_snapshot(year=2027):
         rost = sum(share + p["value"] for p in oth) + (5 - len(t["players"])) * share
         off = t.get("offseason_effect", 0.0)
         resid = t.get("rating_no_offseason", t["rating"]) - t["prior"]
+        # the charge for stars who walked out belongs with what last year's roster carries over
+        prev += (t.get("star_loss") or {}).get("value", 0.0)
         if ret:
             prev += resid
         else:
@@ -271,9 +503,11 @@ def freeze_snapshot(year=2027):
         if len(ret) == 5:           # nobody new: rounding leftovers stay with the carried score
             c1, c2 = round(r - c3, 2), 0.0
         assert abs(c2 - rost) < 0.03, (org, c2, rost)
+        five, ins, outs = lineup(org, t)
         rows.append({"org": org, "name": t["name"], "region": t["region"], "rating": t["rating"],
                      "rank": t["rank"], "returning": len(ret), "prev_year": c1, "roster": c2,
-                     "offseason": c3, "offseason_maps": t.get("offseason_maps", 0)})
+                     "offseason": c3, "offseason_maps": t.get("offseason_maps", 0),
+                     "five": five, "in": ins, "out": outs})
     rows.sort(key=lambda x: x["rank"])
     from datetime import date
     with open(SNAPSHOT, "w", encoding="utf-8") as fh:

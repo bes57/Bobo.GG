@@ -669,6 +669,15 @@ class V6Solver:
             elif g["date_s"][:4] >= str(self.pre_year):
                 cw[i] = cl[i] = 1.0      # the new season's own games
         self.pre_cw, self.pre_cl, self.pre_gm = cw, cl, gm
+        # carried results corrected for who left: a per-side shift in rating
+        # points (BuildPreseasonRatings "carry_adj"), winner's minus loser's
+        ca = pre.get("carry_adj") or {}
+        adj = np.zeros(n)
+        if ca:
+            for i, g in enumerate(self.games):
+                adj[i] = (ca.get(f"{g['match_id']}|{g['winner']}", 0.0)
+                          - ca.get(f"{g['match_id']}|{g['loser']}", 0.0))
+        self.pre_adj = adj
         self.pre_prior = np.full(self.n_t, np.nan)
         # unrated offseason opponents: region mean + the estimated T2 offset
         for org, v in (pre.get("aux_priors") or {}).items():
@@ -712,6 +721,8 @@ class V6Solver:
             w = w * self.pre_gm[:n_hist]
 
         wi, li, rdv = self.wi[:n_hist], self.li[:n_hist], self.rd_t[:n_hist]
+        if in_pre:
+            rdv = rdv + self.pre_adj[:n_hist]
         M = np.zeros((n_t, n_t))
         p = np.zeros(n_t)
         np.add.at(M, (wi, wi), w)

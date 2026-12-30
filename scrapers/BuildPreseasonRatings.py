@@ -18,7 +18,8 @@ The preseason rating is ONE Massey solve, done by BuildRatingTimeline's
 V6Solver as the season's day-0 solve. Four things feed it:
 
  1. Last season's games, each weighted by ROSTER OVERLAP: the share of the
-    five who played that match who are still on the team. (v6's old
+    five who played that match who are still on the team, and each shifted
+    for WHO LEFT (the stayers' individual value at K_Z; see build_priors). (v6's old
     year-boundary continuity compared against the last *registered* event's
     roster, which for ~10 teams a year was an offseason event already played
     by the new roster — continuity read 1.0 for a rebuilt team.)
@@ -35,9 +36,11 @@ V6Solver as the season's day-0 solve. Four things feed it:
               + sum over the five of
                   A_TEAM * (old team's rating - its region mean) / 5
                 + K_Z    * (player's VLR rating above his teammates, shrunk)
-              (a player with no rated history counts ROOKIE on a partner
-               team; on an open-qualifier team he counts one fifth of
-               T2_TOP_OFFSET — see below)
+              (a player with no rated history who played Challengers the
+               year before is valued from that line — a level plus the same
+               individual term, read off his T2 team; see T2 PLAYERS by the
+               constants. With no Challengers line either he counts ROOKIE on
+               a partner team and one fifth of T2_TOP_OFFSET on an open team.)
 
  4. A T2 BASELINE for sides the solve has never rated. Its default prior for
     an unknown side is 0 — an average partner team — so a qualifier run
@@ -102,7 +105,8 @@ CROSS_REGION_CREDIT = 1.0 # share of the gap between two regions' levels that a
                           # signings and cannot tell 0 from 1 (free estimate
                           # -1.08 +/- 1.49; full credit scored 0.512 vs 0.516 overall
                           # and +0.34 [-0.24, +1.03] squared error on those 14 teams).
-ROOKIE           = -0.3   # no-history player on a partner team
+ROOKIE           = -0.3   # no-history player on a partner team, when there are no
+                          # Challengers stats for him either (see T2 PLAYERS)
 T2_TOP_OFFSET    = -2.5   # a qualifier-winning T2 side vs its region's partner mean.
                           # Measured, not guessed: the 13 T2 sides that reached the
                           # 2026 Stage 2 play-ins closed that year at a mean of
@@ -110,6 +114,55 @@ T2_TOP_OFFSET    = -2.5   # a qualifier-winning T2 side vs its region's partner 
 FILLER_SEED      = -6.0   # seed for the open-bracket filler level; finalize()
                           # re-estimates it from results (see T2 BASELINE)
 T2_EB_ITERS      = 40
+# ── T2 PLAYERS: a no-history player who played Challengers the year before ───
+# is valued from his own line there instead of the flat number:
+#       level + K_Z * (his T2 rating above his T2 teammates, shrunk by rounds)
+# Same individual term as a VCT player's, read off his T2 team. Backtest
+# (2026-12-29; 146 such players on the 2024-26 season openers, 263 scraped
+# Challengers events):
+#   - who stood out: team-level coefficient 9.8, 90% [3.7, 16.8], on top of
+#     the levels; significant on established teams (8.9) and new orgs (7.7)
+#     separately; shuffling the standouts among the same players beat the real
+#     thing on squared error in 3% of 300 shuffles.
+#   - level: T2 rookies signed by ESTABLISHED teams ran +0.60 [0.25, 0.96] a
+#     head above the flat -0.3, robust to the team's rating and last season
+#     (the old -0.3 was fit on a pool that was 38% CN players with no
+#     history on file, who sit at -0.4). Best fit is a level near +0.2;
+#     T2_LEVEL_ESTABLISHED is set lower on purpose — teams with 3+ such
+#     rookies missed by anything from -4.6 to +6.5.
+#   - new orgs / open teams: no level change supported (-0.02 [-0.35, 0.31]).
+#   - raw T2 rating, league-strength-adjusted rating, K/D and the T2 team's
+#     own strength added nothing once the standout was in.
+# Whole model, Kickoff series at day 0: log-loss 0.6589 -> 0.6486, 90%
+# [-18, -3] millinats; favourite won 58.5% -> 64.4%; squared error vs
+# first-half strength -0.56 [-0.95, -0.17]. Walk-forward through the first
+# half (938 series): -3.5 [-6, -1], better in all three seasons.
+T2_LEVEL_ESTABLISHED = -0.08  # level for a T2-known rookie on an established partner team
+T2_LEVEL_NEW         = -0.54  # ... on an open team or an org new to the board (= T2_TOP_OFFSET/5,
+                              # less the 0.04 an average such player's standout adds back)
+T2_SHRINK_ROUNDS     = 220.0  # standout reliability = rounds / (rounds + this); ~10 maps, as Z_SHRINK_MAPS
+STAR_LOSS_WEIGHT     = 20.0   # EXTRA charge when a star walks out, on top of the straight-line
+STAR_LOSS_BAR        = 0.05   # one: prior -= WEIGHT x sum over last season's final five who left of
+                              # (shrunk individual value above BAR). 0 = off.
+                              # ON at the owner's call (2026-12-29): he judges the board without it
+                              # wrong (LOUD, MIBR too high, PRX too low). It is NOT a backtest win —
+                              # the evidence is weak and mixed; keep that distinction when asked.
+                              # Effect: LOUD 4th -> 5th, MIBR 10th -> 13th, PRX 11th -> 8th, M8 7th -> 17th.
+                              # Against what the model misses the
+                              # term is -17.3, 90% [-31.6, -2.3] (25 teams), but by season -41 / -8 /
+                              # -2; Kickoff log-loss +1.1 millinats [-2, +4] (no better), rest of the
+                              # first half -1.2 [-2, -0]; weights chosen on held-out seasons are
+                              # unstable (0 / 30 / 20) and show no held-out gain. The three elite
+                              # cases behind it: LOUD 2024 and LEV 2025 after aspas left (-2.3 each),
+                              # EG 2024 after Demon1 left (-2.9).
+WHO_LEFT_WEIGHT      = 1.0    # carried results shifted for who left, as a multiple of K_Z (0 = off).
+                              # On the three season openers ALONE this cannot be told from nothing:
+                              # Kickoff log-loss -0.7 millinats [-3, +2]; first-half map-margin squared
+                              # error -0.086 [-0.262, +0.086] on 2,249 maps (better in 79% of resamples;
+                              # 2024 and 2025 better, 2026 not). It is on because the mechanism is
+                              # confirmed on a larger sample at exactly this weight (see WHO LEFT in
+                              # build_priors) and it adds no constant. Set to 0 to drop it.
+T2_TEAM_MIN_ROUNDS   = 30     # rounds in an event before a player counts toward his T2 team's average
 PLAYER_WINDOW_D  = 400    # days of history behind a player's value
 PRIOR_K          = 24.0   # prior strength in map-equivalents. Flat 6-24 in backtest
                           # (24: 0.6644, 12: 0.6672); the high end leans on the roster
@@ -286,6 +339,49 @@ def load_rosters(year):
     return teams
 
 
+# ── Challengers (T2) lines ────────────────────────────────────────────────────
+
+def challengers_path(year): return os.path.join(DATA_DIR, "challengers", f"vcl_{year}.csv")
+
+
+def _player_id(url):
+    m = re.search(r"/player/(\d+)", str(url))
+    return int(m.group(1)) if m else None
+
+
+def load_challengers(year):
+    """player id -> his Challengers line for `year` (scrapers/ScrapeChallengersStats.py).
+
+    standout = rounds-weighted mean, over his events, of (his rating minus the
+    rounds-weighted rating of his team in that event). A team's average is
+    taken over its players with T2_TEAM_MIN_ROUNDS+ rounds there."""
+    path = challengers_path(year)
+    if not os.path.exists(path):
+        return {}
+    a = pd.read_csv(path, dtype=str)
+    for c in ("rnd", "rating"):
+        a[c] = pd.to_numeric(a[c], errors="coerce")
+    a["pid"] = a["url"].map(_player_id)
+    a = a.dropna(subset=["pid", "rnd", "rating"])
+    a = a[a["rnd"] > 0].copy()
+    a["pid"] = a["pid"].astype(int)
+    core = a[a["rnd"] >= T2_TEAM_MIN_ROUNDS]
+    tm = (core.assign(_w=core["rating"] * core["rnd"]).groupby(["eid", "team"])
+              .agg(_w=("_w", "sum"), _r=("rnd", "sum")))
+    tm["tm"] = tm["_w"] / tm["_r"]
+    a = a.join(tm["tm"], on=["eid", "team"])
+    out = {}
+    for pid, d in a.groupby("pid"):
+        ok = d["tm"].notna()
+        rnd = float(d["rnd"].sum())
+        z = (float(((d["rating"] - d["tm"])[ok] * d["rnd"][ok]).sum() / d["rnd"][ok].sum())
+             if ok.any() else 0.0)
+        top = d.sort_values("rnd").iloc[-1]
+        out[pid] = {"rounds": int(rnd), "rating": round(float((d["rating"] * d["rnd"]).sum() / rnd), 3),
+                    "standout": round(z, 4), "team": str(top["team"]), "event": str(top["slug"])}
+    return out
+
+
 # ── player values ─────────────────────────────────────────────────────────────
 
 def _map_rows(event_ids):
@@ -359,6 +455,13 @@ def build_priors(year):
     porg = defaultdict(lambda: defaultdict(int))
     for (pu, org), nn in h.groupby(["ProfileURL", "Org"]).size().items():
         porg[pu][org] = int(nn)
+    # maps for each org in last season's REGISTERED events only. A signing who
+    # has so far only played offseason events for his new team (RBHG, a
+    # qualifier) is a roster change, not a returning player; this only decides
+    # the label and the breakdown, his value is computed the same way.
+    porg_season = defaultdict(lambda: defaultdict(int))
+    for (pu, org), nn in h[h["eid"].isin(reg_ids)].groupby(["ProfileURL", "Org"]).size().items():
+        porg_season[pu][org] = int(nn)
 
     # roster of every (match, org) — for overlap weights
     mros = {(int(mid), org): set(g["ProfileURL"].dropna())
@@ -369,11 +472,13 @@ def build_priors(year):
     # nor benched on this one ("presumed returning"). Flagged in the output.
     taken = {p["url"] for info in rosters.values() for p in info.get("players", [])}
     last_five = {}
+    last_five_date = {}
     reg_rows = a[a["eid"].isin(reg_ids)].sort_values("MatchID")
     for org, g in reg_rows.groupby("Org"):
         last_mid = g["MatchID"].max()
         lg = g[g["MatchID"] == last_mid].drop_duplicates("ProfileURL")
         last_five[org] = list(zip(lg["Player"], lg["ProfileURL"]))
+        last_five_date[org] = str(lg["date"].max())
     for org, info in rosters.items():
         five = list(info.get("players", []))
         if len(five) >= 5:
@@ -386,6 +491,12 @@ def build_priors(year):
                 continue
             five.append({"alias": alias, "url": url, "presumed": True})
         info["players"] = five
+
+    # Challengers lines from the season before, for players with no VCT history
+    t2_lines = load_challengers(year - 1)
+    if not t2_lines:
+        print(f"  note: no {challengers_path(year - 1)} — no-history players get the flat value "
+              f"(run scrapers/ScrapeChallengersStats.py {year - 1})")
 
     out_teams = {}
     for org, info in rosters.items():
@@ -400,8 +511,12 @@ def build_priors(year):
             if not st or st["n"] < MIN_PLAYER_MAPS:
                 # value filled in by finalize(): ROOKIE on a partner team, a
                 # fifth of the region's T2 offset on an open team
-                plist.append({"alias": p["alias"], "url": p["url"], "status": "no_history",
-                              "value": None})
+                entry = {"alias": p["alias"], "url": p["url"], "status": "no_history",
+                         "value": None}
+                line = t2_lines.get(_player_id(p["url"]))
+                if line:
+                    entry["t2"] = line
+                plist.append(entry)
                 continue
             orgs = porg[p["url"]]
             nn = sum(orgs.values())
@@ -423,7 +538,8 @@ def build_priors(year):
             v = A_TEAM * base / 5.0 + K_Z * zs
             main_org = max(orgs, key=orgs.get)
             plist.append({"alias": p["alias"], "url": p["url"], "presumed": bool(p.get("presumed")),
-                          "status": "returning" if orgs.get(org, 0) >= 0.5 * nn else "incoming",
+                          "status": ("returning" if orgs.get(org, 0) >= 0.5 * nn and porg_season[p["url"]].get(org, 0) > 0
+                                     else "incoming"),
                           "from": main_org, "maps": int(st["n"]), "vlr_rating": round(st["r"], 3),
                           "z": round(st["z"], 3), "team_share": round(A_TEAM * base / 5.0, 3),
                           "cross_region": round(A_TEAM * xr / 5.0, 3),
@@ -441,6 +557,29 @@ def build_priors(year):
             "continuity": round(n_ret / 5.0, 2), "unannounced_slots": missing,
             "players": plist, "roster_note": info.get("note", ""),
         }
+        # who left since the end of last season (for display): the five from the
+        # team's final match of last season who are not on the roster now
+        if last_five_date.get(org, "") >= f"{year - 1}-01-01":
+            now_urls = {p["url"] for p in five}
+            out_teams[org]["departed"] = [{"alias": a_, "url": u_} for a_, u_ in last_five.get(org, [])
+                                          if isinstance(u_, str) and u_ not in now_urls]
+        # stars who walked out: last season's final five, no longer here. Always
+        # recorded (the lab page shows what the charge would do); only charged
+        # when STAR_LOSS_WEIGHT is set.
+        if True:
+            here = {p["url"] for p in five}
+            gone = []
+            for alias, url in last_five.get(org, []):
+                st = pstat.get(url)
+                if url in here or not st or st["n"] < MIN_PLAYER_MAPS:
+                    continue
+                zs_ = st["z"] * st["n"] / (st["n"] + Z_SHRINK_MAPS)
+                if zs_ > STAR_LOSS_BAR:
+                    gone.append({"alias": alias, "individual_value": round(zs_, 3)})
+            if gone:
+                excess = sum(g["individual_value"] - STAR_LOSS_BAR for g in gone)
+                out_teams[org]["star_loss"] = {"players": gone, "excess": round(excess, 4),
+                                               "value": round(-STAR_LOSS_WEIGHT * excess, 4)}
 
     # overlap of each offseason / past match roster with the season five
     cur = {org: {p["url"] for p in info.get("players", [])} for org, info in rosters.items()}
@@ -465,11 +604,45 @@ def build_priors(year):
             if ov < 1.0:
                 overlap[f"{mid}|{org}"] = round(ov, 2)   # 1.0 is the default; store only < 1
 
+    # WHO LEFT. A carried result was earned by that match's five. If the
+    # players still here were the ones carrying it, it understates the team
+    # that remains; if the stars left, it overstates it. Each carried result
+    # is therefore shifted by K_Z x (summed individual value of the players
+    # from that match who are still on the roster), with individual value
+    # measured WITH THIS ORG and centred on that match's five, so an intact
+    # five gets exactly zero. Same K_Z as the prior's individual term — no
+    # new constant. Evidence (2026-12-29): on all 334 sustained roster
+    # changes of 2023-26, predicting the new five's first 8 matches (1,903
+    # series) from the old five's rating plus this shift, with nothing fit:
+    # log-loss 0.6520 -> 0.6495, 90% [-4.9, -0.1] millinats, one-sided
+    # p 0.045; the freely fitted weight is 8.9, 90% [4.1, 13.3]. In the
+    # preseason backtest itself the extra shift is worth nothing measurable
+    # (-0.7 [-3, +2]) because the prior already charges departures through
+    # the stayers' own values — this just stops the carried results arguing
+    # the other way.
+    zo = h.groupby(["ProfileURL", "Org"])["z"].agg(["mean", "size"])
+    zo = {k: v["mean"] * v["size"] / (v["size"] + Z_SHRINK_MAPS) for k, v in zo.to_dict("index").items()}
+    carry_adj = {}
+    for (mid, org), five in mros.items():
+        now = cur.get(org)
+        if org not in rosters or not now or not five:
+            continue
+        keep = five & now
+        if not keep or len(keep) == len(five):
+            continue
+        shift = (sum(zo.get((u, org), 0.0) for u in keep)
+                 - len(keep) / len(five) * sum(zo.get((u, org), 0.0) for u in five))
+        if abs(shift) > 1e-9 and WHO_LEFT_WEIGHT:
+            carry_adj[f"{mid}|{org}"] = round(WHO_LEFT_WEIGHT * K_Z * shift, 4)
+
     doc = {
         "year": year, "as_of": datetime.now().strftime("%Y-%m-%d"),
         "preseason_day": pday,
         "params": {"A_TEAM": A_TEAM, "K_Z": K_Z, "Z_SHRINK_MAPS": Z_SHRINK_MAPS,
                    "ROOKIE": ROOKIE, "CROSS_REGION_CREDIT": CROSS_REGION_CREDIT,
+                   "T2_LEVEL_ESTABLISHED": T2_LEVEL_ESTABLISHED, "T2_LEVEL_NEW": T2_LEVEL_NEW,
+                   "T2_SHRINK_ROUNDS": T2_SHRINK_ROUNDS, "WHO_LEFT_WEIGHT": WHO_LEFT_WEIGHT,
+                   "STAR_LOSS_WEIGHT": STAR_LOSS_WEIGHT, "STAR_LOSS_BAR": STAR_LOSS_BAR,
                    "PRIOR_K": PRIOR_K, "PRIOR_HALF_LIFE": PRIOR_HALF_LIFE,
                    "OFFSEASON_WEIGHT": OFFSEASON_WEIGHT},
         "offseason_events": off_ids,
@@ -505,6 +678,7 @@ def build_priors(year):
         "overlap_orgs": sorted(o for o, r in cur.items() if r),
         "teams": out_teams,
         "overlap_lt1": overlap,
+        "carry_adj": carry_adj,
     }
     with open(preseason_path(year), "w") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
@@ -534,10 +708,22 @@ def finalize(year):
             # no-history players showed no such gap (+0.58 [-0.33, +1.48]).
             established = t["partner"] and t.get("last_rating") is not None
             unk = ROOKIE if established else unk_open
+            level = T2_LEVEL_ESTABLISHED if established else T2_LEVEL_NEW
+            tot = 0.0
             for p in t["players"]:
-                if p["status"] == "no_history":
+                if p["status"] != "no_history":
+                    continue
+                line = p.get("t2")
+                if line:
+                    # a Challengers line the year before: level + the same
+                    # individual term a VCT player gets, off his T2 team
+                    rel = line["rounds"] / (line["rounds"] + T2_SHRINK_ROUNDS)
+                    p["individual"] = round(K_Z * line["standout"] * rel, 3)
+                    p["value"] = round(level + K_Z * line["standout"] * rel, 3)
+                else:
                     p["value"] = round(unk, 3)
-            t["prior"] = round(t["prior_base"] + t["n_unknown"] * unk, 4)
+                tot += p["value"]
+            t["prior"] = round(t["prior_base"] + tot + (t.get("star_loss") or {}).get("value", 0.0), 4)
         doc["aux_priors"] = {
             org: round(regmean.get(a["region"], 0.0)
                        + (T2_TOP_OFFSET if a["rated_before"] else filler), 4)

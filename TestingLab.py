@@ -420,7 +420,7 @@ _LAB_HTML = """<!DOCTYPE html>
     <a href="/testing/report/favorites_lab">Favorites Lab</a>
 <a href="/testing/report/final_model">Final Model</a>
 <a href="/testing/report/v7_lab">v7 Lab</a><span class="brk"></span>
-<a href="/testing/report/v8_lab">v8 Lab</a><a href="/testing/report/roster_adaptation">Roster</a><a href="/testing/report/v9_lab">v9 Lab</a><a href="/testing/report/v10_lab">v10 Lab</a><a href="/testing/report/edge_lab">Edge vs Market</a><a href="/testing/report/playbook_bt">Playbook (backtested)</a><a href="/testing/riot-api">Riot API</a>
+<a href="/testing/report/v8_lab">v8 Lab</a><a href="/testing/report/roster_adaptation">Roster</a><a href="/testing/report/v9_lab">v9 Lab</a><a href="/testing/report/v10_lab">v10 Lab</a><a href="/testing/report/edge_lab">Edge vs Market</a><a href="/testing/report/playbook_bt">Playbook (backtested)</a><a href="/testing/report/preseason_lab">Preseason Lab</a><a href="/testing/riot-api">Riot API</a>
   </div>
 
   <section>

@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preseason Lab — what the statistics say</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+ * { box-sizing:border-box; margin:0; }
+ :root { --ink:#16121d; --dim:#6b6478; --line:#eceef2; --acc:#7c4dd6; --accbg:#f3eefb;
+         --good:#1e7a4f; --goodbg:#ecf8f1; --bad:#c0392b; --badbg:#fbeaea; --warn:#b3541e; --warnbg:#fdf3ec; }
+ body { font-family:'DM Sans',system-ui,sans-serif; background:#faf9fc; color:var(--ink); line-height:1.55; padding:30px 18px 90px; }
+ .wrap { max-width:1020px; margin:0 auto; }
+ h1 { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.55rem; text-align:center; margin:6px 0 2px; }
+ .tagline { text-align:center; color:var(--dim); font-size:.9rem; margin-bottom:18px; }
+ .labtabs { display:flex; justify-content:center; gap:6px; margin:0 0 18px; flex-wrap:wrap; }
+ .labtabs a { font-size:.8rem; font-weight:700; color:var(--dim); text-decoration:none; padding:7px 15px; border-radius:999px; border:1px solid var(--line); background:#fff; white-space:nowrap; }
+ .labtabs a:hover { color:var(--ink); background:var(--accbg); }
+ .labtabs a.on { color:#fff; background:var(--acc); border-color:var(--acc); }
+ .labtabs .brk { flex-basis:100%; height:0; margin:0; }
+ .banner { background:var(--warnbg); border:1px solid #f0d9c7; border-left:6px solid var(--warn); border-radius:14px; padding:14px 20px; margin:0 0 18px; font-size:.92rem; }
+ section { background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px 28px; margin-bottom:16px; box-shadow:0 3px 14px #00000008; }
+ h2 { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+ h2 .n { background:var(--acc); color:#fff; border-radius:8px; font-size:.72rem; min-width:24px; height:24px; padding:0 4px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+ h3 { font-size:.93rem; font-weight:700; margin:16px 0 6px; }
+ p { font-size:.9rem; margin:7px 0; } ul { font-size:.9rem; margin:6px 0 6px 20px; } li { margin:3px 0; }
+ .dim { color:var(--dim); } .good { color:var(--good); } .bad { color:var(--bad); }
+ .mono { font-family:'JetBrains Mono',monospace; font-size:.82em; }
+ .badge { font-weight:800; border-radius:999px; padding:2px 9px; font-size:.62rem; letter-spacing:.5px; background:var(--accbg); color:var(--acc); border:1px solid #dccff3; white-space:nowrap; }
+ .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin:12px 0; }
+ .card { border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
+ .card .lbl { font-size:.68rem; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--dim); }
+ .card .big { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.3rem; margin:2px 0; }
+ .card .sub { font-size:.78rem; color:var(--dim); }
+ .scroll { overflow-x:auto; }
+ table { width:100%; border-collapse:collapse; font-size:.82rem; margin:8px 0; }
+ th { text-align:left; color:var(--dim); font-size:.68rem; text-transform:uppercase; letter-spacing:.4px; padding:6px 8px; border-bottom:2px solid var(--line); vertical-align:bottom; }
+ td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+ tr:last-child td { border-bottom:0; } tr.hl td { background:var(--accbg); }
+ .note { font-size:.8rem; color:var(--dim); margin-top:6px; }
+ .verdict { background:var(--accbg); border-radius:12px; padding:12px 16px; margin:10px 0; font-size:.9rem; }
+</style></head><body><div class="wrap">
+<h1>Preseason Lab</h1>
+<div class="tagline">What the statistics say about the preseason rating: every claim tested on the 2024, 2025 and 2026 season openers
+ (140 team-seasons, 284 Kickoff series, 938 first-half series).</div>
+<div class="labtabs"><a href="/testing/">Testing Lab</a><a href="/testing/report/state_of_benpom">State of BenPom</a><a href="/testing/playbook">Deployment Playbook</a><a href="/testing/report/favorites_lab">Favorites Lab</a><a href="/testing/report/final_model">Final Model</a><a href="/testing/report/v7_lab">v7 Lab</a><span class="brk"></span><a href="/testing/report/v8_lab">v8 Lab</a><a href="/testing/report/roster_adaptation">Roster</a><a href="/testing/report/v9_lab">v9 Lab</a><a href="/testing/report/v10_lab">v10 Lab</a><a href="/testing/report/edge_lab">Edge vs Market</a><a href="/testing/report/playbook_bt">Playbook (backtested)</a><a href="/testing/report/preseason_lab" class=on>Preseason Lab</a><a href="/testing/riot-api">Riot API</a></div>
+
+<div class="banner"><b>How to read this page.</b> Ratings in the historical tables are relative to the average of the team's own region, so
+ 0.00 is an average team in that region. "Actual" is how strong the team really was over the first half of that season (Kickoff through the first
+ Masters), measured from results. Brackets are 90% ranges. Three seasons is a small sample, and most ranges here are wide; where a range
+ includes zero the effect is not established.</div>
+
+<section>
+<h2><span class="n">1</span>The short answers</h2>
+<div class="cards">
+ <div class="card"><div class="lbl">Is MIBR over-rated?</div><div class="big">Not by the record</div>
+  <div class="sub">Teams built like MIBR (kept at most one player, 3+ T2 rookies) finished at &minus;0.14 against their region's average
+  (4 of 7 above it). The model has MIBR at +0.00 against the Americas average: #7 of 12 in the region.</div></div>
+ <div class="card"><div class="lbl">Why MIBR looks high overall</div><div class="big">Region, not roster</div>
+  <div class="sub">Americas is rated the strongest region, so an average Americas team lands around #10 of 48. Within Americas MIBR is #7 of 12, and #7 of the 8 partner teams.</div></div>
+ <div class="card"><div class="lbl">Do teams that lose a star fall further?</div><div class="big">Good teams did</div>
+  <div class="sub">Above-average teams that lost a star finished &minus;1.20 below the model (9 teams, range &minus;2.30 to &minus;0.05).
+  A general star charge fits 2024 and barely fits 2025&ndash;26.</div></div>
+ <div class="card"><div class="lbl">Biggest proven gain</div><div class="big">T2 stats</div>
+  <div class="sub">Kickoff log-loss 0.6589 &rarr; 0.6486; favourite won 58.5% &rarr; 64.4%.</div></div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">2</span>Model ladder: what each piece is worth</h2>
+<p>Each row adds one piece to the row above. Log-loss is on Kickoff series using ratings frozen before Kickoff (lower is better; a coin flip is 0.6931).
+ "Change" is the paired difference from the row above in thousandths. The last column re-scores every series through the first half of the season, with the preseason estimate fading as matches are played.</p>
+<div class="scroll"><table>
+<tr><th>Model</th><th>Kickoff log-loss</th><th>Favourite won</th><th>Match with first-half strength (corr.)</th><th>Change vs row above</th><th>Walk-forward, first half (change vs row above)</th></tr>
+<tr><td>Coin flip</td><td class='mono'>0.6931</td><td>50%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>In-season model alone at season start (no preseason layer)</td><td class='mono'>0.6946</td><td>52.5%</td><td>0.445</td><td>—</td><td>—</td></tr>
+<tr><td>Preseason layer, flat value for every no-history player (live until 29 Dec)</td><td class='mono'>0.6589</td><td>58.5%</td><td>0.549</td><td><span class='good'>&minus;35.7 <span class='dim'>[&minus;52.0, &minus;20.0]</span></span> <span class='dim'>vs coin flip</span></td><td>0.6413</td></tr>
+<tr><td>+ T2 players valued from their Challengers stats</td><td class='mono'>0.6486</td><td>64.4%</td><td>0.595</td><td><span class='good'>&minus;10.2 <span class='dim'>[&minus;18.0, &minus;3.1]</span></span></td><td>0.6378 <span class='good'>(&minus;3.5 <span class='dim'>[&minus;5.8, &minus;1.3]</span>)</span></td></tr>
+<tr><td>+ last season&#x27;s results corrected for who left</td><td class='mono'>0.6479</td><td>64.8%</td><td>0.597</td><td><span class='dim'>&minus;0.7 <span class='dim'>[&minus;3.1, +1.7]</span></span></td><td>0.6376 <span class='dim'>(&minus;0.2 <span class='dim'>[&minus;1.0, +0.7]</span>)</span></td></tr>
+<tr><td>+ extra charge for departed stars (bar 0.05, weight 20) <span class='badge'>ON LOCALLY</span></td><td class='mono'>0.6500</td><td>62.7%</td><td>0.604</td><td><span class='dim'>+2.1 <span class='dim'>[&minus;1.6, +5.9]</span></span></td><td>0.6370 <span class='dim'>(&minus;0.5 <span class='dim'>[&minus;1.7, +0.7]</span>)</span></td></tr>
+</table></div>
+<p class="note">Green = the 90% range is entirely an improvement; red = entirely worse; grey = cannot tell.</p>
+</section>
+
+<section>
+<h2><span class="n">3</span>Teams built like MIBR: what happened to them</h2>
+<p>MIBR's 2027 roster as the model values it: dgzin (+0.52), mazino (&minus;0.23), Kring (+0.33), turkish (+0.29), phc (&minus;0.15). They kept 1 of five and open with
+ 3 players who have no VCT record. The question is what history says about rosters like that.</p>
+<h3>Established teams by how many T2 rookies they opened with</h3>
+<div class="scroll"><table>
+<tr><th>T2 rookies</th><th>Teams</th><th>Actual strength vs region average</th><th>Finished above region average</th>
+<th>Old model said</th><th>Old model's miss (actual minus model)</th><th>Current model says</th><th>Current model's miss</th></tr>
+<tr><td>0</td><td>49</td><td>+0.78 <span class='dim'>[&minus;0.02, +1.50]</span></td><td>34 of 49</td><td>+1.14</td><td>&minus;0.36 <span class='dim'>[&minus;1.00, +0.24]</span></td><td>+0.89</td><td>&minus;0.11 <span class='dim'>[&minus;0.75, +0.49]</span></td></tr>
+<tr><td>1</td><td>22</td><td>+0.25 <span class='dim'>[&minus;0.47, +0.91]</span></td><td>15 of 22</td><td>&minus;0.30</td><td>+0.55 <span class='dim'>[&minus;0.15, +1.21]</span></td><td>&minus;0.21</td><td>+0.45 <span class='dim'>[&minus;0.24, +1.11]</span></td></tr>
+<tr><td>2</td><td>9</td><td>&minus;0.07 <span class='dim'>[&minus;1.22, +1.02]</span></td><td>4 of 9</td><td>&minus;0.61</td><td>+0.55 <span class='dim'>[&minus;0.32, +1.33]</span></td><td>+0.09</td><td>&minus;0.16 <span class='dim'>[&minus;1.29, +0.84]</span></td></tr>
+<tr><td>3</td><td>7</td><td>&minus;1.14 <span class='dim'>[&minus;2.87, +0.61]</span></td><td>2 of 7</td><td>&minus;1.17</td><td>+0.03 <span class='dim'>[&minus;1.94, +2.22]</span></td><td>&minus;0.54</td><td>&minus;0.60 <span class='dim'>[&minus;2.42, +1.43]</span></td></tr>
+<tr><td>4</td><td>4</td><td>&minus;0.30 <span class='dim'>[&minus;3.04, +2.43]</span></td><td>2 of 4</td><td>&minus;2.74</td><td>+2.44 <span class='dim'>[+0.37, +4.44]</span></td><td>&minus;1.58</td><td>+1.28 <span class='dim'>[&minus;0.12, +2.68]</span></td></tr>
+<tr><td>5</td><td>1</td><td>+0.39 <span class='dim'>[+0.39, +0.39]</span></td><td>1 of 1</td><td>&minus;1.72</td><td>+2.11 <span class='dim'>[+2.11, +2.11]</span></td><td>&minus;1.47</td><td>+1.87 <span class='dim'>[+1.87, +1.87]</span></td></tr>
+</table></div>
+<p class="note">"Old model" is the flat value for every no-history player. A positive miss means the teams did better than the model said.</p>
+<h3>The groups closest to MIBR, and to "lost their best players"</h3>
+<div class="scroll"><table>
+<tr><th>Kind of team</th><th>Teams</th><th>Actual strength vs region average</th><th>Above region average</th><th>Top third of region</th><th>Bottom third</th>
+<th>Current model said</th><th>Its miss</th><th>With star charge</th><th>Its miss</th></tr>
+<tr><td>Established teams that opened with 3 or more T2 rookies</td><td>12</td><td>&minus;0.73 <span class='dim'>[&minus;2.05, +0.61]</span></td><td>5 of 12</td><td>3</td><td>4</td><td>&minus;0.96</td><td><span class='dim'>+0.23 <span class='dim'>[&minus;1.10, +1.60]</span></span></td><td>&minus;1.20</td><td>+0.47 <span class='dim'>[&minus;0.88, +1.86]</span></td></tr><tr><td>... and kept at most one player from last season</td><td>7</td><td>&minus;0.14 <span class='dim'>[&minus;1.88, +1.42]</span></td><td>4 of 7</td><td>2</td><td>2</td><td>&minus;1.15</td><td><span class='dim'>+1.01 <span class='dim'>[&minus;0.35, +2.29]</span></span></td><td>&minus;1.43</td><td>+1.30 <span class='dim'>[&minus;0.16, +2.65]</span></td></tr><tr><td>Lost their best producer AND opened with 2+ T2 rookies</td><td>10</td><td>&minus;0.90 <span class='dim'>[&minus;2.44, +0.66]</span></td><td>4 of 10</td><td>2</td><td>4</td><td>&minus;1.04</td><td><span class='dim'>+0.14 <span class='dim'>[&minus;1.47, +1.78]</span></span></td><td>&minus;1.40</td><td>+0.50 <span class='dim'>[&minus;1.12, +2.12]</span></td></tr><tr><td>Lost their best producer (any replacements)</td><td>31</td><td>&minus;0.83 <span class='dim'>[&minus;1.68, +0.04]</span></td><td>14 of 31</td><td>5</td><td>12</td><td>&minus;0.39</td><td><span class='dim'>&minus;0.44 <span class='dim'>[&minus;1.24, +0.37]</span></span></td><td>&minus;0.72</td><td>&minus;0.12 <span class='dim'>[&minus;0.90, +0.69]</span></td></tr><tr><td>Lost both of their top two producers</td><td>10</td><td>&minus;0.73 <span class='dim'>[&minus;1.99, +0.50]</span></td><td>5 of 10</td><td>1</td><td>3</td><td>&minus;0.83</td><td><span class='dim'>+0.11 <span class='dim'>[&minus;1.40, +1.48]</span></span></td><td>&minus;1.14</td><td>+0.41 <span class='dim'>[&minus;1.11, +1.81]</span></td></tr><tr><td>Above-average team that lost a star (individual value above 0.05)</td><td>9</td><td>&minus;0.29 <span class='dim'>[&minus;1.03, +0.46]</span></td><td>4 of 9</td><td>1</td><td>2</td><td>+0.90</td><td><span class='bad'>&minus;1.20 <span class='dim'>[&minus;2.30, &minus;0.05]</span></span></td><td>+0.46</td><td>&minus;0.75 <span class='dim'>[&minus;1.93, +0.44]</span></td></tr><tr><td>Kept four or five players (for comparison)</td><td>39</td><td>+0.94 <span class='dim'>[+0.10, +1.76]</span></td><td>27 of 39</td><td>21</td><td>9</td><td>+0.98</td><td><span class='dim'>&minus;0.04 <span class='dim'>[&minus;0.71, +0.67]</span></span></td><td>+1.03</td><td>&minus;0.09 <span class='dim'>[&minus;0.75, +0.60]</span></td></tr>
+</table></div>
+<div class="verdict"><b>What this says about MIBR.</b> History backs half of the instinct. Teams that open with three or more T2 rookies are usually below their
+ region's average (&minus;0.73, 5 of 12 above it, only 3 in the top third), so such a team should not be rated as a contender.
+ But the model already rates them below average (&minus;0.96), and they did slightly <i>better</i> than it said (+0.23 <span class='dim'>[&minus;1.10, +1.60]</span>).
+ For the 7 teams that also kept at most one player, which is MIBR's exact profile, the model was too low by +1.01.
+ The spread is the real story: these teams finished anywhere from first to last in their region.</div>
+<h3>Every established team that opened with 3+ T2 rookies</h3>
+<div class="scroll"><table>
+<tr><th>Team</th><th>Kept</th><th>T2 rookies</th><th>Last season vs region</th><th>Old model</th><th>Current model</th><th>Actual</th><th>Finish in region</th><th>Lost best producer</th><th>Stars lost</th></tr>
+<tr><td>2024 <b>DFM</b></td><td>1</td><td>4</td><td>&minus;7.21</td><td>&minus;3.05</td><td>&minus;2.69</td><td><b>&minus;5.29</b></td><td>10 of 11</td><td>yes</td><td class='dim'>—</td></tr>
+<tr><td>2025 <b>MKOI</b></td><td>2</td><td>3</td><td>&minus;1.65</td><td>&minus;0.51</td><td>&minus;0.33</td><td><b>&minus;5.09</b></td><td>12 of 12</td><td>no</td><td class='dim'>—</td></tr>
+<tr><td>2024 <b>MKOI</b></td><td>2</td><td>3</td><td>&minus;1.98</td><td>&minus;1.29</td><td>&minus;0.88</td><td><b>&minus;3.52</b></td><td>10 of 11</td><td>yes</td><td class='dim'>trexx</td></tr>
+<tr><td>2025 <b>M8</b></td><td>1</td><td>3</td><td>&minus;2.97</td><td>&minus;1.25</td><td>&minus;0.32</td><td><b>&minus;2.25</b></td><td>9 of 12</td><td>yes</td><td class='dim'>natank</td></tr>
+<tr><td>2024 <b>BBL</b></td><td>2</td><td>3</td><td>&minus;2.35</td><td>&minus;1.27</td><td>&minus;1.30</td><td><b>&minus;1.44</b></td><td>8 of 11</td><td>no</td><td class='dim'>—</td></tr>
+<tr><td>2024 <b>TL</b></td><td>2</td><td>3</td><td>+0.84</td><td>+0.10</td><td>+0.84</td><td><b>&minus;1.42</b></td><td>7 of 11</td><td>yes</td><td class='dim'>sayf</td></tr>
+<tr><td>2026 <b>KRÜ</b></td><td>0</td><td>4</td><td>+0.11</td><td>&minus;3.77</td><td>&minus;3.15</td><td><b>&minus;0.78</b></td><td>8 of 12</td><td>yes</td><td class='dim'>keznit</td></tr>
+<tr><td>2026 <b>BBL</b></td><td>0</td><td>5</td><td>+1.07</td><td>&minus;1.72</td><td>&minus;1.47</td><td><b>+0.39</b></td><td>7 of 12</td><td>yes</td><td class='dim'>—</td></tr>
+<tr><td>2026 <b>M8</b></td><td>1</td><td>3</td><td>&minus;3.01</td><td>&minus;1.15</td><td>+0.08</td><td><b>+2.10</b></td><td>2 of 12</td><td>no</td><td class='dim'>—</td></tr>
+<tr><td>2024 <b>KC</b></td><td>1</td><td>4</td><td>&minus;3.08</td><td>&minus;1.96</td><td>+0.03</td><td><b>+2.41</b></td><td>5 of 11</td><td>yes</td><td class='dim'>scream, nivera</td></tr>
+<tr><td>2025 <b>BBL</b></td><td>0</td><td>4</td><td>&minus;2.41</td><td>&minus;2.19</td><td>&minus;0.51</td><td><b>+2.46</b></td><td>2 of 12</td><td>yes</td><td class='dim'>elite</td></tr>
+<tr><td>2024 <b>TH</b></td><td>2</td><td>3</td><td>&minus;3.95</td><td>&minus;2.84</td><td>&minus;1.87</td><td><b>+3.64</b></td><td>1 of 11</td><td>yes</td><td class='dim'>—</td></tr>
+</table></div>
+<h3>Where the model puts MIBR in 2027: the Americas board</h3>
+<div class="scroll"><table>
+<tr><th>Team</th><th>Kept</th><th>No VCT record</th><th>Rating, no star charge</th><th>Americas rank</th><th>Overall rank</th><th>Rating, with star charge</th><th>Americas rank</th><th>Overall rank</th></tr>
+<tr><td>100 Thieves</td><td>5</td><td>0</td><td>+7.66</td><td>1</td><td>1</td><td>+7.50</td><td>1</td><td>1</td></tr>
+<tr><td>LEVIATÁN</td><td>3</td><td>0</td><td>+7.47</td><td>2</td><td>2</td><td>+7.38</td><td>2</td><td>2</td></tr>
+<tr><td>G2 Esports</td><td>2</td><td>0</td><td>+5.96</td><td>3</td><td>3</td><td>+5.88</td><td>3</td><td>3</td></tr>
+<tr class=hl><td><b>LOUD</b></td><td>2</td><td>0</td><td>+5.27</td><td>4</td><td>4</td><td>+4.31</td><td>4</td><td>5</td></tr>
+<tr><td>Sentinels</td><td>1</td><td>0</td><td>+4.33</td><td>5</td><td>6</td><td>+4.19</td><td>5</td><td>6</td></tr>
+<tr><td>NRG</td><td>3</td><td>0</td><td>+4.00</td><td>6</td><td>9</td><td>+3.63</td><td>6</td><td>9</td></tr>
+<tr class=hl><td><b>MIBR</b></td><td>1</td><td>3</td><td>+3.90</td><td>7</td><td>10</td><td>+2.86</td><td>7</td><td>13</td></tr>
+<tr><td>KRÜ Esports</td><td>1</td><td>1</td><td>+3.61</td><td>8</td><td>13</td><td>+1.57</td><td>9</td><td>21</td></tr>
+<tr><td>Shopify Rebellion Black <span class=dim>(open)</span></td><td>0</td><td>2</td><td>+2.08</td><td>9</td><td>20</td><td>+2.02</td><td>8</td><td>20</td></tr>
+<tr><td>9z Globant <span class=dim>(open)</span></td><td>0</td><td>2</td><td>+1.52</td><td>10</td><td>22</td><td>+1.52</td><td>10</td><td>22</td></tr>
+<tr><td>2Game Esports <span class=dim>(open)</span></td><td>3</td><td>0</td><td>+0.59</td><td>11</td><td>29</td><td>+0.57</td><td>11</td><td>29</td></tr>
+<tr><td>YFP <span class=dim>(open)</span></td><td>0</td><td>3</td><td>+0.44</td><td>12</td><td>30</td><td>+0.41</td><td>12</td><td>30</td></tr>
+</table></div>
+<p class="note">MIBR is #7 of 12 in Americas without the star charge and #7 with it. Its overall rank comes from the region:
+ the model rates Americas +1.50 above EMEA and +2.61 above Pacific on last season's results.</p>
+</section>
+
+<section>
+<h2><span class="n">4</span>Losing a star: is there an extra cost?</h2>
+<p>The model already charges for departures: only the share of last season's results earned by players still on the roster is carried, and the staying players
+ are valued on their own numbers. The question here is whether losing a <i>star</i> costs more than that. "Star value" is a departed player's rating above his own teammates
+ (shrunk for sample size), counted only above a bar.</p>
+<h3>Against what the current model misses</h3>
+<div class="scroll"><table>
+<tr><th>Bar</th><th>Teams that lost such a player</th><th>Effect per unit of star value lost</th><th>Resamples where the effect is not negative</th>
+<th>2024 alone</th><th>2025 alone</th><th>2026 alone</th></tr>
+<tr><td>0.00</td><td>66</td><td><span class='dim'>&minus;4.9 <span class='dim'>[&minus;13.4, +3.8]</span></span></td><td>17%</td><td>&minus;14.3</td><td>&minus;2.2</td><td>+4.1</td></tr>
+<tr><td>0.05</td><td>25</td><td><span class='bad'>&minus;17.3 <span class='dim'>[&minus;32.0, &minus;2.8]</span></span></td><td>3%</td><td>&minus;41.0</td><td>&minus;8.2</td><td>&minus;2.0</td></tr>
+<tr><td>0.08</td><td>15</td><td><span class='bad'>&minus;24.6 <span class='dim'>[&minus;47.9, &minus;2.7]</span></span></td><td>4%</td><td>&minus;61.9</td><td>&minus;9.6</td><td>&minus;12.5</td></tr>
+<tr><td>0.10</td><td>11</td><td><span class='dim'>&minus;27.7 <span class='dim'>[&minus;56.5, +6.3]</span></span></td><td>7%</td><td>&minus;68.3</td><td>&minus;9.4</td><td>&minus;46.2</td></tr>
+</table></div>
+<p>Negative means teams that lost star value finished below the model. At a bar of 0.05 the effect is &minus;17.3 and its range excludes zero,
+ but it is &minus;41.0 in 2024 and only &minus;2.0 in 2026:
+ one season carries most of it.</p>
+<h3>Put into the model as a charge (bar / weight)</h3>
+<div class="scroll"><table>
+<tr><th>Bar / weight</th><th>Kickoff log-loss, change</th><th>Squared error vs first-half strength, change</th><th>Walk-forward: Kickoff</th><th>Walk-forward: rest of first half</th></tr>
+<tr><td>0.05 / 10</td><td><span class='dim'>+0.8 <span class='dim'>[&minus;1.0, +2.7]</span></span></td><td><span class='dim'>&minus;0.06 <span class='dim'>[&minus;0.16, +0.04]</span></span></td><td><span class='dim'>+0.4 <span class='dim'>[&minus;1.1, +2.0]</span></span></td><td><span class='good'>&minus;0.7 <span class='dim'>[&minus;1.2, &minus;0.1]</span></span></td></tr>
+<tr><td>0.05 / 20 <span class='badge'>ON LOCALLY</span></td><td><span class='dim'>+2.1 <span class='dim'>[&minus;1.6, +5.9]</span></span></td><td><span class='dim'>&minus;0.08 <span class='dim'>[&minus;0.28, +0.12]</span></span></td><td><span class='dim'>+1.1 <span class='dim'>[&minus;2.0, +4.4]</span></span></td><td><span class='good'>&minus;1.2 <span class='dim'>[&minus;2.3, &minus;0.1]</span></span></td></tr>
+<tr><td>0.05 / 30</td><td><span class='dim'>+3.7 <span class='dim'>[&minus;1.8, +9.4]</span></span></td><td><span class='dim'>&minus;0.05 <span class='dim'>[&minus;0.35, +0.25]</span></span></td><td><span class='dim'>+2.1 <span class='dim'>[&minus;2.5, +7.0]</span></span></td><td><span class='good'>&minus;1.7 <span class='dim'>[&minus;3.3, &minus;0.1]</span></span></td></tr>
+<tr><td>0.08 / 20</td><td><span class='dim'>&minus;0.1 <span class='dim'>[&minus;2.3, +2.1]</span></span></td><td><span class='dim'>&minus;0.06 <span class='dim'>[&minus;0.18, +0.06]</span></span></td><td><span class='dim'>&minus;0.1 <span class='dim'>[&minus;2.0, +1.8]</span></span></td><td><span class='good'>&minus;0.8 <span class='dim'>[&minus;1.4, &minus;0.1]</span></span></td></tr>
+<tr><td>0.08 / 30</td><td><span class='dim'>+0.1 <span class='dim'>[&minus;3.2, +3.4]</span></span></td><td><span class='dim'>&minus;0.07 <span class='dim'>[&minus;0.24, +0.11]</span></span></td><td><span class='dim'>+0.0 <span class='dim'>[&minus;2.8, +2.9]</span></span></td><td><span class='good'>&minus;1.1 <span class='dim'>[&minus;2.1, &minus;0.1]</span></span></td></tr>
+</table></div>
+<p>Weight chosen on two seasons and tested on the third (bar 0.05): the weights picked were 0, 30, 20
+ &mdash; unstable &mdash; and the held-out result was +1.4 <span class='dim'>[&minus;2.8, +5.7]</span> thousandths on Kickoff log-loss and +0.10 <span class='dim'>[&minus;0.14, +0.36]</span> on squared error. No held-out gain.</p>
+<div class="verdict"><b>Verdict.</b> There is a real pattern for strong teams: the 9 above-average teams that lost a star finished &minus;1.20 below the model
+ (range &minus;2.30 to &minus;0.05). A blanket charge captures it only partly: it does not help Kickoff predictions, helps slightly later in the first half,
+ and its size cannot be pinned down from three seasons. It is a judgement call, not a proven improvement.</div>
+<h3>What the charge does to the 2027 board <span class="badge">ON LOCALLY</span></h3>
+<div class="scroll"><table>
+<tr><th>Team</th><th>Star(s) lost (value above teammates)</th><th>Roster kept</th><th>Without the charge</th><th>With it</th><th>Move</th></tr>
+<tr><td><b>Gentle Mates</b></td><td>marteen (+0.199)</td><td>0 of 5</td><td>+4.31 <span class='dim'>(#7)</span></td><td>+2.16 <span class='dim'>(#17)</span></td><td>&minus;2.15</td></tr>
+<tr><td><b>Dragon Ranger Gaming</b></td><td>vo0kashu (+0.197)</td><td>3 of 5</td><td>&minus;3.96 <span class='dim'>(#47)</span></td><td>&minus;5.74 <span class='dim'>(#48)</span></td><td>&minus;1.77</td></tr>
+<tr><td><b>FULL SENSE</b></td><td>primmie (+0.177)</td><td>3 of 5</td><td>&minus;1.14 <span class='dim'>(#36)</span></td><td>&minus;2.85 <span class='dim'>(#44)</span></td><td>&minus;1.71</td></tr>
+<tr><td><b>KRÜ Esports</b></td><td>heat (+0.092), mwzera (+0.076), Less (+0.094)</td><td>1 of 5</td><td>+3.61 <span class='dim'>(#13)</span></td><td>+1.57 <span class='dim'>(#21)</span></td><td>&minus;2.04</td></tr>
+<tr><td><b>LOUD</b></td><td>lukxo (+0.110), erde (+0.088)</td><td>2 of 5</td><td>+5.27 <span class='dim'>(#4)</span></td><td>+4.31 <span class='dim'>(#5)</span></td><td>&minus;0.96</td></tr>
+<tr><td><b>MIBR</b></td><td>Verno (+0.117)</td><td>1 of 5</td><td>+3.90 <span class='dim'>(#10)</span></td><td>+2.86 <span class='dim'>(#13)</span></td><td>&minus;1.04</td></tr>
+<tr><td><b>QT DIG∞</b></td><td>margaret (+0.084)</td><td>3 of 5</td><td>&minus;1.40 <span class='dim'>(#39)</span></td><td>&minus;1.91 <span class='dim'>(#40)</span></td><td>&minus;0.51</td></tr>
+<tr><td><b>EDward Gaming</b></td><td>CHICHOO (+0.084)</td><td>1 of 5</td><td>&minus;2.47 <span class='dim'>(#44)</span></td><td>&minus;2.96 <span class='dim'>(#45)</span></td><td>&minus;0.50</td></tr>
+<tr><td><b>NRG</b></td><td>keiko (+0.073)</td><td>3 of 5</td><td>+4.00 <span class='dim'>(#9)</span></td><td>+3.63 <span class='dim'>(#9)</span></td><td>&minus;0.37</td></tr>
+<tr><td><b>FNATIC</b></td><td>Alfajer (+0.068)</td><td>2 of 5</td><td>+4.27 <span class='dim'>(#8)</span></td><td>+3.97 <span class='dim'>(#7)</span></td><td>&minus;0.30</td></tr>
+<tr><td><b>BBL Esports</b></td><td>lovers rock (+0.053)</td><td>3 of 5</td><td>+2.82 <span class='dim'>(#16)</span></td><td>+2.66 <span class='dim'>(#15)</span></td><td>&minus;0.16</td></tr>
+<tr><td><b>VARREL</b></td><td>oonzmlp (+0.053)</td><td>2 of 5</td><td>+1.44 <span class='dim'>(#23)</span></td><td>+1.38 <span class='dim'>(#23)</span></td><td>&minus;0.07</td></tr>
+<tr><td><b>Sentinels</b></td><td>cortezia (+0.051)</td><td>1 of 5</td><td>+4.33 <span class='dim'>(#6)</span></td><td>+4.19 <span class='dim'>(#6)</span></td><td>&minus;0.14</td></tr>
+</table></div>
+<p class="note">The charge takes no account of how much of the roster stayed, so a fully rebuilt team is charged in full for a star who left.
+ Stars are identified on last season's numbers only; a player whose reputation outran his last season is not counted.</p>
+</section>
+
+<section>
+<h2><span class="n">5</span>T2 players valued from their Challengers stats</h2>
+<p>146 of the 226 no-history players on those three openers had a Challengers line the year before
+ (the rest are mostly Chinese players: 72 of 85 have none). Two things came out of them, measured against what the old flat-value model missed:</p>
+<ul>
+ <li><b>Who stood out in T2:</b> +9.8 <span class='dim'>[+3.8, +16.8]</span> per unit of rating above T2 teammates, on top of the levels below.</li>
+ <li><b>T2 rookies signed by established teams were undervalued:</b> +0.65 <span class='dim'>[+0.29, +0.99]</span> per rookie; still +0.58 <span class='dim'>[+0.18, +0.98]</span> after controlling for the team's rating and its number of signings.</li>
+ <li><b>Rookies on new or promoted orgs:</b> &minus;0.03 <span class='dim'>[&minus;0.35, +0.31]</span> &mdash; no change supported.</li>
+ <li><b>No-history players without T2 stats:</b> &minus;0.12 <span class='dim'>[&minus;0.55, +0.25]</span> &mdash; the flat value stays.</li>
+</ul>
+<p>In the model a T2-known rookie is worth a level (&minus;0.08 on an established team, &minus;0.54 on a new org) plus 8 &times; his shrunk standout.
+ Result: Kickoff log-loss 0.6589 &rarr; 0.6486, <span class="good">&minus;10.2 <span class='dim'>[&minus;18.0, &minus;3.1]</span></span> thousandths; walk-forward
+ <span class="good">&minus;3.5 <span class='dim'>[&minus;5.8, &minus;1.3]</span></span>.</p>
+</section>
+
+<section>
+<h2><span class="n">6</span>Last season's results corrected for who left</h2>
+<p>Each carried result is shifted by 8 &times; the summed individual value of that match's players who are still on the roster (zero for an intact five).</p>
+<h3>On the season openers alone</h3>
+<ul>
+ <li>Kickoff log-loss: <span class="dim">&minus;0.7 <span class='dim'>[&minus;3.1, +1.7]</span></span> thousandths.</li>
+ <li>Map-margin squared error over the first half (2,249 maps): 80.384 &rarr; 80.298, <span class="dim">&minus;0.086 <span class='dim'>[&minus;0.263, +0.085]</span></span>; better in 78% of resamples.</li>
+ <li>Of the 24 teams it moved by 0.2 or more, 10 moved toward what happened.</li>
+</ul>
+<p>On preseason data alone this cannot be told from nothing.</p>
+<h3>On every sustained roster change, 2023&ndash;26 (supporting evidence only)</h3>
+<p>334 roster changes, 1,903 series played by the new five. Predicting them from the old five's rating: 0.6520; with the same correction and nothing fitted: 0.6495,
+ <span class="good">&minus;2.5 <span class='dim'>[&minus;4.9, &minus;0.1]</span></span> thousandths. The weight that fits best is 8.9 (range 4.1 to 13.3); the model uses 8.
+ Changes across a new year only (76 of them): <span class="dim">&minus;0.9 <span class='dim'>[&minus;6.4, +4.7]</span></span>.</p>
+</section>
+
+
+<section>
+<h2><span class="n">7</span>Would RGT do better than "rating above teammates"?</h2>
+<p>RGT rates a player against the rating you would expect from his team's round win percentage; the role version fits that expectation separately for duelists,
+ initiators, controllers, sentinels and flex players. Roles come from each player's agent picks per event. Everything is built only from events finished before each Kickoff.</p>
+<div class="verdict"><b>Short answer: no better, because it is almost the same number.</b> Across 430 rostered players the two measures correlate 0.95
+ (0.92 with the role version). A team's round win percentage and its players' average rating carry nearly the same information, so
+ "above what your team's results predict" and "above your teammates" land in the same place.</div>
+<h3>What role adjustment changes</h3>
+<div class="scroll"><table><tr><th>Role</th><th>Players</th><th>Above teammates</th><th>RGT</th><th>RGT with role</th></tr><tr><td>Duelist</td><td>111</td><td>+0.038</td><td>+0.037</td><td>+0.010</td></tr><tr><td>Sentinel</td><td>69</td><td>+0.010</td><td>+0.011</td><td>+0.004</td></tr><tr><td>Controller</td><td>110</td><td>+0.010</td><td>+0.011</td><td>+0.015</td></tr><tr><td>Initiator</td><td>123</td><td>&minus;0.001</td><td>&minus;0.003</td><td>+0.002</td></tr><tr><td>Flex</td><td>14</td><td>&minus;0.018</td><td>&minus;0.014</td><td>&minus;0.014</td></tr></table></div>
+<p class="note">Average individual value by role. Duelists sit well above their teammates on the first two measures; the role version removes that tilt.</p>
+<h3>As the model's measure of individual value</h3>
+<div class="scroll"><table>
+<tr><th>Measure</th><th>Best weight</th><th>Kickoff log-loss</th><th>Favourite won</th><th>Corr. with first-half strength</th><th>Change vs current (thousandths)</th><th>Weight chosen on other seasons, change</th></tr>
+<tr><td>Rating above own teammates (what the model uses)</td><td>8</td><td class='mono'>0.6479</td><td>64.8%</td><td>0.597</td><td>—</td><td>—</td></tr><tr><td>RGT as the site computes it (rating vs team round win %)</td><td>8</td><td class='mono'>0.6499</td><td>62.3%</td><td>0.590</td><td><span class='dim'>+2.0 <span class='dim'>[&minus;0.9, +4.8]</span></span></td><td><span class='dim'>+2.5 <span class='dim'>[&minus;1.2, +6.2]</span></span></td></tr><tr><td>RGT with role (expected rating fitted per role)</td><td>4</td><td class='mono'>0.6518</td><td>63.7%</td><td>0.592</td><td><span class='bad'>+3.9 <span class='dim'>[+0.5, +7.4]</span></span></td><td><span class='dim'>+4.0 <span class='dim'>[&minus;0.4, +8.3]</span></span></td></tr><tr><td class='dim'>No individual measure at all</td><td>0</td><td class='mono'>0.6522</td><td>63.7%</td><td>0.594</td><td><span class='dim'>+4.3 <span class='dim'>[&minus;1.2, +9.9]</span></span></td><td>—</td></tr></table></div>
+<p>Neither version of RGT beats the current measure, and the role version is the weakest of the three, though none of the gaps is large enough to be certain.</p>
+<h3>As the definition of a star (for the star charge)</h3>
+<div class="scroll"><table>
+<tr><th>Measure</th><th>Who counts</th><th>Teams that lost one</th><th>Effect on what the model misses</th><th>2024 alone</th><th>2025 alone</th><th>2026 alone</th><th>Kickoff log-loss if charged</th><th>Squared error if charged</th></tr>
+<tr><td>Rating above own teammates</td><td>top quarter (above 0.050)</td><td>25</td><td><span class='bad'>&minus;17.3 <span class='dim'>[&minus;32.1, &minus;2.8]</span></span></td><td>&minus;41.0</td><td>&minus;8.2</td><td>&minus;2.0</td><td><span class='dim'>+2.7 <span class='dim'>[&minus;1.7, +7.5]</span></span></td><td><span class='dim'>&minus;0.07 <span class='dim'>[&minus;0.32, +0.18]</span></span></td></tr><tr><td>Rating above own teammates</td><td>top ninth (above 0.083)</td><td>15</td><td><span class='bad'>&minus;25.5 <span class='dim'>[&minus;49.8, &minus;2.5]</span></span></td><td>&minus;64.1</td><td>&minus;9.7</td><td>&minus;15.2</td><td><span class='dim'>+0.0 <span class='dim'>[&minus;3.6, +3.8]</span></span></td><td><span class='dim'>&minus;0.06 <span class='dim'>[&minus;0.26, +0.14]</span></span></td></tr><tr><td>RGT as the site computes it</td><td>top quarter (above 0.048)</td><td>32</td><td><span class='dim'>&minus;12.9 <span class='dim'>[&minus;25.8, +1.3]</span></span></td><td>&minus;21.5</td><td>&minus;8.3</td><td>&minus;5.1</td><td><span class='dim'>+2.1 <span class='dim'>[&minus;1.7, +5.7]</span></span></td><td><span class='dim'>&minus;0.05 <span class='dim'>[&minus;0.24, +0.13]</span></span></td></tr><tr><td>RGT as the site computes it</td><td>top ninth (above 0.085)</td><td>15</td><td><span class='bad'>&minus;21.4 <span class='dim'>[&minus;39.9, &minus;0.3]</span></span></td><td>&minus;39.9</td><td>&minus;9.6</td><td>&minus;22.6</td><td><span class='dim'>+0.9 <span class='dim'>[&minus;2.1, +3.9]</span></span></td><td><span class='dim'>&minus;0.05 <span class='dim'>[&minus;0.20, +0.09]</span></span></td></tr><tr><td>RGT with role</td><td>top quarter (above 0.043)</td><td>26</td><td><span class='dim'>&minus;9.3 <span class='dim'>[&minus;22.7, +5.4]</span></span></td><td>&minus;15.4</td><td>&minus;8.0</td><td>+0.4</td><td><span class='dim'>+2.3 <span class='dim'>[&minus;0.7, +5.3]</span></span></td><td><span class='dim'>&minus;0.02 <span class='dim'>[&minus;0.17, +0.13]</span></span></td></tr><tr><td>RGT with role</td><td>top ninth (above 0.076)</td><td>14</td><td><span class='bad'>&minus;20.4 <span class='dim'>[&minus;39.1, &minus;0.1]</span></span></td><td>&minus;30.1</td><td>&minus;13.8</td><td>&minus;15.9</td><td><span class='dim'>+1.4 <span class='dim'>[&minus;2.4, +5.3]</span></span></td><td><span class='dim'>&minus;0.06 <span class='dim'>[&minus;0.25, +0.13]</span></span></td></tr></table></div>
+<p>With a strict bar, the role version of RGT is the steadiest across seasons (&minus;30, &minus;14, &minus;16
+ against &minus;64, &minus;10, &minus;15 for rating above teammates). That is its one advantage. It still does not improve Kickoff predictions.</p>
+<h3>2027: who left, under each definition</h3>
+<div class="scroll"><table><tr><th>Team</th><th>Player who left</th><th>Role (2026)</th><th>VLR rating</th><th>Above teammates (star above 0.05)</th><th>RGT with role (star above 0.076)</th></tr>
+<tr><td><b>LOUD</b></td><td>lukxo</td><td>Sentinel</td><td>1.13</td><td>+0.110 <span class=badge>STAR</span></td><td>+0.126 <span class=badge>STAR</span></td></tr><tr><td></td><td>erde</td><td>Controller</td><td>1.12</td><td>+0.088 <span class=badge>STAR</span></td><td>+0.076</td></tr><tr><td></td><td>Darker</td><td>Controller</td><td>0.95</td><td>&minus;0.047</td><td>&minus;0.056</td></tr><tr><td><b>MIBR</b></td><td>Verno</td><td>Initiator</td><td>1.15</td><td>+0.117 <span class=badge>STAR</span></td><td>+0.101 <span class=badge>STAR</span></td></tr><tr><td></td><td>aspas</td><td>Duelist</td><td>1.06</td><td>+0.036</td><td>+0.039</td></tr><tr><td></td><td>zekken</td><td>Duelist</td><td>1.03</td><td>+0.015</td><td>+0.022</td></tr><tr><td></td><td>tex</td><td>Sentinel</td><td>0.88</td><td>&minus;0.123</td><td>&minus;0.117</td></tr><tr><td><b>Gentle Mates</b></td><td>marteen</td><td>Duelist</td><td>1.24</td><td>+0.208 <span class=badge>STAR</span></td><td>+0.189 <span class=badge>STAR</span></td></tr><tr><td></td><td>Minny</td><td>Sentinel</td><td>1.00</td><td>&minus;0.010</td><td>&minus;0.002</td></tr><tr><td></td><td>Proxh</td><td>Controller</td><td>0.92</td><td>&minus;0.049</td><td>&minus;0.020</td></tr><tr><td></td><td>H1ber</td><td>Sentinel</td><td>0.87</td><td>+0.017</td><td>&minus;0.034</td></tr><tr><td></td><td>starxo</td><td>Initiator</td><td>0.97</td><td>&minus;0.036</td><td>&minus;0.045</td></tr><tr><td><b>FULL SENSE</b></td><td>primmie</td><td>Duelist</td><td>1.17</td><td>+0.177 <span class=badge>STAR</span></td><td>+0.188 <span class=badge>STAR</span></td></tr><tr><td></td><td>Crws</td><td>Controller</td><td>0.89</td><td>&minus;0.066</td><td>&minus;0.080</td></tr><tr><td><b>KRÜ Esports</b></td><td>Less</td><td>Controller</td><td>1.08</td><td>+0.094 <span class=badge>STAR</span></td><td>+0.109 <span class=badge>STAR</span></td></tr><tr><td></td><td>mwzera</td><td>Initiator</td><td>1.05</td><td>+0.076 <span class=badge>STAR</span></td><td>+0.075</td></tr><tr><td></td><td>heat</td><td>Sentinel</td><td>1.07</td><td>+0.092 <span class=badge>STAR</span></td><td>+0.069</td></tr><tr><td></td><td>saadhak</td><td>Initiator</td><td>0.91</td><td>&minus;0.038</td><td>&minus;0.011</td></tr><tr><td></td><td>Dantedeu5</td><td>Duelist</td><td>0.79</td><td>&minus;0.142</td><td>&minus;0.152</td></tr><tr><td><b>FNATIC</b></td><td>Alfajer</td><td>Sentinel</td><td>1.08</td><td>+0.074 <span class=badge>STAR</span></td><td>+0.092 <span class=badge>STAR</span></td></tr><tr><td></td><td>crashies</td><td>Initiator</td><td>1.01</td><td>+0.013</td><td>+0.035</td></tr><tr><td></td><td>Boaster</td><td>Controller</td><td>0.85</td><td>&minus;0.128</td><td>&minus;0.141</td></tr><tr><td><b>NRG</b></td><td>brawk</td><td>Initiator</td><td>1.10</td><td>+0.056 <span class=badge>STAR</span></td><td>+0.080 <span class=badge>STAR</span></td></tr><tr><td></td><td>keiko</td><td>Controller</td><td>1.12</td><td>+0.068 <span class=badge>STAR</span></td><td>+0.066</td></tr></table></div>
+<p class="note">Values are shrunk for sample size. aspas (1.06 as a duelist) and zekken (1.03) are not stars under either definition on their 2026 numbers.</p>
+</section>
+
+<section>
+<h2><span class="n">8</span>Also tested, not adopted</h2>
+<ul>
+ <li><b>International pedigree of signings</b> (won an international ever or recently, reached a final, top-rated at one): no measurable effect; seven recent winners changed teams in three seasons. "Top four in the last 400 days" was positive at team level but was one of fourteen tags tried and gave no log-loss gain.</li>
+ <li><b>Standing out on a strong team counting for more</b> than on a weak one: no effect for returning players; negative for incoming ones (stars from strong teams underdelivered at their new team).</li>
+ <li><b>A different team share or individual weight</b> for incoming vs returning players, a stronger prior, a different offseason weight: all flat around the current settings.</li>
+ <li><b>Raw T2 rating, league-strength-adjusted T2 rating, T2 K/D, the T2 team's own strength:</b> nothing once the standout was in.</li>
+</ul>
+<p class="note">Generated by testing_lab/preseason/run_lab.py and testing_lab/gen_preseason_report.py. Model constants in force: {&quot;K_Z&quot;: 8.0, &quot;PRIOR_K&quot;: 24.0, &quot;PRIOR_HALF_LIFE&quot;: 12.0, &quot;OFFSEASON_WEIGHT&quot;: 1.0, &quot;T2_LEVEL_ESTABLISHED&quot;: -0.08, &quot;T2_LEVEL_NEW&quot;: -0.54, &quot;WHO_LEFT_WEIGHT&quot;: 1.0, &quot;STAR_LOSS_WEIGHT&quot;: 20.0, &quot;STAR_LOSS_BAR&quot;: 0.05}.</p>
+</section>
+</div></body></html>
