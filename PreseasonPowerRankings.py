@@ -198,7 +198,8 @@ PAGE_HTML = """
   .article { max-width:860px; width:100%; }
   h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(1.55rem,3.1vw,2.6rem); font-weight:800; letter-spacing:-1px; line-height:1.14; margin-bottom:24px; text-align:center; }
   .byline { font-size:.82rem; color:var(--soft); font-weight:300; margin-bottom:48px; padding-bottom:32px; border-bottom:1px solid #e8e0ec; text-align:center; }
-  .cover { width:100%; border-radius:16px; overflow:hidden; margin-bottom:48px; }
+  .cover { width:100%; border-radius:16px; overflow:hidden; margin-bottom:14px; }
+  .cover-caption { font-size:min(.72rem, 1.24vw); color:var(--soft); font-weight:300; font-style:italic; margin-bottom:48px; text-align:center; white-space:nowrap; }
   .cover img { width:100%; height:auto; display:block; }
   .content p { font-size:1rem; font-weight:300; line-height:1.8; color:var(--ink); margin-bottom:24px; }
   .content .xlink { color:#7c4dd6; font-weight:500; text-decoration:underline;
@@ -297,6 +298,7 @@ PAGE_HTML = """
     <div class="cover" id="intro">
       <img src="/static/preseason/cover.jpg" alt="LOUD at Champions Shanghai" width="2200" height="1466">
     </div>
+    <p class="cover-caption">The LOUD 2026 roster pictured following their Champions win; they would go on to fragment, participating in this broad shuffling of the VCT landscape for 2027</p>
     <div class="content">
 
       <p>The wait is almost over! We are, believe it or not, 2 weeks from VCT 2027 starting (Pacific Kickoff starts on Jan 11th). In preparation, Bobo-gg has been updated to handle this new season of data - new event leaderboards, new recordbook entries, new event schedules, and so forth. Most importantly, this means I also had to prepare for a new season of BenPom ratings!</p>
