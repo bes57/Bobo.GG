@@ -73,11 +73,23 @@ def _offseason_match_ids():
     of the Match Data dataset: most are open-qualifier matches between sides
     the site does not otherwise cover."""
     out = set()
+    groups = []
     for pf in DATA.glob("preseason_*.json"):
         try:
-            events = json.loads(pf.read_text()).get("offseason_events", [])
+            groups.append(json.loads(pf.read_text()).get("offseason_events", []))
         except Exception:
             continue
+    # ... and every event in data/offseason_manifest.json, used or not: those
+    # are offseason matches imported to TEST as rating inputs (Ascension runs,
+    # open qualifiers). Unlisted here, 97 of them were enriched into Match Data
+    # on 2026-12-30 before the gap was noticed.
+    try:
+        man = json.loads((DATA / "offseason_manifest.json").read_text())
+        groups.append([it["id"] for items in man.values() if isinstance(items, list)
+                       for it in items if isinstance(it, dict) and it.get("id")])
+    except Exception:
+        pass
+    for events in groups:
         for eid in events:
             mp = DATA / "maps" / f"{eid}.csv"
             if not mp.exists():

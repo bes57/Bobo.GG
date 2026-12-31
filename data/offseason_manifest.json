@@ -1,0 +1,201 @@
+{
+ "_note": "Offseason matches found by the 2026-12-30 audit (one file per VLR event). use=false: tested and NOT counted as results, because adding them made predictions worse (season chain 2024-26: +1.1 millinats overall, +5.0 [2.3, 8.0] over Kickoff and the first Masters; the damage is upset losses by strong new fives to unrated sides, e.g. Gen.G to True Rippers in December 2023). The files stay on disk.",
+ "2024": [
+  {
+   "id": "2023_x_convergence_2023",
+   "label": "Convergence 2023",
+   "use": false
+  },
+  {
+   "id": "2023_x_crossfire_cup_2023",
+   "label": "Crossfire Cup 2023",
+   "use": false
+  },
+  {
+   "id": "2023_x_meg_2023",
+   "label": "MEG 2023",
+   "use": false
+  },
+  {
+   "id": "2023_x_red_bull_hg_4",
+   "label": "Red Bull HG #4",
+   "use": false
+  },
+  {
+   "id": "2023_x_val_id_connext_23",
+   "label": "VAL ID CONNEXT '23",
+   "use": false
+  },
+  {
+   "id": "2023_x_vct_23_cn_ascension",
+   "label": "VCT 23 CN: Ascension",
+   "use": false
+  },
+  {
+   "id": "2023_x_vct_cn_evo_a1_variation",
+   "label": "VCT CN EVO A1: Variation",
+   "use": false
+  },
+  {
+   "id": "2023_x_vct_cn_evo_a2_selection",
+   "label": "VCT CN EVO A2: Selection",
+   "use": false
+  },
+  {
+   "id": "2023_x_vct_cn_evo_a3_heritability",
+   "label": "VCT CN EVO A3: Heritability",
+   "use": false
+  }
+ ],
+ "2025": [
+  {
+   "id": "2024_x_ge_face_off",
+   "label": "GE: Face Off",
+   "use": false
+  },
+  {
+   "id": "2024_x_predator_league_25_id",
+   "label": "Predator League 25: ID",
+   "use": false
+  },
+  {
+   "id": "2024_x_red_bull_hg_5",
+   "label": "Red Bull HG #5",
+   "use": false
+  },
+  {
+   "id": "2024_x_red_bull_hg_5_qualifiers",
+   "label": "Red Bull HG #5 Qualifiers",
+   "use": false
+  },
+  {
+   "id": "2024_x_vcl_24_korea_split_3",
+   "label": "VCL 24 Korea: Split 3",
+   "use": false
+  },
+  {
+   "id": "2024_x_vct_24_amer_ascension",
+   "label": "VCT 24 AMER: Ascension",
+   "use": false
+  },
+  {
+   "id": "2024_x_vct_24_cn_ascension",
+   "label": "VCT 24 CN: Ascension",
+   "use": false
+  },
+  {
+   "id": "2024_x_vct_24_emea_ascension",
+   "label": "VCT 24 EMEA: Ascension",
+   "use": false
+  },
+  {
+   "id": "2024_x_vct_24_pac_ascension",
+   "label": "VCT 24 PAC: Ascension",
+   "use": false
+  }
+ ],
+ "2026": [
+  {
+   "id": "2025_x_cn_evo_25_epilogue",
+   "label": "CN EVO 25: Epilogue",
+   "use": false
+  },
+  {
+   "id": "2025_x_ftwd_2025",
+   "label": "FTWD 2025",
+   "use": false
+  },
+  {
+   "id": "2025_x_funhavergg_back_to_basics_10",
+   "label": "FunhaverGG: Back to Basics 10",
+   "use": false
+  },
+  {
+   "id": "2025_x_pl_2026_philippines",
+   "label": "PL 2026: Philippines",
+   "use": false
+  },
+  {
+   "id": "2025_x_pl_2026_thailand",
+   "label": "PL 2026: Thailand",
+   "use": false
+  },
+  {
+   "id": "2025_x_project_blender_25",
+   "label": "Project Blender 25",
+   "use": false
+  },
+  {
+   "id": "2025_x_rbhg_2025",
+   "label": "RBHG 2025",
+   "use": false
+  },
+  {
+   "id": "2025_x_rbhg_25_emea_qualifiers",
+   "label": "RBHG 25:EMEA Qualifiers",
+   "use": false
+  },
+  {
+   "id": "2025_x_vct_25_amer_ascension",
+   "label": "VCT 25: AMER Ascension",
+   "use": false
+  },
+  {
+   "id": "2025_x_vct_25_cn_ascension",
+   "label": "VCT 25: CN Ascension",
+   "use": false
+  },
+  {
+   "id": "2025_x_vct_25_emea_ascension",
+   "label": "VCT 25: EMEA Ascension",
+   "use": false
+  },
+  {
+   "id": "2025_x_vct_25_pac_ascension",
+   "label": "VCT 25: PAC Ascension",
+   "use": false
+  }
+ ],
+ "2027": [
+  {
+   "id": "2026_x_kickoff_europe_oq",
+   "label": "Kickoff - Europe OQ",
+   "use": false
+  },
+  {
+   "id": "2026_x_kickoff_mena",
+   "label": "Kickoff - MENA",
+   "use": false
+  },
+  {
+   "id": "2026_x_kickoff_t_rkiye",
+   "label": "Kickoff - Türkiye",
+   "use": false
+  },
+  {
+   "id": "2026_x_kickoff_thailand_oq1",
+   "label": "Kickoff - Thailand OQ1",
+   "use": false
+  },
+  {
+   "id": "2026_x_monsters_reloaded_26",
+   "label": "Monsters Reloaded 26",
+   "use": false
+  },
+  {
+   "id": "2026_x_pl_2027_thailand",
+   "label": "PL 2027: Thailand",
+   "use": false
+  },
+  {
+   "id": "2026_x_tesfed_turkish_cup_2026",
+   "label": "TESFED Turkish Cup 2026",
+   "use": false
+  },
+  {
+   "id": "2026_x_vcnt_s7_pro_quals",
+   "label": "VCNT S7: Pro Quals",
+   "use": false
+  }
+ ]
+}

@@ -1,0 +1,1284 @@
+{
+ "year": 2024,
+ "derived": true,
+ "rule": "most_rounds",
+ "source": "read off that season's Kickoff (see ROSTER_RULE in BuildPreseasonRatings)",
+ "teams": {
+  "100T": {
+   "region": "Americas",
+   "name": "100T",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Cryocells",
+     "url": "https://www.vlr.gg/player/4147/cryocells"
+    },
+    {
+     "alias": "Boostio",
+     "url": "https://www.vlr.gg/player/604/boostio"
+    },
+    {
+     "alias": "eeiu",
+     "url": "https://www.vlr.gg/player/796/eeiu"
+    },
+    {
+     "alias": "bang",
+     "url": "https://www.vlr.gg/player/3880/bang"
+    },
+    {
+     "alias": "Asuna",
+     "url": "https://www.vlr.gg/player/601/asuna"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "BBL": {
+   "region": "EMEA",
+   "name": "BBL",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Elite",
+     "url": "https://www.vlr.gg/player/16459/elite"
+    },
+    {
+     "alias": "reazy",
+     "url": "https://www.vlr.gg/player/10146/reazy"
+    },
+    {
+     "alias": "QutionerX",
+     "url": "https://www.vlr.gg/player/10161/qutionerx"
+    },
+    {
+     "alias": "pAura",
+     "url": "https://www.vlr.gg/player/569/paura"
+    },
+    {
+     "alias": "Brave",
+     "url": "https://www.vlr.gg/player/8041/brave"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "BLD": {
+   "region": "Pacific",
+   "name": "BLD",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Egoist",
+     "url": "https://www.vlr.gg/player/2362/egoist"
+    },
+    {
+     "alias": "sScary",
+     "url": "https://www.vlr.gg/player/4382/sscary"
+    },
+    {
+     "alias": "Deryeon",
+     "url": "https://www.vlr.gg/player/9152/deryeon"
+    },
+    {
+     "alias": "yay",
+     "url": "https://www.vlr.gg/player/881/yay"
+    },
+    {
+     "alias": "crazyguy",
+     "url": "https://www.vlr.gg/player/1430/crazyguy"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "C9": {
+   "region": "Americas",
+   "name": "C9",
+   "partner": true,
+   "players": [
+    {
+     "alias": "vanity",
+     "url": "https://www.vlr.gg/player/7870/vanity"
+    },
+    {
+     "alias": "Xeppaa",
+     "url": "https://www.vlr.gg/player/7871/xeppaa"
+    },
+    {
+     "alias": "wippie",
+     "url": "https://www.vlr.gg/player/4373/wippie"
+    },
+    {
+     "alias": "jakee",
+     "url": "https://www.vlr.gg/player/8742/jakee"
+    },
+    {
+     "alias": "OXY",
+     "url": "https://www.vlr.gg/player/18796/oxy"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "DFM": {
+   "region": "Pacific",
+   "name": "DFM",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Meiy",
+     "url": "https://www.vlr.gg/player/6672/meiy"
+    },
+    {
+     "alias": "SSeeS",
+     "url": "https://www.vlr.gg/player/21438/ssees"
+    },
+    {
+     "alias": "Medusa",
+     "url": "https://www.vlr.gg/player/993/medusa"
+    },
+    {
+     "alias": "neth",
+     "url": "https://www.vlr.gg/player/1970/neth"
+    },
+    {
+     "alias": "Anthem",
+     "url": "https://www.vlr.gg/player/6700/anthem"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "EG": {
+   "region": "Americas",
+   "name": "EG",
+   "partner": true,
+   "players": [
+    {
+     "alias": "supamen",
+     "url": "https://www.vlr.gg/player/826/supamen"
+    },
+    {
+     "alias": "Derrek",
+     "url": "https://www.vlr.gg/player/1533/derrek"
+    },
+    {
+     "alias": "Apoth",
+     "url": "https://www.vlr.gg/player/5188/apoth"
+    },
+    {
+     "alias": "jawgemo",
+     "url": "https://www.vlr.gg/player/3993/jawgemo"
+    },
+    {
+     "alias": "NaturE",
+     "url": "https://www.vlr.gg/player/4927/nature"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "FNC": {
+   "region": "EMEA",
+   "name": "FNC",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Chronicle",
+     "url": "https://www.vlr.gg/player/458/chronicle"
+    },
+    {
+     "alias": "Alfajer",
+     "url": "https://www.vlr.gg/player/9810/alfajer"
+    },
+    {
+     "alias": "Leo",
+     "url": "https://www.vlr.gg/player/1380/leo"
+    },
+    {
+     "alias": "Boaster",
+     "url": "https://www.vlr.gg/player/438/boaster"
+    },
+    {
+     "alias": "Derke",
+     "url": "https://www.vlr.gg/player/5022/derke"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "FUR": {
+   "region": "Americas",
+   "name": "FUR",
+   "partner": true,
+   "players": [
+    {
+     "alias": "mwzera",
+     "url": "https://www.vlr.gg/player/939/mwzera"
+    },
+    {
+     "alias": "kon4n",
+     "url": "https://www.vlr.gg/player/1671/kon4n"
+    },
+    {
+     "alias": "Khalil",
+     "url": "https://www.vlr.gg/player/1711/khalil"
+    },
+    {
+     "alias": "liazzi",
+     "url": "https://www.vlr.gg/player/2567/liazzi"
+    },
+    {
+     "alias": "havoc",
+     "url": "https://www.vlr.gg/player/8706/havoc"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "FUT": {
+   "region": "EMEA",
+   "name": "FUT",
+   "partner": true,
+   "players": [
+    {
+     "alias": "AtaKaptan",
+     "url": "https://www.vlr.gg/player/6510/atakaptan"
+    },
+    {
+     "alias": "yetujey",
+     "url": "https://www.vlr.gg/player/8369/yetujey"
+    },
+    {
+     "alias": "MrFaliN",
+     "url": "https://www.vlr.gg/player/8044/mrfalin"
+    },
+    {
+     "alias": "qRaxs",
+     "url": "https://www.vlr.gg/player/1139/qraxs"
+    },
+    {
+     "alias": "cNed",
+     "url": "https://www.vlr.gg/player/573/cned"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "G2": {
+   "region": "Americas",
+   "name": "G2",
+   "partner": true,
+   "players": [
+    {
+     "alias": "leaf",
+     "url": "https://www.vlr.gg/player/7873/leaf"
+    },
+    {
+     "alias": "trent",
+     "url": "https://www.vlr.gg/player/15500/trent"
+    },
+    {
+     "alias": "JonahP",
+     "url": "https://www.vlr.gg/player/4581/jonahp"
+    },
+    {
+     "alias": "neT",
+     "url": "https://www.vlr.gg/player/6582/net"
+    },
+    {
+     "alias": "valyn",
+     "url": "https://www.vlr.gg/player/3885/valyn"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "GE": {
+   "region": "Pacific",
+   "name": "GE",
+   "partner": true,
+   "players": [
+    {
+     "alias": "blaZek1ng",
+     "url": "https://www.vlr.gg/player/1743/blazek1ng"
+    },
+    {
+     "alias": "Benkai",
+     "url": "https://www.vlr.gg/player/9802/benkai"
+    },
+    {
+     "alias": "Russ",
+     "url": "https://www.vlr.gg/player/1162/russ"
+    },
+    {
+     "alias": "Polvi",
+     "url": "https://www.vlr.gg/player/1839/polvi"
+    },
+    {
+     "alias": "Lightningfast",
+     "url": "https://www.vlr.gg/player/3626/lightningfast"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "GEN": {
+   "region": "Pacific",
+   "name": "GEN",
+   "partner": true,
+   "players": [
+    {
+     "alias": "t3xture",
+     "url": "https://www.vlr.gg/player/9196/t3xture"
+    },
+    {
+     "alias": "Karon",
+     "url": "https://www.vlr.gg/player/34974/karon"
+    },
+    {
+     "alias": "Meteor",
+     "url": "https://www.vlr.gg/player/13039/meteor"
+    },
+    {
+     "alias": "Munchkin",
+     "url": "https://www.vlr.gg/player/2489/munchkin"
+    },
+    {
+     "alias": "Lakia",
+     "url": "https://www.vlr.gg/player/773/lakia"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "GX": {
+   "region": "EMEA",
+   "name": "GX",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Cloud",
+     "url": "https://www.vlr.gg/player/4181/cloud"
+    },
+    {
+     "alias": "nukkye",
+     "url": "https://www.vlr.gg/player/3070/nukkye"
+    },
+    {
+     "alias": "hoody",
+     "url": "https://www.vlr.gg/player/2690/hoody"
+    },
+    {
+     "alias": "Fit1nho",
+     "url": "https://www.vlr.gg/player/292/fit1nho"
+    },
+    {
+     "alias": "Redgar",
+     "url": "https://www.vlr.gg/player/1427/redgar"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "KC": {
+   "region": "EMEA",
+   "name": "KC",
+   "partner": true,
+   "players": [
+    {
+     "alias": "N4RRATE",
+     "url": "https://www.vlr.gg/player/36245/n4rrate"
+    },
+    {
+     "alias": "marteen",
+     "url": "https://www.vlr.gg/player/10307/marteen"
+    },
+    {
+     "alias": "MAGNUM",
+     "url": "https://www.vlr.gg/player/2173/magnum"
+    },
+    {
+     "alias": "tomaszy",
+     "url": "https://www.vlr.gg/player/19691/tomaszy"
+    },
+    {
+     "alias": "sh1n",
+     "url": "https://www.vlr.gg/player/2625/sh1n"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "KRX": {
+   "region": "Pacific",
+   "name": "KRX",
+   "partner": true,
+   "players": [
+    {
+     "alias": "MaKo",
+     "url": "https://www.vlr.gg/player/4462/mako"
+    },
+    {
+     "alias": "Flashback",
+     "url": "https://www.vlr.gg/player/35013/flashback"
+    },
+    {
+     "alias": "BuZz",
+     "url": "https://www.vlr.gg/player/804/buzz"
+    },
+    {
+     "alias": "stax",
+     "url": "https://www.vlr.gg/player/485/stax"
+    },
+    {
+     "alias": "Foxy9",
+     "url": "https://www.vlr.gg/player/11600/foxy9"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "KRÜ": {
+   "region": "Americas",
+   "name": "KRÜ",
+   "partner": true,
+   "players": [
+    {
+     "alias": "keznit",
+     "url": "https://www.vlr.gg/player/2462/keznit"
+    },
+    {
+     "alias": "Shyy",
+     "url": "https://www.vlr.gg/player/24007/shyy"
+    },
+    {
+     "alias": "Klaus",
+     "url": "https://www.vlr.gg/player/2610/klaus"
+    },
+    {
+     "alias": "mta",
+     "url": "https://www.vlr.gg/player/36169/mta"
+    },
+    {
+     "alias": "Melser",
+     "url": "https://www.vlr.gg/player/1311/melser"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "LEV": {
+   "region": "Americas",
+   "name": "LEV",
+   "partner": true,
+   "players": [
+    {
+     "alias": "aspas",
+     "url": "https://www.vlr.gg/player/8480/aspas"
+    },
+    {
+     "alias": "kiNgg",
+     "url": "https://www.vlr.gg/player/8549/kingg"
+    },
+    {
+     "alias": "C0M",
+     "url": "https://www.vlr.gg/player/619/c0m"
+    },
+    {
+     "alias": "Mazino",
+     "url": "https://www.vlr.gg/player/7603/mazino"
+    },
+    {
+     "alias": "tex",
+     "url": "https://www.vlr.gg/player/1818/tex"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "LOUD": {
+   "region": "Americas",
+   "name": "LOUD",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Less",
+     "url": "https://www.vlr.gg/player/8447/less"
+    },
+    {
+     "alias": "tuyz",
+     "url": "https://www.vlr.gg/player/2408/tuyz"
+    },
+    {
+     "alias": "cauanzin",
+     "url": "https://www.vlr.gg/player/6193/cauanzin"
+    },
+    {
+     "alias": "ambitioN",
+     "url": "https://www.vlr.gg/player/1575/ambition"
+    },
+    {
+     "alias": "saadhak",
+     "url": "https://www.vlr.gg/player/727/saadhak"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "M8": {
+   "region": "EMEA",
+   "name": "M8",
+   "partner": true,
+   "players": [
+    {
+     "alias": "TakaS",
+     "url": "https://www.vlr.gg/player/301/takas"
+    },
+    {
+     "alias": "logaN",
+     "url": "https://www.vlr.gg/player/868/logan"
+    },
+    {
+     "alias": "nataNk",
+     "url": "https://www.vlr.gg/player/5004/natank"
+    },
+    {
+     "alias": "Wailers",
+     "url": "https://www.vlr.gg/player/19522/wailers"
+    },
+    {
+     "alias": "beyAz",
+     "url": "https://www.vlr.gg/player/220/beyaz"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "MIBR": {
+   "region": "Americas",
+   "name": "MIBR",
+   "partner": true,
+   "players": [
+    {
+     "alias": "RgLMeister",
+     "url": "https://www.vlr.gg/player/5351/rglmeister"
+    },
+    {
+     "alias": "jzz",
+     "url": "https://www.vlr.gg/player/13093/jzz"
+    },
+    {
+     "alias": "frz",
+     "url": "https://www.vlr.gg/player/651/frz"
+    },
+    {
+     "alias": "artzin",
+     "url": "https://www.vlr.gg/player/5957/artzin"
+    },
+    {
+     "alias": "mazin",
+     "url": "https://www.vlr.gg/player/8872/mazin"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "MKOI": {
+   "region": "EMEA",
+   "name": "MKOI",
+   "partner": true,
+   "players": [
+    {
+     "alias": "grubinho",
+     "url": "https://www.vlr.gg/player/5550/grubinho"
+    },
+    {
+     "alias": "sheydos",
+     "url": "https://www.vlr.gg/player/1428/sheydos"
+    },
+    {
+     "alias": "kamo",
+     "url": "https://www.vlr.gg/player/14681/kamo"
+    },
+    {
+     "alias": "starxo",
+     "url": "https://www.vlr.gg/player/565/starxo"
+    },
+    {
+     "alias": "ShadoW",
+     "url": "https://www.vlr.gg/player/451/shadow"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "NAVI": {
+   "region": "EMEA",
+   "name": "NAVI",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Zyppan",
+     "url": "https://www.vlr.gg/player/11/zyppan"
+    },
+    {
+     "alias": "ardiis",
+     "url": "https://www.vlr.gg/player/98/ardiis"
+    },
+    {
+     "alias": "Shao",
+     "url": "https://www.vlr.gg/player/384/shao"
+    },
+    {
+     "alias": "SUYGETSU",
+     "url": "https://www.vlr.gg/player/2858/suygetsu"
+    },
+    {
+     "alias": "ANGE1",
+     "url": "https://www.vlr.gg/player/109/ange1"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "NRG": {
+   "region": "Americas",
+   "name": "NRG",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Victor",
+     "url": "https://www.vlr.gg/player/261/victor"
+    },
+    {
+     "alias": "Demon1",
+     "url": "https://www.vlr.gg/player/26171/demon1"
+    },
+    {
+     "alias": "Ethan",
+     "url": "https://www.vlr.gg/player/11225/ethan"
+    },
+    {
+     "alias": "crashies",
+     "url": "https://www.vlr.gg/player/4/crashies"
+    },
+    {
+     "alias": "Marved",
+     "url": "https://www.vlr.gg/player/263/marved"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "PRX": {
+   "region": "Pacific",
+   "name": "PRX",
+   "partner": true,
+   "players": [
+    {
+     "alias": "something",
+     "url": "https://www.vlr.gg/player/17086/something"
+    },
+    {
+     "alias": "d4v41",
+     "url": "https://www.vlr.gg/player/9803/d4v41"
+    },
+    {
+     "alias": "mindfreak",
+     "url": "https://www.vlr.gg/player/9800/mindfreak"
+    },
+    {
+     "alias": "f0rsakeN",
+     "url": "https://www.vlr.gg/player/9801/f0rsaken"
+    },
+    {
+     "alias": "Monyet",
+     "url": "https://www.vlr.gg/player/8497/monyet"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "RRQ": {
+   "region": "Pacific",
+   "name": "RRQ",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Jemkin",
+     "url": "https://www.vlr.gg/player/24895/jemkin"
+    },
+    {
+     "alias": "xffero",
+     "url": "https://www.vlr.gg/player/4871/xffero"
+    },
+    {
+     "alias": "Estrella",
+     "url": "https://www.vlr.gg/player/25025/estrella"
+    },
+    {
+     "alias": "fl1pzjder",
+     "url": "https://www.vlr.gg/player/7045/fl1pzjder"
+    },
+    {
+     "alias": "Lmemore",
+     "url": "https://www.vlr.gg/player/7764/lmemore"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "SEN": {
+   "region": "Americas",
+   "name": "SEN",
+   "partner": true,
+   "players": [
+    {
+     "alias": "zekken",
+     "url": "https://www.vlr.gg/player/4004/zekken"
+    },
+    {
+     "alias": "TenZ",
+     "url": "https://www.vlr.gg/player/9/tenz"
+    },
+    {
+     "alias": "Zellsis",
+     "url": "https://www.vlr.gg/player/729/zellsis"
+    },
+    {
+     "alias": "johnqt",
+     "url": "https://www.vlr.gg/player/1265/johnqt"
+    },
+    {
+     "alias": "Sacy",
+     "url": "https://www.vlr.gg/player/659/sacy"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "T1": {
+   "region": "Pacific",
+   "name": "T1",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Sayaplayer",
+     "url": "https://www.vlr.gg/player/4545/sayaplayer"
+    },
+    {
+     "alias": "xccurate",
+     "url": "https://www.vlr.gg/player/10816/xccurate"
+    },
+    {
+     "alias": "Rossy",
+     "url": "https://www.vlr.gg/player/1129/rossy"
+    },
+    {
+     "alias": "iZu",
+     "url": "https://www.vlr.gg/player/29833/izu"
+    },
+    {
+     "alias": "carpe",
+     "url": "https://www.vlr.gg/player/31207/carpe"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "TH": {
+   "region": "EMEA",
+   "name": "TH",
+   "partner": true,
+   "players": [
+    {
+     "alias": "MiniBoo",
+     "url": "https://www.vlr.gg/player/18350/miniboo"
+    },
+    {
+     "alias": "Boo",
+     "url": "https://www.vlr.gg/player/1144/boo"
+    },
+    {
+     "alias": "benjyfishy",
+     "url": "https://www.vlr.gg/player/29873/benjyfishy"
+    },
+    {
+     "alias": "RieNs",
+     "url": "https://www.vlr.gg/player/10971/riens"
+    },
+    {
+     "alias": "paTiTek",
+     "url": "https://www.vlr.gg/player/309/patitek"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "TL": {
+   "region": "EMEA",
+   "name": "TL",
+   "partner": true,
+   "players": [
+    {
+     "alias": "keiko",
+     "url": "https://www.vlr.gg/player/11494/keiko"
+    },
+    {
+     "alias": "nAts",
+     "url": "https://www.vlr.gg/player/457/nats"
+    },
+    {
+     "alias": "Jamppi",
+     "url": "https://www.vlr.gg/player/9780/jamppi"
+    },
+    {
+     "alias": "Mistic",
+     "url": "https://www.vlr.gg/player/1457/mistic"
+    },
+    {
+     "alias": "Enzo",
+     "url": "https://www.vlr.gg/player/114/enzo"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "TLN": {
+   "region": "Pacific",
+   "name": "TLN",
+   "partner": true,
+   "players": [
+    {
+     "alias": "JitBoyS",
+     "url": "https://www.vlr.gg/player/13788/jitboys"
+    },
+    {
+     "alias": "Governor",
+     "url": "https://www.vlr.gg/player/3980/governor"
+    },
+    {
+     "alias": "ban",
+     "url": "https://www.vlr.gg/player/5129/ban"
+    },
+    {
+     "alias": "lenne",
+     "url": "https://www.vlr.gg/player/8137/lenne"
+    },
+    {
+     "alias": "Crws",
+     "url": "https://www.vlr.gg/player/3977/crws"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "TS": {
+   "region": "Pacific",
+   "name": "TS",
+   "partner": true,
+   "players": [
+    {
+     "alias": "invy",
+     "url": "https://www.vlr.gg/player/8504/invy"
+    },
+    {
+     "alias": "Jremy",
+     "url": "https://www.vlr.gg/player/7405/jremy"
+    },
+    {
+     "alias": "JessieVash",
+     "url": "https://www.vlr.gg/player/2334/jessievash"
+    },
+    {
+     "alias": "BORKUM",
+     "url": "https://www.vlr.gg/player/2333/borkum"
+    },
+    {
+     "alias": "NDG",
+     "url": "https://www.vlr.gg/player/12322/ndg"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "VIT": {
+   "region": "EMEA",
+   "name": "VIT",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Sayf",
+     "url": "https://www.vlr.gg/player/312/sayf"
+    },
+    {
+     "alias": "Kicks",
+     "url": "https://www.vlr.gg/player/11134/kicks"
+    },
+    {
+     "alias": "runneR",
+     "url": "https://www.vlr.gg/player/21610/runner"
+    },
+    {
+     "alias": "ceNder",
+     "url": "https://www.vlr.gg/player/4321/cender"
+    },
+    {
+     "alias": "Destrian",
+     "url": "https://www.vlr.gg/player/1615/destrian"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "ZETA": {
+   "region": "Pacific",
+   "name": "ZETA",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Dep",
+     "url": "https://www.vlr.gg/player/424/dep"
+    },
+    {
+     "alias": "yuran",
+     "url": "https://www.vlr.gg/player/29840/yuran"
+    },
+    {
+     "alias": "hiroronn",
+     "url": "https://www.vlr.gg/player/10588/hiroronn"
+    },
+    {
+     "alias": "Laz",
+     "url": "https://www.vlr.gg/player/999/laz"
+    },
+    {
+     "alias": "SugarZ3ro",
+     "url": "https://www.vlr.gg/player/6668/sugarz3ro"
+    }
+   ],
+   "source": "2024_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "AG": {
+   "region": "CN",
+   "name": "AG",
+   "partner": true,
+   "players": [
+    {
+     "alias": "sword9",
+     "url": "https://www.vlr.gg/player/3049/sword9"
+    },
+    {
+     "alias": "bunt",
+     "url": "https://www.vlr.gg/player/25949/bunt"
+    },
+    {
+     "alias": "monk",
+     "url": "https://www.vlr.gg/player/14431/monk"
+    },
+    {
+     "alias": "deLb",
+     "url": "https://www.vlr.gg/player/10821/delb"
+    },
+    {
+     "alias": "Spitfires",
+     "url": "https://www.vlr.gg/player/4881/spitfires"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "BLG": {
+   "region": "CN",
+   "name": "BLG",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Biank",
+     "url": "https://www.vlr.gg/player/3021/biank"
+    },
+    {
+     "alias": "whzy",
+     "url": "https://www.vlr.gg/player/4885/whzy"
+    },
+    {
+     "alias": "Knight",
+     "url": "https://www.vlr.gg/player/4774/knight"
+    },
+    {
+     "alias": "yosemite",
+     "url": "https://www.vlr.gg/player/6022/yosemite"
+    },
+    {
+     "alias": "B3ar",
+     "url": "https://www.vlr.gg/player/25329/b3ar"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "DRG": {
+   "region": "CN",
+   "name": "DRG",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Nicc",
+     "url": "https://www.vlr.gg/player/11524/nicc"
+    },
+    {
+     "alias": "TvirusLuke",
+     "url": "https://www.vlr.gg/player/7841/tvirusluke"
+    },
+    {
+     "alias": "vo0kashu",
+     "url": "https://www.vlr.gg/player/3741/vo0kashu"
+    },
+    {
+     "alias": "Dingwei",
+     "url": "https://www.vlr.gg/player/42513/dingwei"
+    },
+    {
+     "alias": "nizhaoTZH",
+     "url": "https://www.vlr.gg/player/4880/nizhaotzh"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "EDG": {
+   "region": "CN",
+   "name": "EDG",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Haodong",
+     "url": "https://www.vlr.gg/player/4720/haodong"
+    },
+    {
+     "alias": "ZmjjKK",
+     "url": "https://www.vlr.gg/player/3520/zmjjkk"
+    },
+    {
+     "alias": "nobody",
+     "url": "https://www.vlr.gg/player/3017/nobody"
+    },
+    {
+     "alias": "CHICHOO",
+     "url": "https://www.vlr.gg/player/15559/chichoo"
+    },
+    {
+     "alias": "Smoggy",
+     "url": "https://www.vlr.gg/player/4742/smoggy"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "FPX": {
+   "region": "CN",
+   "name": "FPX",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Autumn",
+     "url": "https://www.vlr.gg/player/872/autumn"
+    },
+    {
+     "alias": "AAAAY",
+     "url": "https://www.vlr.gg/player/19530/aaaay"
+    },
+    {
+     "alias": "BerLIN",
+     "url": "https://www.vlr.gg/player/7857/berlin"
+    },
+    {
+     "alias": "Lysoar",
+     "url": "https://www.vlr.gg/player/37489/lysoar"
+    },
+    {
+     "alias": "Life",
+     "url": "https://www.vlr.gg/player/3028/life"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "JDG": {
+   "region": "CN",
+   "name": "JDG",
+   "partner": true,
+   "players": [
+    {
+     "alias": "stew",
+     "url": "https://www.vlr.gg/player/16924/stew"
+    },
+    {
+     "alias": "Viva",
+     "url": "https://www.vlr.gg/player/36415/viva"
+    },
+    {
+     "alias": "jkuro",
+     "url": "https://www.vlr.gg/player/3519/jkuro"
+    },
+    {
+     "alias": "YiHao",
+     "url": "https://www.vlr.gg/player/4320/yihao"
+    },
+    {
+     "alias": "MarT1n",
+     "url": "https://www.vlr.gg/player/36668/mart1n"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "NOVA": {
+   "region": "CN",
+   "name": "NOVA",
+   "partner": true,
+   "players": [
+    {
+     "alias": "PangH",
+     "url": "https://www.vlr.gg/player/4727/pangh"
+    },
+    {
+     "alias": "o0o0o",
+     "url": "https://www.vlr.gg/player/4402/o0o0o"
+    },
+    {
+     "alias": "OBONE",
+     "url": "https://www.vlr.gg/player/36670/obone"
+    },
+    {
+     "alias": "cb",
+     "url": "https://www.vlr.gg/player/39697/cb"
+    },
+    {
+     "alias": "GuanG",
+     "url": "https://www.vlr.gg/player/41054/guang"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "TE": {
+   "region": "CN",
+   "name": "TE",
+   "partner": true,
+   "players": [
+    {
+     "alias": "FengF",
+     "url": "https://www.vlr.gg/player/4770/fengf"
+    },
+    {
+     "alias": "Flex1n",
+     "url": "https://www.vlr.gg/player/4705/flex1n"
+    },
+    {
+     "alias": "YOU",
+     "url": "https://www.vlr.gg/player/4710/you"
+    },
+    {
+     "alias": "heybay",
+     "url": "https://www.vlr.gg/player/4712/heybay"
+    },
+    {
+     "alias": "Kai",
+     "url": "https://www.vlr.gg/player/37494/kai"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "TEC": {
+   "region": "CN",
+   "name": "TEC",
+   "partner": true,
+   "players": [
+    {
+     "alias": "Abo",
+     "url": "https://www.vlr.gg/player/5011/abo"
+    },
+    {
+     "alias": "kawaii",
+     "url": "https://www.vlr.gg/player/4778/kawaii"
+    },
+    {
+     "alias": "LockM",
+     "url": "https://www.vlr.gg/player/25339/lockm"
+    },
+    {
+     "alias": "Rb",
+     "url": "https://www.vlr.gg/player/488/rb"
+    },
+    {
+     "alias": "QiuYe",
+     "url": "https://www.vlr.gg/player/19531/qiuye"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "TYL": {
+   "region": "CN",
+   "name": "TYL",
+   "partner": true,
+   "players": [
+    {
+     "alias": "LuoK1ng",
+     "url": "https://www.vlr.gg/player/3045/luok1ng"
+    },
+    {
+     "alias": "Ninebody",
+     "url": "https://www.vlr.gg/player/3547/ninebody"
+    },
+    {
+     "alias": "ICEKING",
+     "url": "https://www.vlr.gg/player/4771/iceking"
+    },
+    {
+     "alias": "AAK",
+     "url": "https://www.vlr.gg/player/4773/aak"
+    },
+    {
+     "alias": "zjc",
+     "url": "https://www.vlr.gg/player/7135/zjc"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  },
+  "WOL": {
+   "region": "CN",
+   "name": "WOL",
+   "partner": true,
+   "players": [
+    {
+     "alias": "pl1xx",
+     "url": "https://www.vlr.gg/player/871/pl1xx"
+    },
+    {
+     "alias": "Spring",
+     "url": "https://www.vlr.gg/player/14125/spring"
+    },
+    {
+     "alias": "balua",
+     "url": "https://www.vlr.gg/player/14441/aluba"
+    },
+    {
+     "alias": "coldfish",
+     "url": "https://www.vlr.gg/player/3020/coldfish"
+    },
+    {
+     "alias": "Yuicaw",
+     "url": "https://www.vlr.gg/player/11218/yuicaw"
+    }
+   ],
+   "source": "2024_china_kickoff",
+   "rule": "most rounds in Kickoff"
+  }
+ }
+}

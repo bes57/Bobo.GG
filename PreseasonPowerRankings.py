@@ -91,7 +91,7 @@ def _note_html(by_org):
       <ul class="notes">
         <li>A rating of 0.00 is an average team. The three numbers under each team add up to its rating, so each one is the part of the rating that comes from that source.</li>
         <li>Previous year x roster retention: the part carried over from last season by the players who stayed. It is naturally lower for teams that kept fewer players, since fewer players are carrying anything over. 100T kept all five and get {v("100T", "prev_year")}; SEN kept one (JohnQT) and get {v("SEN", "prev_year")}. Who stayed matters as much as how many. Gen.G only kept two players (Karon and t3xture), but the model rates t3xture very highly, so Gen.G get {v("GEN", "prev_year")}, more than BBL ({v("BBL", "prev_year")}), who kept three.</li>
-        <li>Roster changes: the part of the rating that comes from the new players. It is not a comparison against the players they replaced. LOUD get {v("LOUD", "roster")} because three of their five are new. That does not mean bringing them in for Lukxo and Erde was an upgrade (it wasn&rsquo;t).</li>
+        <li>Roster changes: the part of the rating that comes from the new players. It is not a comparison against the players they replaced. LOUD get {v("LOUD", "roster")} from the three of their five who are new. That says nothing about what they lost in Lukxo and Erde (a lot).</li>
         <li>Offseason performance: how much the rating moved once offseason results were added. Teams that didn&rsquo;t play an offseason event can still move a little, because teams in a region are tied together by last season&rsquo;s results: when the teams you played move, you move slightly with them. PRX didn&rsquo;t play one and still moved by {v("PRX", "offseason")}.</li>
       </ul>
 """
@@ -486,16 +486,26 @@ def freeze_snapshot(year=2027):
         return five, ins, outs
 
     rows = []
+    # the model spreads each team's player-built distance from its region level by this
+    # factor before the solve (BuildPreseasonRatings.PRIOR_SPREAD); the breakdown uses the
+    # same spread values so the three parts still add up to the rating
+    spread = float((doc.get("params") or {}).get("PRIOR_SPREAD", 1.0))
+    centre = doc.get("prior_centre") or {}
     for org, t in doc["teams"].items():
-        share = t["region_mean"] / 5.0
+        # a slot's baseline: a fifth of the region's starting level, less a fifth of the
+        # region-wide average of the player-built distances (the model centres those)
+        share = (t["region_mean"] - spread * centre.get(t["region"], 0.0)) / 5.0
         ret = [p for p in t["players"] if p["status"] == "returning"]
         oth = [p for p in t["players"] if p["status"] != "returning"]
-        prev = sum(share + p["value"] for p in ret)
-        rost = sum(share + p["value"] for p in oth) + (5 - len(t["players"])) * share
+        prev = sum(share + spread * p["value"] for p in ret)
+        rost = sum(share + spread * p["value"] for p in oth) + (5 - len(t["players"])) * share
+        # an open slot on a team that is not an established partner is valued as a T2 player
+        if len(t["players"]) < 5 and not (t.get("partner") and t.get("last_rating") is not None):
+            rost += spread * (5 - len(t["players"])) * float(doc.get("t2_top_offset", -2.5)) / 5.0
         off = t.get("offseason_effect", 0.0)
         resid = t.get("rating_no_offseason", t["rating"]) - t["prior"]
         # the charge for stars who walked out belongs with what last year's roster carries over
-        prev += (t.get("star_loss") or {}).get("value", 0.0)
+        prev += spread * (t.get("star_loss") or {}).get("value", 0.0)
         if ret:
             prev += resid
         else:

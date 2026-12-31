@@ -238,7 +238,7 @@ TABS = [("/testing/", "Testing Lab"), ("/testing/report/state_of_benpom", "State
         ("/testing/report/favorites_lab", "Favorites Lab"), ("/testing/report/final_model", "Final Model"), ("/testing/report/v7_lab", "v7 Lab"), None,
         ("/testing/report/v8_lab", "v8 Lab"), ("/testing/report/roster_adaptation", "Roster"), ("/testing/report/v9_lab", "v9 Lab"),
         ("/testing/report/v10_lab", "v10 Lab"), ("/testing/report/edge_lab", "Edge vs Market"), ("/testing/report/playbook_bt", "Playbook (backtested)"),
-        ("/testing/report/preseason_lab", "Preseason Lab"), ("/testing/riot-api", "Riot API")]
+        ("/testing/report/preseason_lab", "Preseason Lab"), ("/testing/report/season_chain", "Season Chain"), ("/testing/riot-api", "Riot API")]
 tabs = "".join('<span class="brk"></span>' if t is None else
                f'<a href="{t[0]}"{" class=on" if t[0].endswith("preseason_lab") else ""}>{t[1]}</a>' for t in TABS)
 

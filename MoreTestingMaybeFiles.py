@@ -156,10 +156,6 @@ ALL_EVENTS = [
      "ratings_only": True, "vct_only": True,
      "regions": {
          "CN": "https://www.vlr.gg/event/stats/2956/esports-world-cup-2026-china-qualifier"}},
-    {"id": "2026_china_evo_2", "label": "2026 China Evolution Series Act 2",
-     "year": 2026, "start": "2026-05-21", "end": "2026-05-31",
-     "ratings_only": True, "vct_only": True,
-     "regions": {"CN": "https://www.vlr.gg/event/stats/2988/china-evolution-series-2026-act-2"}},
     {"id": "2026_ewc", "label": "2026 Esports World Cup",
      "year": 2026, "start": "2026-07-02", "end": "2026-07-12",
      "ratings_only": True, "vct_only": True,
@@ -187,12 +183,6 @@ ALL_EVENTS = [
          "Americas": "https://www.vlr.gg/event/stats/2449/esports-world-cup-2025?series_id=4760",
          "EMEA":     "https://www.vlr.gg/event/stats/2449/esports-world-cup-2025?series_id=4759",
          "Pacific":  "https://www.vlr.gg/event/stats/2449/esports-world-cup-2025?series_id=4757"}},
-    {"id": "2025_china_evo_2", "label": "2025 China Evolution Series Act 2",
-     # end = last match date on VLR (485380 played May 12; the archive's
-     # "May 8-10" range undershoots by two days)
-     "year": 2025, "start": "2025-05-08", "end": "2025-05-12",
-     "ratings_only": True, "vct_only": True,
-     "regions": {"CN": "https://www.vlr.gg/event/stats/2450/china-evolution-series-act-2-x-asian-champions-league"}},
     {"id": "2023_lcq", "label": "2023 Last Chance Qualifiers",
      "year": 2023, "start": "2023-07-15", "end": "2023-07-23",
      "ratings_only": True, "vct_only": True,
@@ -212,6 +202,17 @@ ALL_EVENTS = [
      "year": 2023, "start": "2023-11-02", "end": "2023-11-26",
      "ratings_only": True, "vct_only": True,
      "regions": {"CN": "https://www.vlr.gg/event/stats/1880/china-evolution-series-act-3-heritability"}},
+    # The 2025 and 2026 China Evolution Series acts (2025 Acts 1-3 + Epilogue,
+    # 2026 Acts 1-2) are deliberately EXCLUDED from the rating corpus:
+    # operator decision, 2026-12-30. Teams field trial and second
+    # line-ups there (13 series were booked to first teams that sent their
+    # second five), favourites priced at 61-65% won 50-52%, and taking the
+    # acts out improves the walk-forward log-loss on every other series with a
+    # Chinese team by 3.0 thousandths (90% range 0.3 to 6.0; all series 0.65
+    # better). The CSVs remain in data/{,maps/,series/}; re-adding an entry
+    # brings an act back. The 2023 acts above STAY: with no Chinese league
+    # that year they were the Chinese teams' main competition, and removing
+    # them makes 2024 worse (+5.5, CN v CN +23) without touching 2027.
     # Red Bull Home Ground (2023 #4, 2024 #5, 2025) is deliberately EXCLUDED
     # from the rating corpus — operator decision, 2026-08-12. The CSVs remain
     # in data/{,maps/,series/} but no registry entry points at them, so no
@@ -241,26 +242,14 @@ ALL_EVENTS = [
      "year": 2024, "start": "2024-12-06", "end": "2024-12-07",
      "ratings_only": True, "vct_only": True,
      "regions": {"Mixed": "https://www.vlr.gg/event/stats/2265/shanghai-esports-masters-2024"}},
-    {"id": "2025_china_evo_1", "label": "2025 China Evolution Series Act 1",
-     "year": 2025, "start": "2025-02-08", "end": "2025-02-16",
-     "ratings_only": True, "vct_only": True,
-     "regions": {"CN": "https://www.vlr.gg/event/stats/2339/china-evolution-series-act-1"}},
     {"id": "2025_acl", "label": "2025 Asian Champions League",
      "year": 2025, "start": "2025-05-14", "end": "2025-05-25",
      "ratings_only": True, "vct_only": True,
      "regions": {"Mixed": "https://www.vlr.gg/event/stats/2402/hero-esports-asian-champions-league-2025"}},
-    {"id": "2025_china_evo_3", "label": "2025 China Evolution Series Act 3",
-     "year": 2025, "start": "2025-08-28", "end": "2025-09-07",
-     "ratings_only": True, "vct_only": True,
-     "regions": {"CN": "https://www.vlr.gg/event/stats/2590/china-evolution-series-act-3"}},
     {"id": "2025_ten_global", "label": "2025 TEN Global Invitational",
      "year": 2025, "start": "2025-11-07", "end": "2025-11-09",
      "ratings_only": True, "vct_only": True,
      "regions": {"Mixed": "https://www.vlr.gg/event/stats/2667/ten-global-invitational-2025"}},
-    {"id": "2025_china_evo_epilogue", "label": "2025 China Evolution Series Epilogue",
-     "year": 2025, "start": "2025-11-11", "end": "2025-11-16",
-     "ratings_only": True, "vct_only": True,
-     "regions": {"CN": "https://www.vlr.gg/event/stats/2720/china-evolution-series-epilogue"}},
     {"id": "2025_super_champions_cup", "label": "2025 China Esports Festival Super Champions Cup",
      "year": 2025, "start": "2025-11-28", "end": "2025-11-30",
      "ratings_only": True, "vct_only": True,
@@ -273,10 +262,6 @@ ALL_EVENTS = [
      "year": 2025, "start": "2025-12-17", "end": "2025-12-21",
      "ratings_only": True, "vct_only": True,
      "regions": {"Mixed": "https://www.vlr.gg/event/stats/2740/valorant-radiant-international-invitational"}},
-    {"id": "2026_china_evo_1", "label": "2026 China Evolution Series Act 1",
-     "year": 2026, "start": "2026-03-16", "end": "2026-03-22",
-     "ratings_only": True, "vct_only": True,
-     "regions": {"CN": "https://www.vlr.gg/event/stats/2894/china-evolution-series-2026-act-1"}},
     # ── 2026 ──────────────────────────────────────────────────────────
     {
         "id": "2026_champions",

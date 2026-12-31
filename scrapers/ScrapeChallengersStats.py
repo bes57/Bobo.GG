@@ -50,31 +50,55 @@ def event_list(year):
     return out
 
 
-def event_rows(eid, slug):
-    html = _get(f"https://www.vlr.gg/event/stats/{eid}/{slug}")
-    if html is None:
-        return None
+def _page_rows(html, eid, slug):
     soup = BeautifulSoup(html, "html.parser")
     table = next((t for t in soup.find_all("table") if t.select_one("td.mod-player")), None)
     rows = []
-    if table is None:
-        return rows
-    for tr in table.select("tbody tr"):
-        cell = tr.select_one("td.mod-player")
-        link = cell.find("a", href=True) if cell else None
-        if not link:
+    if table is not None:
+        for tr in table.select("tbody tr"):
+            cell = tr.select_one("td.mod-player")
+            link = cell.find("a", href=True) if cell else None
+            if not link:
+                continue
+            name, tag = cell.select_one(".st-pl-name"), cell.select_one(".st-pl-country")
+            row = {"eid": eid, "slug": slug,
+                   "player": name.get_text(strip=True) if name else "",
+                   "team": tag.get_text(strip=True) if tag else "",
+                   "url": "https://www.vlr.gg" + link["href"]}
+            for td in tr.find_all("td"):
+                col = td.get("data-col")
+                if col in COLS:
+                    row[col] = td.get_text(" ", strip=True).replace("%", "")
+            rows.append(row)
+    pages = [int(m.group(1)) for a in soup.select('a[href*="page="]')
+             for m in [re.search(r"[?&]page=(\d+)", a.get("href", ""))] if m]
+    return rows, (max(pages) if pages else 1)
+
+
+def event_rows(eid, slug):
+    """Every player row of the event's stats table. The table is PAGED (110
+    rows a page, best rating first): until 2026-12-30 only page 1 was read, so
+    a big event lost everyone below about a 1.0 rating — some players had no
+    line at all and the rest were compared with only their team's best."""
+    base = f"https://www.vlr.gg/event/stats/{eid}/{slug}"
+    html = _get(base)
+    if html is None:
+        return None
+    rows, last = _page_rows(html, eid, slug)
+    for page in range(2, last + 1):
+        time.sleep(0.4)
+        html = _get(f"{base}/?page={page}")
+        if html is None:
+            return None
+        more, _ = _page_rows(html, eid, slug)
+        rows += more
+    seen, out = set(), []
+    for r in rows:                      # a player can straddle a page break
+        if r["url"] in seen:
             continue
-        name, tag = cell.select_one(".st-pl-name"), cell.select_one(".st-pl-country")
-        row = {"eid": eid, "slug": slug,
-               "player": name.get_text(strip=True) if name else "",
-               "team": tag.get_text(strip=True) if tag else "",
-               "url": "https://www.vlr.gg" + link["href"]}
-        for td in tr.find_all("td"):
-            col = td.get("data-col")
-            if col in COLS:
-                row[col] = td.get_text(" ", strip=True).replace("%", "")
-        rows.append(row)
-    return rows
+        seen.add(r["url"])
+        out.append(r)
+    return out
 
 
 def scrape_year(year):

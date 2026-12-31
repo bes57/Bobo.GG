@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season Chain — every season walked forward from its preseason anchor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+ * { box-sizing:border-box; margin:0; }
+ :root { --ink:#16121d; --dim:#6b6478; --line:#eceef2; --acc:#7c4dd6; --accbg:#f3eefb;
+         --good:#1e7a4f; --goodbg:#ecf8f1; --bad:#c0392b; --badbg:#fbeaea; --warn:#b3541e; --warnbg:#fdf3ec; }
+ body { font-family:'DM Sans',system-ui,sans-serif; background:#faf9fc; color:var(--ink); line-height:1.55; padding:30px 18px 90px; }
+ .wrap { max-width:1040px; margin:0 auto; }
+ h1 { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.55rem; text-align:center; margin:6px 0 2px; }
+ .tagline { text-align:center; color:var(--dim); font-size:.9rem; margin-bottom:18px; }
+ .labtabs { display:flex; justify-content:center; gap:6px; margin:0 0 18px; flex-wrap:wrap; }
+ .labtabs a { font-size:.8rem; font-weight:700; color:var(--dim); text-decoration:none; padding:7px 15px; border-radius:999px; border:1px solid var(--line); background:#fff; white-space:nowrap; }
+ .labtabs a:hover { color:var(--ink); background:var(--accbg); }
+ .labtabs a.on { color:#fff; background:var(--acc); border-color:var(--acc); }
+ .labtabs .brk { flex-basis:100%; height:0; margin:0; }
+ .banner { background:var(--warnbg); border:1px solid #f0d9c7; border-left:6px solid var(--warn); border-radius:14px; padding:14px 20px; margin:0 0 18px; font-size:.92rem; }
+ section { background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px 28px; margin-bottom:16px; box-shadow:0 3px 14px #00000008; }
+ h2 { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+ h2 .n { background:var(--acc); color:#fff; border-radius:8px; font-size:.72rem; min-width:24px; height:24px; padding:0 4px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+ p { font-size:.9rem; margin:7px 0; } ul { font-size:.9rem; margin:6px 0 6px 20px; } li { margin:3px 0; }
+ .dim { color:var(--dim); } .good { color:var(--good); } .bad { color:var(--bad); }
+ .mono { font-family:'JetBrains Mono',monospace; font-size:.82em; }
+ .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin:12px 0; }
+ .card { border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
+ .card .lbl { font-size:.68rem; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--dim); }
+ .card .big { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.3rem; margin:2px 0; }
+ .card .sub { font-size:.78rem; color:var(--dim); }
+ .scroll { overflow-x:auto; }
+ table { width:100%; border-collapse:collapse; font-size:.82rem; margin:8px 0; }
+ th { text-align:left; color:var(--dim); font-size:.68rem; text-transform:uppercase; letter-spacing:.4px; padding:6px 8px; border-bottom:2px solid var(--line); vertical-align:bottom; }
+ td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+ tr:last-child td { border-bottom:0; }
+ .note { font-size:.8rem; color:var(--dim); margin-top:6px; }
+ .verdict { background:var(--accbg); border-radius:12px; padding:12px 16px; margin:10px 0; font-size:.9rem; }
+</style></head><body><div class="wrap">
+<h1>Season Chain</h1>
+<div class="tagline">Every season from 2024 walked forward from its own preseason anchor, by the same code that runs the live season.
+ Compared with v6 as it stands on 1,774 scored series (2024, 2025, 2026).</div>
+<div class="labtabs"><a href="/testing/">Testing Lab</a><a href="/testing/report/state_of_benpom">State of BenPom</a><a href="/testing/playbook">Deployment Playbook</a><a href="/testing/report/favorites_lab">Favorites Lab</a><a href="/testing/report/final_model">Final Model</a><a href="/testing/report/v7_lab">v7 Lab</a><span class="brk"></span><a href="/testing/report/v8_lab">v8 Lab</a><a href="/testing/report/roster_adaptation">Roster</a><a href="/testing/report/v9_lab">v9 Lab</a><a href="/testing/report/v10_lab">v10 Lab</a><a href="/testing/report/edge_lab">Edge vs Market</a><a href="/testing/report/playbook_bt">Playbook (backtested)</a><a href="/testing/report/preseason_lab">Preseason Lab</a><a href="/testing/report/season_chain" class=on>Season Chain</a><a href="/testing/riot-api">Riot API</a></div>
+
+<div class="banner"><b>How to read this page.</b> Log-loss: lower is better, and differences are in millinats (thousandths). Every probability
+ is priced walk-forward: each month uses a scale and region offsets fitted only on earlier series, separately for each model. Brackets are 90%
+ ranges from resampling team-seasons, which is wider and more honest than resampling series. The preseason model's settings were chosen on
+ these same three seasons, so this is strong backtest evidence, not out-of-sample proof; the 2027 season is the real test.</div>
+
+<section>
+<h2><span class="n">1</span>The short answers</h2>
+<div class="cards">
+ <div class="card"><div class="lbl">Overall</div><div class="big good">-14.1 millinats</div>
+  <div class="sub">v6 0.6444 to 0.6303; range [-18.7, -9.6]. Better in all three seasons
+  (-20.4 / -12.9 / -10.6). On the frozen site scale: -13.0.</div></div>
+ <div class="card"><div class="lbl">Where the gain is</div><div class="big">Early, then it tapers</div>
+  <div class="sub">Kickoff -43.3, first Masters -25.1,
+  Stage 1 -9.4, Stage 2 -9.1.
+  Champions is not improved (-0.6).</div></div>
+ <div class="card"><div class="lbl">Early-season probabilities</div><div class="big">Now calibrated</div>
+  <div class="sub">At Kickoff favourites were stated at 63.6% and won
+  65.1%. Before the scale fix the best-fitting scale there was
+  1.48 times the site's.</div></div>
+ <div class="card"><div class="lbl">Probability scale</div><div class="big">0.1497</div>
+  <div class="sub">The single scale refitted on the chain's ratings (v6 alone: 0.1272). One scale still serves the whole season.</div></div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">2</span>What changed</h2>
+<ul>
+ <li><b>Each season starts from its preseason rating.</b> 2024, 2025 and 2026 are now solved the way 2027 is: the preseason rating is the
+  anchor on day 0 and fades as the season's maps are played (worth 24 maps, halving every 18 maps a team plays).</li>
+ <li><b>Seasons are chained.</b> Each season's preseason file is built from the ratings the previous season closed on, as the chain itself
+  rated them. 2023 has no earlier season on disk and is unchanged.</li>
+ <li><b>Rosters.</b> A past season's opening five is the five with the most rounds in that season's Kickoff.</li>
+ <li><b>Nothing after a season's preseason day feeds its preseason file.</b> Rebuilding each file with every data source cut off at that day
+  reproduces it (differences are a constant of 0.06 to 0.08 points from v6's normalisation, with a spread of 0.007).</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">3</span>Rosters, offseason events and unrated opponents (30 December)</h2>
+<p>Three faults in how a season's opening rating was built, found from the 2024 board (Cloud9 5th after losing leaf and Zellsis; Sentinels
+ 15th after winning the AfreecaTV League over Paper Rex, DRX and Team Liquid), and fixed for every season including 2027.</p>
+<ul>
+ <li><b>A signing no longer inherits his new team's results.</b> A player who had only played an offseason event for his new team was counted
+  as a returning member and given a fifth of what that team did last season, and the team's "last five" was read from that offseason match, so
+  the players he replaced were never seen as having left. A player's record is now last season proper, up to its Champions final. What he
+  played for the new team afterwards is read as a direct comparison with team-mates whose value is known (their average value plus ten times
+  the gap in damage numbers on the same maps), trusted n / (n + 10) against his Challengers line or the flat no-record value.</li>
+ <li><b>Every offseason event is in.</b> Past seasons carried Red Bull Home Ground and nothing else. Walking each team's match list found 22
+  more events between a Champions final and the next 1 January (AfreecaTV and SOOP leagues, Sentinels Invitational, SEN City Classic, China
+  Evolution Series Act 2, Project Blender, Superdome, Tixinha, the Red Bull qualifiers and others): 365 matches, showmatches left out.</li>
+ <li><b>Unrated offseason opponents are held loosely.</b> Their prior (region level plus the estimated T2 gap) was worth 24 maps, the same
+  as a five built from player values. It is now worth 3. Held firmly, the non-partner Chinese sides of late 2023, who were close to the
+  partners-to-be, dragged the whole China board down.</li>
+</ul>
+<p>Each line below is the final settings with one of these undone, against the final settings. Positive means undoing it makes predictions worse.</p>
+<div class="scroll"><table><tr><th>Undone</th><th>All series, millinats [90% range]</th><th>2024 / 2025 / 2026</th><th>Kickoff and first Masters</th><th>2024 / 2025 / 2026</th></tr>
+<tr><td>Old roster rules: a signing inherits his new team's results; departures read from an offseason match</td><td class='mono bad'><b>+1.7</b> [+0.7, +2.7]</td><td class=mono>+1.4 / +2.8 / +0.9</td><td class='mono bad'><b>+5.4</b> [+2.0, +9.0]</td><td class=mono>+4.1 / +7.5 / +4.7</td></tr><tr><td>No direct comparison: a no-record signing is valued from his Challengers line alone</td><td class='mono bad'><b>+1.6</b> [+0.3, +3.1]</td><td class=mono>+3.7 / +2.0 / -0.2</td><td class='mono dim'><b>+1.8</b> [-2.3, +6.4]</td><td class=mono>+5.8 / +3.8 / -2.1</td></tr><tr><td>Departed stars measured on everything since, not on last season</td><td class='mono bad'><b>+0.6</b> [+0.2, +1.1]</td><td class=mono>+0.8 / +0.7 / +0.4</td><td class='mono bad'><b>+1.7</b> [+0.6, +3.0]</td><td class=mono>+3.1 / +0.9 / +1.4</td></tr><tr><td>Past offseasons with Red Bull Home Ground only (22 events removed)</td><td class='mono dim'><b>+0.2</b> [-1.2, +1.6]</td><td class=mono>+3.0 / +0.0 / -1.6</td><td class='mono dim'><b>-1.0</b> [-6.5, +4.1]</td><td class=mono>+12.4 / -2.7 / -8.4</td></tr><tr><td>Unrated offseason opponents held as firmly as a board team (prior worth 24 maps)</td><td class='mono bad'><b>+0.6</b> [+0.1, +1.0]</td><td class=mono>+0.2 / +0.7 / +0.8</td><td class='mono dim'><b>+0.0</b> [-0.6, +0.6]</td><td class=mono>-0.1 / -0.1 / +0.2</td></tr><tr><td><b>All of it undone (the chain as it stood on the morning of 30 December)</b></td><td class='mono dim'><b>+0.8</b> [-0.8, +2.5]</td><td class=mono>+3.8 / +0.8 / -1.3</td><td class='mono dim'><b>+0.8</b> [-5.2, +6.3]</td><td class=mono>+12.4 / +2.4 / -7.8</td></tr></table></div>
+<div class="verdict"><b>Reading.</b> The roster rules are the real gain: with the full offseason data in, which is how 2027 runs, the old rules
+ cost +1.7 millinats overall [+0.7, +2.7] and +5.4 over Kickoff and the first Masters
+ [+2.0, +9.0]. The 22 events added that morning are close to neutral on log-loss: a large gain in 2024, little in
+ 2025, a loss at the 2026 Kickoff that is almost entirely FURIA (0-3 at the Sentinels Invitational with a brand-new five, then four Kickoff
+ wins). Measured directly on that morning's build they carry information at full weight: across 140 team-seasons the slope of what the
+ first half showed, beyond the rating without offseason results, on the move those results cause was 0.91 [0.17, 1.58] (1.00 / 0.75 / 1.07
+ by season). They stay in at full weight, the same as 2027's.</div>
+<p class="note">2024 opening board now: 1. FNC +6.52, 2. LEV +5.16, 3. PRX +4.90, 4. KRX +4.62, 5. LOUD +4.44, 6. EDG +4.25, 7. NRG +4.24, 8. C9 +3.96, 9. SEN +2.90, 10. VIT +2.79, 11. GX +2.26, 12. EG +2.19. Paper Rex opened
+ 2024 with Monyet in place of Jinggg, who missed Kickoff and Madrid; that, not a model fault, is why they did not open as last season's five.</p>
+</section>
+
+<section>
+<h2><span class="n">3b</span>The audit round (30 December, evening)</h2>
+<p>Nine auditors went through every team of every season (2024 to 2027) against cached VLR match lists and player histories. What reproduced
+ cleanly: every Kickoff, Stage, Masters, Champions and EWC match of all 69 orgs is on disk and matches VLR; no org code is shared by two teams;
+ every player's status, old team and map count, every departed list, star-loss charge and roster-overlap weight recomputes exactly. What did not:</p>
+<ul>
+ <li><b>Chinese players' records were mostly invisible.</b> VLR publishes no rating or damage numbers for Chinese events (combat score and
+  K/D/A only), and maps without a rating were dropped outright: 31 to 78% of every CN five's maps. 39 of the 60 CN players of 2025 read as
+  having no record; a team that kept its five read continuity 0. Maps now count toward a record whatever numbers they carry, and where there
+  is no damage figure the individual number is read off combat score above team-mates (correlation with the damage number 0.96 where both exist).</li>
+ <li><b>The Challengers stats were cut off.</b> The scraper read only page 1 (110 rows, best rating first) of each event's stats table, so in
+  61 of 263 events everyone below about a 1.0 rating was missing: some players had no line at all, the rest were compared with only their
+  team's best. All four years were re-scraped (18,936 rows became 31,379).</li>
+ <li><b>A late call-up became a full member.</b> A player with three VCT maps after a season in Challengers was valued on those three maps.
+  A short VCT record is now blended with his Challengers line (n / (n + 10)), and five maps are needed to count as a record at all.</li>
+ <li><b>Zero was not the average team.</b> Each season started from the level the last one closed on and the level drifted (the 2027 board
+  averaged −2.5). Every season's board now averages 0 on its preseason day (2024: -0.00, 2025: -0.00, 2026: +0.00, 2027: -0.00),
+  by one constant per season; no gap between teams moves.</li>
+ <li><b>Cross-region credit.</b> A player moving between regions carried the full gap between the two regions' levels. That was a stated
+  assumption, to stand unless the data disagreed. It now does, a little and in every season, so the credit is 0.</li>
+ <li><b>Mid-season roster changes are followed.</b> When a team has played two matches in a row with a new five, its anchor moves by the value
+  of who came in minus who went out and its earlier results count by the share of that match's five still playing. 238 changes of five in
+  three seasons (only 593 of the 1,774 series have both sides on their opening five).</li>
+ <li>Smaller: one player id under two URL spellings (three players) now reads as one player; a team's closing five is read off its last league
+  match, not a side event played with a trial line-up; an open slot on a qualifier team is valued as a T2 player.</li>
+</ul>
+<p>Each line is the final settings with one of these undone, against the final settings (positive = undoing it is worse). The last column is
+ the change in squared error against first-half strength.</p>
+<div class="scroll"><table><tr><th>Undone</th><th>All series, millinats [90% range]</th><th>2024 / 2025 / 2026</th><th>Kickoff and first Masters</th><th>Squared error vs first half</th></tr>
+<tr><td>Maps without VLR numbers dropped from player records again (Chinese events, Masters Shanghai 2024)</td><td class='mono dim'><b>+0.6</b> [-0.4, +1.7]</td><td class=mono>+1.5 / +1.7 / -1.0</td><td class='mono dim'><b>-1.2</b> [-4.6, +2.4]</td><td class=mono>-0.01 [-0.29, +0.28]</td></tr><tr><td>Short VCT record not blended with the Challengers line</td><td class='mono dim'><b>+0.2</b> [-0.1, +0.5]</td><td class=mono>+0.3 / -0.0 / +0.3</td><td class='mono dim'><b>+0.9</b> [-0.2, +2.2]</td><td class=mono>+0.01 [-0.08, +0.10]</td></tr><tr><td>Cross-region credit back to full</td><td class='mono bad'><b>+0.4</b> [+0.1, +0.6]</td><td class=mono>+0.2 / +0.1 / +0.7</td><td class='mono bad'><b>+0.8</b> [+0.0, +1.8]</td><td class=mono>+0.06 [+0.00, +0.14]</td></tr><tr><td>No-record threshold back to 3 maps</td><td class='mono bad'><b>+0.2</b> [+0.1, +0.4]</td><td class=mono>+0.6 / +0.2 / -0.0</td><td class='mono bad'><b>+0.6</b> [+0.3, +1.0]</td><td class=mono>+0.07 [+0.01, +0.14]</td></tr><tr><td>Line-up following off</td><td class='mono dim'><b>+1.1</b> [-0.1, +2.2]</td><td class=mono>+1.9 / +0.5 / +1.0</td><td class='mono dim'><b>-0.6</b> [-2.1, +0.8]</td><td class=mono>-0.09 [-0.20, +0.02]</td></tr><tr><td>Zero not centred on the board</td><td class='mono dim'><b>-0.0</b> [-0.0, +0.0]</td><td class=mono>-0.0 / -0.0 / -0.0</td><td class='mono good'><b>-0.0</b> [-0.0, -0.0]</td><td class=mono>+0.00 [-0.00, +0.00]</td></tr><tr><td><b>All six undone</b></td><td class='mono bad'><b>+2.1</b> [+0.5, +3.7]</td><td class=mono>+4.4 / +1.4 / +1.2</td><td class='mono dim'><b>+0.4</b> [-3.0, +4.0]</td><td class=mono>+0.09 [-0.23, +0.40]</td></tr></table></div>
+<p><b>Found by the audit, tested, and not adopted.</b> Each line is the final settings with the thing switched ON (negative = it would help).</p>
+<div class="scroll"><table><tr><th>Switched on</th><th>All series, millinats [90% range]</th><th>2024 / 2025 / 2026</th><th>Kickoff and first Masters</th><th>Squared error vs first half</th></tr>
+<tr><td>The 293 newly found offseason matches counted as results</td><td class='mono dim'><b>+0.6</b> [-0.2, +1.5]</td><td class=mono>+3.7 / -0.5 / -0.5</td><td class='mono bad'><b>+3.0</b> [+0.7, +5.6]</td><td class=mono>+0.04 [-0.14, +0.22]</td></tr><tr><td>A five that changed name carries its old results (Giants to GIANTX, SLT to VARREL, ...)</td><td class='mono bad'><b>+0.7</b> [+0.3, +1.2]</td><td class=mono>+1.6 / +0.2 / +0.6</td><td class='mono bad'><b>+1.5</b> [+0.1, +3.0]</td><td class=mono>+0.01 [-0.08, +0.12]</td></tr><tr><td>Opening five = the five in the Kickoff opener</td><td class='mono good'><b>-0.7</b> [-1.4, -0.2]</td><td class=mono>+0.0 / -1.7 / -0.3</td><td class='mono dim'><b>-1.3</b> [-3.4, +0.7]</td><td class=mono>+0.05 [-0.06, +0.19]</td></tr><tr><td>Chinese second-tier lines valued from combat score</td><td class='mono dim'><b>+0.2</b> [-0.3, +0.8]</td><td class=mono>-0.7 / +1.6 / -0.5</td><td class='mono dim'><b>+0.5</b> [-1.2, +2.2]</td><td class=mono>+0.27 [-0.02, +0.72]</td></tr><tr><td>Star-loss charge scaled by the share of the five that stayed</td><td class='mono dim'><b>-0.1</b> [-0.7, +0.6]</td><td class=mono>+0.9 / -0.6 / -0.3</td><td class='mono dim'><b>-1.6</b> [-3.8, +0.5]</td><td class=mono>-0.09 [-0.34, +0.16]</td></tr><tr><td>Individual weight 12</td><td class='mono good'><b>-0.6</b> [-1.1, -0.0]</td><td class=mono>-1.0 / -0.7 / -0.2</td><td class='mono dim'><b>-1.4</b> [-3.1, +0.3]</td><td class=mono>+0.24 [+0.09, +0.40]</td></tr><tr><td>Line-up change: anchor reset at full strength (first version)</td><td class='mono bad'><b>+1.7</b> [+0.1, +3.3]</td><td class=mono>-1.7 / +5.0 / +1.1</td><td class='mono dim'><b>+1.2</b> [-0.5, +3.0]</td><td class=mono>+0.01 [-0.14, +0.16]</td></tr></table></div>
+<div class="verdict"><b>Reading.</b> Counting the Chinese records is a correction, not a gain: it is neutral on log-loss. The measurable gains are
+ small and come from the short-record blend, the cross-region credit and line-up following. The 293 offseason matches the audit found missing
+ (Ascension runs, qualifier rounds against unrated sides, Red Bull play-ins) make predictions <i>worse</i> when counted as results, almost
+ entirely through upset losses by strong new fives to unrated sides (Gen.G to True Rippers in December 2023, Heretics to UCAM), so they
+ stay on disk and out of the solve. A five that changed name (Giants to GIANTX, SLT Seongnam to VARREL) does not carry its old results:
+ both opened higher on them and then lost their first six and eight series. Reading the opening five off the Kickoff opener scores better,
+ but only by knowing a stand-in in advance (Leviatan 2026: Neon had played their four November matches and missed two Kickoff matches;
+ the live model would have listed him), so the regular five stays.</div>
+<p><b>Is the rating too slow after a hot run?</b> No. Adding a term for how far each side has moved since preseason gives a weight of about zero
+ on it (measured on the previous build: −0.03 [−0.14, +0.07] overall, −0.07 [−0.23, +0.07] where a side has risen three points or more).
+ After the six Masters of 2024-26 the winners went 29-19 in their next eight series (runners-up 33-15); the chain priced
+ the winners' matches at 0.585 against v6's 0.592.</p>
+<div class="scroll"><table><tr><th>Masters</th><th>Winner</th><th>Next eight series</th><th>Log-loss, chain</th><th>v6</th></tr><tr><td>Masters Madrid 2024</td><td>SEN</td><td class=mono>5-3</td><td class=mono>0.622</td><td class=mono>0.644</td></tr><tr><td>Masters Shanghai 2024</td><td>GEN</td><td class=mono>7-1</td><td class=mono>0.489</td><td class=mono>0.473</td></tr><tr><td>Masters Bangkok 2025</td><td>T1</td><td class=mono>3-5</td><td class=mono>0.682</td><td class=mono>0.683</td></tr><tr><td>Masters Toronto 2025</td><td>PRX</td><td class=mono>6-2</td><td class=mono>0.415</td><td class=mono>0.421</td></tr><tr><td>Masters London 2026</td><td>LEV</td><td class=mono>5-3</td><td class=mono>0.499</td><td class=mono>0.507</td></tr><tr><td>Masters Santiago 2026</td><td>NS</td><td class=mono>3-5</td><td class=mono>0.805</td><td class=mono>0.822</td></tr></table></div>
+</section>
+
+<section>
+<h2><span class="n">3c</span>The China Evolution Series is out of the ratings (30 December, night)</h2>
+<p>The six acts of 2025 and 2026 (61 series) no longer feed any rating: their entries left the event registry and the files stay on
+ disk. Teams send trial and second line-ups to them. The audit found 13 series booked to a first team that had fielded its second five, the
+ third act of 2026 was never in the data, and while the acts were rated the favourite was stated at 62% and won
+ 51% of the time. Both lines below are the final data with one change, against the final data; positive means the
+ change makes predictions on every other series worse.</p>
+<div class="scroll"><table><tr><th>Change</th><th>All series, millinats [90% range]</th><th>2024 / 2025 / 2026</th><th>Series with a China team</th><th>Kickoff and first Masters</th><th>Squared error vs first half</th></tr>
+<tr><td>The 2025 and 2026 acts counted as results again (61 series)</td><td class='mono dim'><b>+0.7</b> [-0.2, +1.6]</td><td class=mono>+0.0 / +1.8 / +0.1</td><td class='mono bad'><b>+3.0</b> [+0.4, +5.9]</td><td class='mono dim'><b>+0.6</b> [-1.6, +2.6]</td><td class=mono>+0.12 [-0.01, +0.27]</td></tr><tr><td>The 2023 acts taken out as well</td><td class='mono bad'><b>+1.5</b> [+0.1, +3.3]</td><td class=mono>+5.5 / +0.0 / +0.1</td><td class='mono dim'><b>+4.9</b> [-0.5, +10.4]</td><td class='mono dim'><b>+2.8</b> [-1.4, +8.0]</td><td class=mono>+0.45 [+0.04, +0.97]</td></tr></table></div>
+<div class="verdict"><b>Reading.</b> Putting the 2025 and 2026 acts back costs +0.7 millinats over all series
+ [-0.2, +1.6] and +3.0 [+0.4, +5.9] on series with a Chinese team; plain v6
+ loses +0.9 the same way. The 2023 acts are a different thing and stay: China had no league that year, the acts were its teams'
+ main competition, and they are most of what the model knows about those teams going into 2024. Taking them out as well costs
+ +1.5 [+0.1, +3.3] overall and +6.0 [-0.3, +13.6]
+ between Chinese teams, and moves no 2027 rating by more than 0.04. Largest 2027 moves from removing the 2025 and 2026 acts:
+ TYL -0.87, NOVA -0.67, WBG +0.35, TE +0.28, XLG +0.23, DRG +0.22.</div>
+</section>
+
+<section>
+<h2><span class="n">3d</span>Two leads from the 2024 board: Evil Geniuses and Sentinels (30 December)</h2>
+<p><b>Evil Geniuses</b> opened 2024 9th at +3.19 having kept one player of the five that won Champions. The player-built anchor saw the
+ rebuild (+0.66). What lifted them was last season's results: a carried result counts by the share of that match's five
+ still playing on each side, and the solver takes the geometric mean of the two sides, so a team that kept one of five kept 45% of the
+ weight of its old results, not 20%.</p>
+<p><b>Adopted: the one-stayer discount, relaxing.</b> A five that kept at most one player now starts the season with a fifth of the weight
+ on its old results, and the discount relaxes as the team plays: half-way back to the ordinary weight after 8 maps. Evil Geniuses 2024 now
+ open 12th at +2.19. A discount that never relaxed made Stage 1 worse in all three seasons; relaxing it was
+ the owner's suggestion and removes that. Each line is the final settings with one thing changed (positive = the change is worse).</p>
+<div class="scroll"><table><tr><th>Changed</th><th>All series, millinats [90% range]</th><th>2024 / 2025 / 2026</th><th>Kickoff and first Masters</th><th>Squared error vs first half</th></tr>
+<tr><td>One-stayer discount off (a five that kept one player keeps 45% of its old results all season)</td><td class='mono bad'><b>+0.2</b> [+0.1, +0.4]</td><td class=mono>+0.6 / -0.1 / +0.2</td><td class='mono bad'><b>+1.1</b> [+0.4, +1.9]</td><td class=mono>+0.01 [-0.08, +0.10]</td></tr><tr><td>Discount on but never relaxing</td><td class='mono dim'><b>+0.0</b> [-0.2, +0.2]</td><td class=mono>-0.1 / +0.3 / -0.1</td><td class='mono good'><b>-0.6</b> [-1.3, -0.0]</td><td class=mono>+0.01 [-0.00, +0.02]</td></tr><tr><td>Relaxing twice as fast (half-way back after 4 maps)</td><td class='mono dim'><b>+0.0</b> [-0.0, +0.1]</td><td class=mono>+0.1 / -0.0 / +0.0</td><td class='mono bad'><b>+0.4</b> [+0.1, +0.6]</td><td class=mono>-0.00 [-0.00, +0.00]</td></tr><tr><td>Relaxing half as fast (16 maps)</td><td class='mono dim'><b>-0.0</b> [-0.1, +0.0]</td><td class=mono>-0.1 / +0.1 / -0.0</td><td class='mono good'><b>-0.3</b> [-0.6, -0.1]</td><td class=mono>+0.00 [+0.00, +0.00]</td></tr><tr><td>Stronger discount (exponent 4: about 4% of old results on day 0)</td><td class='mono good'><b>-0.2</b> [-0.4, -0.0]</td><td class=mono>-0.5 / +0.1 / -0.2</td><td class='mono good'><b>-1.1</b> [-1.9, -0.3]</td><td class=mono>+0.01 [-0.06, +0.08]</td></tr></table></div>
+<p>The discount switched off, by part of the season (positive = worse without it):</p>
+<div class="scroll"><table><tr><th>Series</th><th>n</th><th>Final</th><th>Discount off</th><th>Difference, millinats [90% range]</th><th>2024 / 2025 / 2026</th></tr><tr><td>Kickoff</td><td>284</td><td class=mono>0.6237</td><td class=mono>0.6250</td><td class='mono bad'><b>+1.3</b> [+0.5, +2.2]</td><td class=mono>+3.4 / -0.4 / +1.2</td></tr><tr><td>First Masters</td><td>56</td><td class=mono>0.6229</td><td class=mono>0.6229</td><td class='mono dim'><b>+0.1</b> [-0.6, +0.6]</td><td class=mono>-0.4 / -0.1 / +0.4</td></tr><tr><td>Stage 1</td><td>494</td><td class=mono>0.6147</td><td class=mono>0.6148</td><td class='mono dim'><b>+0.0</b> [-0.2, +0.2]</td><td class=mono>+0.3 / -0.1 / -0.1</td></tr><tr><td>Second Masters</td><td>72</td><td class=mono>0.6507</td><td class=mono>0.6506</td><td class='mono dim'><b>-0.0</b> [-0.2, +0.1]</td><td class=mono>-0.3 / +0.1 / +0.2</td></tr><tr><td>Stage 2</td><td>502</td><td class=mono>0.6271</td><td class=mono>0.6271</td><td class='mono dim'><b>+0.0</b> [-0.0, +0.1]</td><td class=mono>-0.0 / +0.0 / +0.0</td></tr><tr><td>Champions</td><td>102</td><td class=mono>0.6342</td><td class=mono>0.6343</td><td class='mono bad'><b>+0.1</b> [+0.0, +0.2]</td><td class=mono>+0.3 / -0.0 / +0.1</td></tr></table></div>
+<p>The discount on but never relaxing, by part of the season (positive = worse than the relaxing version):</p>
+<div class="scroll"><table><tr><th>Series</th><th>n</th><th>Final</th><th>Never relaxing</th><th>Difference, millinats [90% range]</th><th>2024 / 2025 / 2026</th></tr><tr><td>Kickoff</td><td>284</td><td class=mono>0.6237</td><td class=mono>0.6230</td><td class='mono good'><b>-0.6</b> [-1.2, -0.1]</td><td class=mono>-2.6 / +0.3 / -0.1</td></tr><tr><td>First Masters</td><td>56</td><td class=mono>0.6229</td><td class=mono>0.6223</td><td class='mono dim'><b>-0.6</b> [-2.8, +1.3]</td><td class=mono>-3.2 / -0.0 / +0.7</td></tr><tr><td>Stage 1</td><td>494</td><td class=mono>0.6147</td><td class=mono>0.6156</td><td class='mono bad'><b>+0.9</b> [+0.5, +1.3]</td><td class=mono>+1.8 / +0.6 / +0.4</td></tr><tr><td>Second Masters</td><td>72</td><td class=mono>0.6507</td><td class=mono>0.6492</td><td class='mono good'><b>-1.5</b> [-2.5, -0.4]</td><td class=mono>-3.0 / +0.4 / -1.8</td></tr><tr><td>Stage 2</td><td>502</td><td class=mono>0.6271</td><td class=mono>0.6269</td><td class='mono dim'><b>-0.2</b> [-0.4, +0.1]</td><td class=mono>+0.0 / -0.3 / -0.2</td></tr><tr><td>Champions</td><td>102</td><td class=mono>0.6342</td><td class=mono>0.6341</td><td class='mono dim'><b>-0.1</b> [-0.4, +0.2]</td><td class=mono>-0.9 / +0.8 / -0.2</td></tr></table></div>
+<p><b>Sentinels</b> opened at +2.90 (9th) after going 8-0 in series at the Sentinels Invitational and
+ the AfreecaTV League (over Paper Rex twice, DRX and Team Liquid). Those 21 maps did count: +1.66, from
+ +1.23, the largest offseason move on that board. Within the Americas
+ they opened +1.00 and played the first half at +2.89. Nothing tested moves them up without making the
+ model worse. Each line is the final settings with the fix switched on (negative = it would help).</p>
+<div class="scroll"><table><tr><th>Switched on</th><th>All series, millinats [90% range]</th><th>2024 / 2025 / 2026</th><th>Kickoff and first Masters</th><th>Squared error vs first half</th></tr>
+<tr><td>Every changed five discounted in proportion to who left (now the square root)</td><td class='mono dim'><b>+0.5</b> [-0.0, +1.1]</td><td class=mono>-0.6 / +1.1 / +0.8</td><td class='mono dim'><b>-0.5</b> [-2.0, +0.9]</td><td class=mono>+0.07 [-0.04, +0.18]</td></tr><tr><td>The same, steeper still (exponent 3)</td><td class='mono bad'><b>+1.3</b> [+0.3, +2.3]</td><td class=mono>-0.6 / +2.3 / +1.6</td><td class='mono dim'><b>+0.1</b> [-2.4, +2.5]</td><td class=mono>+0.17 [-0.01, +0.36]</td></tr><tr><td>Offseason results at one and a half times the weight</td><td class='mono dim'><b>+0.3</b> [-0.1, +0.7]</td><td class=mono>-0.0 / +0.1 / +0.6</td><td class='mono dim'><b>+0.8</b> [-0.7, +2.4]</td><td class=mono>+0.06 [-0.06, +0.19]</td></tr><tr><td>Offseason results at double weight</td><td class='mono dim'><b>+0.6</b> [-0.1, +1.4]</td><td class=mono>+0.1 / +0.4 / +1.2</td><td class='mono dim'><b>+1.9</b> [-0.9, +4.9]</td><td class=mono>+0.17 [-0.06, +0.40]</td></tr></table></div>
+<div class="verdict"><b>Reading.</b> The relaxing one-stayer discount is worth +0.2 millinats over all series
+ [+0.1, +0.4] and +1.3 at Kickoff [+0.5, +2.2], with Stage 1
+ unchanged (+0.0 [-0.2, +0.2]; never relaxing costs +0.9 there). It is a small gain and
+ most of it is 2024: over Kickoff and the first Masters it is +1.1 [+0.4, +1.9] and
+ +0.8 [+0.2, +1.4] without Gen.G and Evil Geniuses 2024. Weighting offseason
+ results more is worse in 2025 and 2026: for every Sentinels 2024 there is a FURIA 2024 (21 offseason maps,
+ +1.25, then -7.10 in the first half against an opening -2.79). Measured the same day on the
+ build before the discount, and not adopted: each side of a carried game entered on its own against the opponent's closing rating (log-loss
+ within 0.2, squared error against first-half strength worse by 0.26 to 0.29 [0.01, 0.57]); offseason results doubled only between two board
+ teams (+0.64 [0.0, +1.3]); offseason maps fading the anchor like season maps (+0.34 [−0.1, +0.8]); a Champions map (counted double) or a
+ playoff map (counted 1.6 times) losing that extra weight once it is last season's result (+0.1 to +0.2, and 2024 itself is worse without
+ the Champions weight); offseason playoff and final maps given the playoff weight, which they do not have (+0.24 [−0.1, +0.5]).</div>
+</section>
+
+<section>
+<h2><span class="n">3f</span>Two seasons behind a player's individual number (30 December)</h2>
+<p>NRG closed 2026 at +5.42 and opened 2027 14th: keiko and brawk (VLR rating 1.11 and 1.09, 15th and 30th of 253 players) left for
+ Sentinels, and zekken and eeiu arrived on ordinary 2026 numbers (1.03 each, 74th and 82nd). A player's individual number was read off
+ last season alone. It now also counts the season before at half weight, and that older season's share of a team's anchor fades on its own
+ clock, halving every 8 maps the team plays. NRG 2027 open 11th at +2.44
+ (last season only: 14th, +1.94). Each line is the final settings with one thing
+ changed (positive = the change is worse).</p>
+<div class="scroll"><table><tr><th>Changed</th><th>All series, millinats [90% range]</th><th>2024 / 2025 / 2026</th><th>Kickoff and first Masters</th><th>Squared error vs first half</th></tr>
+<tr><td>Last season only (the older season not counted)</td><td class='mono bad'><b>+0.2</b> [+0.0, +0.5]</td><td class=mono>+0.0 / +0.1 / +0.5</td><td class='mono dim'><b>+1.2</b> [-0.1, +2.4]</td><td class=mono>-0.08 [-0.19, +0.03]</td></tr><tr><td>Older season counted but never fading</td><td class='mono dim'><b>+0.2</b> [-0.0, +0.4]</td><td class=mono>+0.0 / +0.1 / +0.5</td><td class='mono dim'><b>-0.3</b> [-0.7, +0.2]</td><td class=mono>+0.00 [-0.01, +0.01]</td></tr><tr><td>Older season at full weight (now half)</td><td class='mono dim'><b>-0.1</b> [-0.2, +0.0]</td><td class=mono>+0.0 / -0.0 / -0.3</td><td class='mono good'><b>-0.6</b> [-1.2, -0.0]</td><td class=mono>+0.08 [+0.02, +0.14]</td></tr><tr><td>Fading twice as fast (4 maps)</td><td class='mono dim'><b>+0.0</b> [-0.0, +0.1]</td><td class=mono>+0.0 / +0.0 / +0.1</td><td class='mono dim'><b>+0.1</b> [-0.1, +0.4]</td><td class=mono>+0.00 [-0.00, +0.00]</td></tr><tr><td>Fading half as fast (16 maps)</td><td class='mono dim'><b>+0.0</b> [-0.1, +0.1]</td><td class=mono>+0.0 / -0.0 / +0.0</td><td class='mono dim'><b>-0.1</b> [-0.3, +0.1]</td><td class=mono>-0.00 [-0.00, +0.00]</td></tr></table></div>
+<p>Last season only, by part of the season (positive = worse without the older season):</p>
+<div class="scroll"><table><tr><th>Series</th><th>n</th><th>Final</th><th>Last season only</th><th>Difference, millinats [90% range]</th><th>2024 / 2025 / 2026</th></tr><tr><td>Kickoff</td><td>284</td><td class=mono>0.6237</td><td class=mono>0.6250</td><td class='mono dim'><b>+1.3</b> [-0.2, +2.7]</td><td class=mono>+0.0 / +0.6 / +2.6</td></tr><tr><td>First Masters</td><td>56</td><td class=mono>0.6229</td><td class=mono>0.6233</td><td class='mono bad'><b>+0.4</b> [+0.1, +0.9]</td><td class=mono>+0.0 / +0.4 / +0.8</td></tr><tr><td>Stage 1</td><td>494</td><td class=mono>0.6147</td><td class=mono>0.6149</td><td class='mono dim'><b>+0.2</b> [-0.1, +0.5]</td><td class=mono>+0.0 / +0.2 / +0.3</td></tr><tr><td>Second Masters</td><td>72</td><td class=mono>0.6507</td><td class=mono>0.6507</td><td class='mono dim'><b>-0.0</b> [-0.1, +0.1]</td><td class=mono>+0.0 / -0.0 / -0.0</td></tr><tr><td>Stage 2</td><td>502</td><td class=mono>0.6271</td><td class=mono>0.6270</td><td class='mono dim'><b>-0.0</b> [-0.1, +0.1]</td><td class=mono>+0.0 / +0.1 / -0.2</td></tr><tr><td>Champions</td><td>102</td><td class=mono>0.6342</td><td class=mono>0.6341</td><td class='mono good'><b>-0.1</b> [-0.1, -0.1]</td><td class=mono>+0.0 / -0.2 / -0.1</td></tr><tr><td>Side events (EWC, its qualifiers, invitationals, offseason)</td><td>264</td><td class=mono>0.6674</td><td class=mono>0.6672</td><td class='mono good'><b>-0.1</b> [-0.3, -0.0]</td><td class=mono>+0.0 / -0.2 / -0.1</td></tr></table></div>
+<p>Older season counted but never fading (positive = worse than the fading version):</p>
+<div class="scroll"><table><tr><th>Series</th><th>n</th><th>Final</th><th>Never fading</th><th>Difference, millinats [90% range]</th><th>2024 / 2025 / 2026</th></tr><tr><td>Kickoff</td><td>284</td><td class=mono>0.6237</td><td class=mono>0.6233</td><td class='mono dim'><b>-0.4</b> [-0.9, +0.1]</td><td class=mono>+0.0 / -0.4 / -0.6</td></tr><tr><td>First Masters</td><td>56</td><td class=mono>0.6229</td><td class=mono>0.6232</td><td class='mono dim'><b>+0.3</b> [-0.7, +1.4]</td><td class=mono>+0.0 / +1.4 / -0.2</td></tr><tr><td>Stage 1</td><td>494</td><td class=mono>0.6147</td><td class=mono>0.6148</td><td class='mono dim'><b>+0.1</b> [-0.5, +0.6]</td><td class=mono>+0.0 / +0.6 / -0.3</td></tr><tr><td>Second Masters</td><td>72</td><td class=mono>0.6507</td><td class=mono>0.6508</td><td class='mono dim'><b>+0.2</b> [-0.2, +0.6]</td><td class=mono>+0.0 / -0.1 / +0.6</td></tr><tr><td>Stage 2</td><td>502</td><td class=mono>0.6271</td><td class=mono>0.6275</td><td class='mono bad'><b>+0.5</b> [+0.0, +0.9]</td><td class=mono>+0.0 / -0.3 / +1.4</td></tr><tr><td>Champions</td><td>102</td><td class=mono>0.6342</td><td class=mono>0.6342</td><td class='mono dim'><b>-0.0</b> [-0.3, +0.2]</td><td class=mono>+0.0 / +0.3 / -0.4</td></tr><tr><td>Side events (EWC, its qualifiers, invitationals, offseason)</td><td>264</td><td class=mono>0.6674</td><td class=mono>0.6680</td><td class='mono dim'><b>+0.6</b> [-0.0, +1.3]</td><td class=mono>+0.0 / -0.1 / +1.7</td></tr></table></div>
+<div class="verdict"><b>Reading.</b> On at the owner's call. It is worth +0.2 millinats over all series
+ [+0.0, +0.5] and +1.3 at Kickoff [-0.2, +2.7]. Without the fade
+ it was a wash: the Kickoff gain was paid back in Stage 2 and in side events. Two caveats: 2024 cannot test it (there is no older season
+ on disk), so the gain is essentially 2026; and with the older season in, opening ratings sit slightly further from first-half strength
+ (squared error without it: -0.08 [-0.19, +0.03]). Largest 2027 moves:
+ 2G -0.59, NRG +0.50, VL -0.41, EDG +0.41, KC +0.41, G2 +0.41.</div>
+<p><b>How the individual number is averaged</b> (tested the same day on the build before this change was the default; millinats, 90% ranges).
+ It is the plain average of damage per round above the player's own five over every map of the window.</p>
+<ul>
+ <li><b>Whole season or recent form?</b> Whole season. A map counting 0.5 to the power of its age over 60, 120 or 240 days: +1.22 [+0.5, +2.0],
+  +0.47 [+0.1, +0.8], +0.20 [0.0, +0.4]. Only the player's last event: +1.79 [+0.4, +3.2] (first Masters +9.6); last two events: +0.72.</li>
+ <li><b>International or domestic?</b> No real difference. Masters and Champions maps at double or four times the weight: −0.07 [−0.2, +0.1],
+  −0.11 [−0.4, +0.2]; at half weight or left out: +0.06, +0.14.</li>
+ <li><b>A player who has not played for a while.</b> With no record last season he is valued as a no-record player (his Challengers line if he
+  has one, else the flat value). 23 of the 185 no-record players on the 2025 to 2027 boards had five or more rated maps from earlier seasons.
+  Giving them the older individual number as well: −0.10 [−0.3, +0.1]. The right direction, not established; left as a switch, off.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">3e</span>Systematic search after BBL and Nongshim 2026 (30 December)</h2>
+<p>BBL fielded a whole five promoted from one second-tier team, opened 2026 34th (−2.20), won Kickoff 4-0 (the largest climb of any team,
+ +2.5) and still sat 8th in EMEA at +0.28; they then went 1-2 at Santiago and 2-4 in Stage 1. Nongshim opened 14th, won Santiago and were
+ 2nd (+5.70 to G2's +5.97); they then went 2-4 in Stage 1. The question was whether the model follows results too slowly, in general or for
+ rosters it knows little about. Measured on all 1,774 series (millinats against the final settings, 90% ranges):</p>
+<ul>
+ <li><b>How wrong the opening rating is depends on the roster.</b> Against first-half strength it misses by 2.0 points (rmse) for fives with
+  at most three no-record players and by 3.0 for fives with four or five; whole fives promoted together opened 2.2 too low on average (7 cases,
+  from 3.5 too high to 6.4 too low).</li>
+ <li><b>Holding those anchors more loosely does not help.</b> An anchor worth 12, 6 or 3 maps per no-record player instead of 24: +0.13,
+  +0.56, +1.08 (Kickoff +0.9, +2.5, +4.6). The same per player new to the team: +0.11 to +0.79. A hot start from an unknown roster is as
+  often noise as signal.</li>
+ <li><b>Recent form is not under-weighted.</b> A term for the last five series carries a negative weight, −0.24 rating points per series of
+  surprise [−0.43, −0.06]: the ratings are, if anything, slightly quick.</li>
+ <li><b>Internationals.</b> Within a Masters or Champions a team that has beaten expectations keeps doing so (in-sample +1.55 [+0.34, +2.65]),
+  but fitted only on earlier internationals the term is worth −5.8 [−16.2, +5.4] on 182 series and all of that is 2024 (−23 / +6 / −1).
+  Weighting Masters maps 1.5 or 2 times: +0.29, +0.74, with Stage 1 worse by 1.7 and 3.3 because winners regress. Cross-region offsets
+  refitted every match day: no change; weighted toward recent internationals: 3 to 17 worse.</li>
+ <li><b>Best-of-fives that are not grand finals</b> (mostly lower finals): the favourite is stated at 65% and wins 56% (66 series, in-sample
+  scale 0.54 [0.18, 0.84]). Fitted on earlier ones the correction is worth −2.7 [−21, +15]. Flagged, not built.</li>
+ <li><b>The rating core, one step either way</b> (both decay half-lives, the margin power, both ridge terms, the Champions and playoff
+  multipliers; 14 runs): nothing is better with the preseason layer in place. Shorter decay (+1.2), linear margins (+2.8) and no playoff
+  multiplier (+1.1) are worse.</li>
+ <li><b>Calibration by stated chance</b> is within 2 points in every bucket except 60-65% (stated 62.5%, won 59.0%) and 70-75% (72.5%, 76.2%).</li>
+</ul>
+<div class="verdict"><b>Reading.</b> No change came out of this round. The two cases are what an uncertain opening rating looks like from
+ the inside: the model was low on both teams on the day, and closer than v6 on what they did next (BBL's next nine series: chain 0.568,
+ v6 0.673; Nongshim's Stage 1: 0.776 against 0.811).</div>
+</section>
+
+<section>
+<h2><span class="n">4</span>Season chain against v6, by part of the season</h2>
+<div class="scroll"><table><tr><th>Series</th><th>n</th><th>v6 now</th><th>Season chain</th><th>Difference, millinats [90% range]</th><th>2024 / 2025 / 2026</th></tr><tr><td><b>All series 2024-2026</b></td><td>1,774</td><td class=mono>0.6444</td><td class=mono>0.6303</td><td class='mono good'><b>-14.1</b> [-18.7, -9.6]</td><td class=mono>-20.4 / -12.9 / -10.6</td></tr><tr><td>Kickoff</td><td>284</td><td class=mono>0.6669</td><td class=mono>0.6237</td><td class='mono good'><b>-43.3</b> [-61.1, -24.7]</td><td class=mono>-54.2 / -61.2 / -23.2</td></tr><tr><td>First Masters</td><td>56</td><td class=mono>0.6480</td><td class=mono>0.6229</td><td class='mono good'><b>-25.1</b> [-42.6, -7.1]</td><td class=mono>-61.3 / -17.6 / -6.0</td></tr><tr><td>Stage 1</td><td>494</td><td class=mono>0.6242</td><td class=mono>0.6147</td><td class='mono good'><b>-9.4</b> [-16.9, -1.4]</td><td class=mono>-14.5 / -1.9 / -12.2</td></tr><tr><td>Second Masters</td><td>72</td><td class=mono>0.6580</td><td class=mono>0.6507</td><td class='mono dim'><b>-7.3</b> [-22.9, +8.5]</td><td class=mono>+11.0 / -0.9 / -32.1</td></tr><tr><td>Stage 2</td><td>502</td><td class=mono>0.6362</td><td class=mono>0.6271</td><td class='mono good'><b>-9.1</b> [-14.4, -4.2]</td><td class=mono>-25.1 / -1.1 / -5.4</td></tr><tr><td>Champions</td><td>102</td><td class=mono>0.6349</td><td class=mono>0.6342</td><td class='mono dim'><b>-0.6</b> [-8.8, +7.2]</td><td class=mono>+9.9 / -11.5 / -0.3</td></tr><tr><td>Other events (EWC, qualifiers, China side events, offseason)</td><td>264</td><td class=mono>0.6727</td><td class=mono>0.6674</td><td class='mono dim'><b>-5.3</b> [-14.0, +3.0]</td><td class=mono>+4.9 / -11.7 / -2.3</td></tr></table></div>
+<div class="scroll"><table><tr><th>Series</th><th>n</th><th>v6 now</th><th>Season chain</th><th>Difference, millinats [90% range]</th><th>2024 / 2025 / 2026</th></tr><tr><td>Same-region series</td><td>1,479</td><td class=mono>0.6446</td><td class=mono>0.6283</td><td class='mono good'><b>-16.3</b> [-21.3, -11.3]</td><td class=mono>-24.6 / -15.7 / -11.1</td></tr><tr><td>Cross-region series</td><td>295</td><td class=mono>0.6433</td><td class=mono>0.6405</td><td class='mono dim'><b>-2.8</b> [-9.8, +3.6]</td><td class=mono>+0.9 / -1.8 / -7.3</td></tr><tr><td>Series with a China team</td><td>517</td><td class=mono>0.6321</td><td class=mono>0.6180</td><td class='mono good'><b>-14.1</b> [-20.2, -8.3]</td><td class=mono>-20.8 / -11.0 / -11.7</td></tr><tr><td>Playoffs and grand finals</td><td>737</td><td class=mono>0.6780</td><td class=mono>0.6601</td><td class='mono good'><b>-17.9</b> [-25.1, -11.4]</td><td class=mono>-26.1 / -24.4 / -8.9</td></tr></table></div>
+<p class="note">Champions is the one part that does not improve. The 2024 figure is driven by EDward Gaming's title run: the chain had
+ China's teams lower against the field at that point than v6 did. 2025 and 2026 show no consistent direction.</p>
+</section>
+
+<section>
+<h2><span class="n">5</span>The scale mismatch between the anchor and in-season ratings</h2>
+<p>The player values behind the preseason rating are fitted to what teams go on to do, so the anchor was on a true-strength scale: the slope
+ of first-half strength on the day-0 rating was 1.02. In-season BenPom ratings are spread about one and a half times wider than what follows
+ (slope of rest-of-season strength on the mid-season rating: 0.67 for the chain, 0.59 for v6), and the site's probability scale is fitted to
+ that wider spread. Mixing the two made every early-season probability too timid.</p>
+<p>The fix puts the anchor on the in-season scale: each team's player-built distance from its region's level is centred within the region and
+ multiplied by 1.75. With it the day-0 slope is 0.72, the same as in season.</p>
+<div class="scroll"><table><tr><th>Bucket</th><th>n</th><th>Favourite stated</th><th>Favourite won</th><th>Best-fitting scale [90% range]</th><th>Before the fix</th></tr>
+<tr><td>All series</td><td>1,774</td><td class=mono>64.4%</td><td class=mono>64.0%</td><td class='mono good'><b>0.99</b> [0.91, 1.06]</td><td class=mono>1.00</td></tr><tr><td>Kickoff</td><td>284</td><td class=mono>63.6%</td><td class=mono>65.1%</td><td class='mono good'><b>1.12</b> [0.93, 1.31]</td><td class=mono>1.48</td></tr><tr><td>First Masters</td><td>56</td><td class=mono>61.7%</td><td class=mono>57.1%</td><td class='mono good'><b>1.25</b> [0.82, 1.87]</td><td class=mono>1.27</td></tr><tr><td>Stage 1</td><td>494</td><td class=mono>65.0%</td><td class=mono>65.6%</td><td class='mono good'><b>1.08</b> [0.94, 1.24]</td><td class=mono>1.16</td></tr><tr><td>Stage 2</td><td>502</td><td class=mono>65.2%</td><td class=mono>65.9%</td><td class='mono good'><b>0.98</b> [0.83, 1.12]</td><td class=mono>0.92</td></tr><tr><td>Champions</td><td>102</td><td class=mono>64.2%</td><td class=mono>61.8%</td><td class='mono good'><b>1.02</b> [0.73, 1.41]</td><td class=mono>0.99</td></tr><tr><td>Both teams 0-3 maps into the season</td><td>163</td><td class=mono>64.3%</td><td class=mono>66.9%</td><td class='mono good'><b>1.17</b> [0.94, 1.41]</td><td class=mono>1.59</td></tr><tr><td>4-15 maps</td><td>399</td><td class=mono>65.6%</td><td class=mono>65.2%</td><td class='mono good'><b>1.08</b> [0.90, 1.25]</td><td class=mono>1.21</td></tr><tr><td>16-60 maps</td><td>1,032</td><td class=mono>64.3%</td><td class=mono>63.9%</td><td class='mono good'><b>0.95</b> [0.83, 1.07]</td><td class=mono>0.92</td></tr><tr><td>61+ maps</td><td>180</td><td class=mono>62.7%</td><td class=mono>60.0%</td><td class='mono good'><b>0.86</b> [0.56, 1.19]</td><td class=mono>0.83</td></tr></table></div>
+<p class="note">Best-fitting scale is the multiplier on the model's single probability scale that fits the bucket best; 1.00 means the single
+ scale is right there. Against the chain before the fix the final settings are worth -5.3 millinats [-7.2, -3.5]
+ (-6.5 / -5.3 / -4.5).</p>
+</section>
+
+<section>
+<h2><span class="n">6</span>Each setting, moved one step either way</h2>
+<p>Every line is the final settings with one thing changed, against the final settings. Positive means the change makes predictions worse.</p>
+<div class="scroll"><table><tr><th>Change</th><th>n</th><th>Final</th><th>Changed</th><th>Difference, millinats [90% range]</th><th>2024 / 2025 / 2026</th></tr><tr><td>Anchor spread 1.5</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6312</td><td class='mono bad'><b>+0.9</b> [+0.5, +1.3]</td><td class=mono>+0.7 / +1.3 / +0.6</td></tr><tr><td>Anchor spread 2.0</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6297</td><td class='mono good'><b>-0.6</b> [-1.0, -0.2]</td><td class=mono>-0.3 / -0.9 / -0.4</td></tr><tr><td>Individual weight 8</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6313</td><td class='mono bad'><b>+0.9</b> [+0.4, +1.5]</td><td class=mono>+1.4 / +1.1 / +0.4</td></tr><tr><td>Individual weight 12</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6298</td><td class='mono good'><b>-0.6</b> [-1.1, -0.0]</td><td class=mono>-1.0 / -0.7 / -0.2</td></tr><tr><td>Anchor half-life 12 maps</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6309</td><td class='mono dim'><b>+0.6</b> [-0.2, +1.3]</td><td class=mono>+0.8 / -0.5 / +1.5</td></tr><tr><td>Anchor half-life 24 maps</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6303</td><td class='mono dim'><b>+0.0</b> [-0.5, +0.6]</td><td class=mono>-0.2 / +1.0 / -0.7</td></tr><tr><td>Anchor worth 16 maps</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6312</td><td class='mono bad'><b>+0.8</b> [+0.2, +1.5]</td><td class=mono>+1.1 / +0.5 / +1.0</td></tr><tr><td>Anchor worth 36 maps</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6301</td><td class='mono dim'><b>-0.3</b> [-1.0, +0.4]</td><td class=mono>-0.5 / +0.4 / -0.7</td></tr><tr><td>Player distances not centred by region</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6304</td><td class='mono dim'><b>+0.1</b> [-0.7, +0.8]</td><td class=mono>+1.1 / -0.8 / +0.1</td></tr><tr><td>Region carry-over 1.0 (full)</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6308</td><td class='mono bad'><b>+0.5</b> [+0.1, +0.9]</td><td class=mono>+0.5 / +0.8 / +0.1</td></tr><tr><td>Region carry-over 0.0</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6302</td><td class='mono dim'><b>-0.1</b> [-0.4, +0.2]</td><td class=mono>-0.2 / -0.0 / -0.1</td></tr><tr><td>Star-loss charge off</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6309</td><td class='mono dim'><b>+0.6</b> [-0.4, +1.5]</td><td class=mono>+1.5 / +0.5 / -0.1</td></tr><tr><td>Who-left correction off</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6314</td><td class='mono bad'><b>+1.1</b> [+0.4, +1.8]</td><td class=mono>+1.5 / +1.5 / +0.5</td></tr><tr><td>VLR rating instead of damage for player values</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6338</td><td class='mono bad'><b>+3.5</b> [+2.0, +5.0]</td><td class=mono>+3.7 / +3.3 / +3.6</td></tr><tr><td>Offseason results at half weight</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6302</td><td class='mono dim'><b>-0.1</b> [-0.6, +0.4]</td><td class=mono>+0.2 / +0.1 / -0.5</td></tr><tr><td>Offseason results not counted (player numbers only)</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6304</td><td class='mono dim'><b>+0.1</b> [-1.1, +1.1]</td><td class=mono>+0.6 / +0.6 / -0.8</td></tr><tr><td>Unrated opponents' prior worth 3 maps</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6304</td><td class='mono dim'><b>+0.1</b> [-0.0, +0.2]</td><td class=mono>+0.0 / +0.2 / +0.1</td></tr><tr><td>Unrated opponents kept out of their region's average</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6305</td><td class='mono bad'><b>+0.2</b> [+0.1, +0.4]</td><td class=mono>+0.4 / +0.1 / +0.1</td></tr><tr><td>Cross-region credit 0.5</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6305</td><td class='mono bad'><b>+0.2</b> [+0.1, +0.3]</td><td class=mono>+0.1 / +0.0 / +0.3</td></tr><tr><td>Short-record blend over 20 maps</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6304</td><td class='mono dim'><b>+0.0</b> [-0.1, +0.2]</td><td class=mono>-0.1 / +0.0 / +0.1</td></tr><tr><td>Line-up change acted on after 3 matches</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6307</td><td class='mono dim'><b>+0.4</b> [-0.1, +1.0]</td><td class=mono>+0.4 / +0.7 / +0.2</td></tr><tr><td>Line-up swap stretched like the anchor (1.75)</td><td>1,774</td><td class=mono>0.6303</td><td class=mono>0.6307</td><td class='mono dim'><b>+0.3</b> [-0.1, +0.8]</td><td class=mono>+0.5 / +1.1 / -0.5</td></tr></table></div>
+<p class="note">Choosing the settings on earlier seasons and scoring the next: fitted on 2024 the pick improved 2025 by 4.2 millinats against
+ the chain before the fix; fitted on 2024-25 it improved 2026 by 5.0. Fading the anchor faster (half-life 6 maps) is worse in every season.</p>
+</section>
+
+<section>
+<h2><span class="n">7</span>Events where the ratings carry almost no information</h2>
+<p>This is true of v6 as well, and it is separate from the season chain. In some events the favourite's stated chance is close to
+ meaningless, because the five on the server is not the team the rating describes. The China Evolution Series was the clearest case and is
+ no longer rated (section 3c); its last line is kept here for the record.</p>
+<div class="scroll"><table><tr><th>Event class</th><th>n</th><th>Favourite stated</th><th>Favourite won</th><th>Best-fitting scale, chain</th><th>v6</th></tr>
+<tr><td>Main events (Kickoff, Stages, Masters, Champions)</td><td>1,510</td><td class=mono>64.6%</td><td class=mono>64.8%</td><td class='mono good'><b>1.04</b> [0.95, 1.13]</td><td class=mono>1.00</td></tr><tr><td>EWC main event</td><td>56</td><td class=mono>62.6%</td><td class=mono>58.9%</td><td class='mono good'><b>1.10</b> [0.67, 1.56]</td><td class=mono>1.11</td></tr><tr><td>EWC qualifiers</td><td>118</td><td class=mono>62.0%</td><td class=mono>60.2%</td><td class='mono good'><b>1.08</b> [0.77, 1.50]</td><td class=mono>0.92</td></tr><tr><td>Offseason events after Champions</td><td>83</td><td class=mono>66.4%</td><td class=mono>59.0%</td><td class='mono bad'><b>0.33</b> [0.20, 0.59]</td><td class=mono>0.35</td></tr><tr><td><span class=dim>China Evolution Series 2025 and 2026, while it was still rated (now removed)</span></td><td>61</td><td class=mono>61.7%</td><td class=mono>50.8%</td><td class='mono bad'><b>0.20</b> [0.20, 0.59]</td><td class=mono>0.20</td></tr></table></div>
+<div class="verdict"><b>Practical reading:</b> treat model prices for offseason events after Champions as near coin flips. Pricing them with
+ their own walk-forward multiplier changes log-loss on those 83 series by -31.5 millinats
+ [-60.2, -4.0] and on normal events by -0.2 [-1.0, +0.5]. This is not
+ built into the site's probabilities.</div>
+</section>
+
+<section>
+<h2><span class="n">8</span>Known weak spots</h2>
+<ul>
+ <li><b>Teams rebuilt in mid-season.</b> In 37 series one side fielded at most one of its opening five (KRÜ 2026, FURIA and Gentle
+  Mates in 2025 Stage 2). The two models price them alike (chain 0.579, v6 0.580, against 0.630 for the chain over all
+  series). This bucket looked like a coin flip while it held the China Evolution Series matches played by academy line-ups; those are out of
+  the data (section 3c).</li>
+ <li><b>Internationals.</b> Cross-region series as a whole are neither better nor worse than v6
+  (-2.8 [-9.8, +3.6]): the first Masters
+  improves and Champions does not.</li>
+ <li><b>In-sample.</b> The preseason model's constants were chosen on these seasons' openers. The size of the early-season gain is far larger
+  than anything tuning can produce, but the smaller settings (spread, half-life, individual weight) are within a millinat of their neighbours.</li>
+ <li><b>Not benchmarked against Kalshi.</b> The market data on disk covers May to August 2026, where the chain and v6 are close.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">9</span>Tested and not adopted</h2>
+<ul>
+ <li>Closing each season at its Champions final instead of 31 December: +0.6 [−0.3, +1.4].</li>
+ <li>Stronger or weaker anchor (12 to 48 maps) and half-lives from 6 to 60 maps: flat between 18 and 36 maps of half-life; 6 is worse.</li>
+ <li>Offseason results at half weight, or not counted at all: no measurable difference on log-loss (section 6); the direct test in
+  section 3 supports full weight.</li>
+ <li>Trusting the direct comparison more or less (5 to 40 maps instead of 10): flat.</li>
+ <li>Keeping unrated offseason opponents out of their region's average: no gain.</li>
+ <li>Line-up following in other forms (anchor reset at full strength, rescaled, blended; acting after one match; only on two or more new
+  players): each within a millinat of zero or worse than the version kept in section 3b.</li>
+ <li>Old-team share 0.6 to 1.0: flat.</li>
+ <li>Region carry-over anywhere from 0 to 0.5: indistinguishable; full carry-over is worse.</li>
+ <li>A separate probability scale for the early season: unnecessary once the anchor is on the in-season scale.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">10</span>The 2027 board under the chain</h2>
+<p>1. LEV +7.36, 2. 100T +7.35, 3. G2 +5.51, 4. PRX +5.12, 5. GEN +4.52, 6. VIT +4.47, 7. KC +4.04, 8. TL +3.83, 9. SEN +3.22, 10. FNC +3.01, 11. NRG +2.44, 12. T1 +2.12, 13. CR +1.93, 14. LOUD +1.84, 15. BBL +1.74, 16. VL +1.55</p>
+<p class="note">Zero is the average of the 48 teams on the board on 1 January. Differences between teams are what the model prices.</p>
+</section>
+</div></body></html>

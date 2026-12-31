@@ -1,20 +1,20 @@
 {
  "model_version": "benpom-v6-site-2026-12-30",
- "generated_utc": "2026-12-30 05:38:50",
- "beta": 0.127243,
+ "generated_utc": "2026-12-30 23:29:27",
+ "beta": 0.149735,
  "xregion_offsets": {
-  "Americas": 2.6611,
-  "EMEA": 2.394,
-  "Pacific": 2.6459,
+  "Americas": 2.0781,
+  "EMEA": 2.1451,
+  "Pacific": 2.1373,
   "CN": 0.0
  },
  "region_priors": {
-  "Americas": 1.1389,
-  "EMEA": 0.8516,
-  "Pacific": -0.9468,
-  "CN": -3.2421
+  "Americas": 0.0023,
+  "EMEA": -0.7897,
+  "Pacific": -1.3611,
+  "CN": -3.7936
  },
  "gf_upper_logit": 0.25,
- "b_pick": 0.0967,
+ "b_pick": 0.0962,
  "ratings_as_of": "2026-12-30"
 }

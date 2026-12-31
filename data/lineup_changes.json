@@ -1,0 +1,3523 @@
+{
+ "2024": [
+  {
+   "date": "2024-04-09",
+   "org": "KRX",
+   "in": [
+    "beyn"
+   ],
+   "out": [
+    "flashback"
+   ],
+   "rating_before": 4.389,
+   "anchor": 5.543,
+   "value_in": -0.35,
+   "value_out": 0.766
+  },
+  {
+   "date": "2024-04-10",
+   "org": "TLN",
+   "in": [
+    "surf"
+   ],
+   "out": [
+    "lenne"
+   ],
+   "rating_before": -2.479,
+   "anchor": -4.533,
+   "value_in": -0.304,
+   "value_out": -0.453
+  },
+  {
+   "date": "2024-04-11",
+   "org": "VIT",
+   "in": [
+    "trexx"
+   ],
+   "out": [
+    "destrian"
+   ],
+   "rating_before": 1.857,
+   "anchor": 4.866,
+   "value_in": 0.37,
+   "value_out": -0.32
+  },
+  {
+   "date": "2024-04-13",
+   "org": "GX",
+   "in": [
+    "purp0"
+   ],
+   "out": [
+    "nukkye"
+   ],
+   "rating_before": 1.241,
+   "anchor": 2.036,
+   "value_in": -0.016,
+   "value_out": 0.334
+  },
+  {
+   "date": "2024-04-13",
+   "org": "JDG",
+   "in": [
+    "yhchen"
+   ],
+   "out": [
+    "jkuro"
+   ],
+   "rating_before": -5.249,
+   "anchor": -5.316,
+   "value_in": -0.075,
+   "value_out": -0.717
+  },
+  {
+   "date": "2024-04-13",
+   "org": "NOVA",
+   "in": [
+    "swerl"
+   ],
+   "out": [
+    "pangh"
+   ],
+   "rating_before": -5.933,
+   "anchor": -4.676,
+   "value_in": 1.049,
+   "value_out": -0.987
+  },
+  {
+   "date": "2024-04-13",
+   "org": "DRG",
+   "in": [
+    "shion7"
+   ],
+   "out": [
+    "dingwei"
+   ],
+   "rating_before": -4.352,
+   "anchor": -2.469,
+   "value_in": -0.032,
+   "value_out": -0.842
+  },
+  {
+   "date": "2024-04-14",
+   "org": "PRX",
+   "in": [
+    "jinggg"
+   ],
+   "out": [
+    "monyet"
+   ],
+   "rating_before": 4.613,
+   "anchor": 6.67,
+   "value_in": 1.703,
+   "value_out": 0.492
+  },
+  {
+   "date": "2024-04-14",
+   "org": "G2",
+   "in": [
+    "icy"
+   ],
+   "out": [
+    "net"
+   ],
+   "rating_before": 0.936,
+   "anchor": -0.411,
+   "value_in": -1.165,
+   "value_out": -0.009
+  },
+  {
+   "date": "2024-04-14",
+   "org": "TE",
+   "in": [
+    "luok1ng"
+   ],
+   "out": [
+    "flex1n"
+   ],
+   "rating_before": 1.571,
+   "anchor": 0.084,
+   "value_in": -0.31,
+   "value_out": 0.12
+  },
+  {
+   "date": "2024-04-15",
+   "org": "BLD",
+   "in": [
+    "retla",
+    "zest"
+   ],
+   "out": [
+    "crazyguy",
+    "egoist"
+   ],
+   "rating_before": -4.058,
+   "anchor": -2.758,
+   "value_in": -0.889,
+   "value_out": -1.098
+  },
+  {
+   "date": "2024-04-15",
+   "org": "KRÜ",
+   "in": [
+    "heat"
+   ],
+   "out": [
+    "mta"
+   ],
+   "rating_before": 1.913,
+   "anchor": 3.355,
+   "value_in": -0.158,
+   "value_out": -0.175
+  },
+  {
+   "date": "2024-04-15",
+   "org": "FUR",
+   "in": [
+    "nzr"
+   ],
+   "out": [
+    "liazzi"
+   ],
+   "rating_before": -1.665,
+   "anchor": -0.974,
+   "value_in": 0.223,
+   "value_out": -1.519
+  },
+  {
+   "date": "2024-04-15",
+   "org": "TEC",
+   "in": [
+    "ac"
+   ],
+   "out": [
+    "qiuye"
+   ],
+   "rating_before": -5.177,
+   "anchor": -4.633,
+   "value_in": -0.468,
+   "value_out": -0.987
+  },
+  {
+   "date": "2024-04-15",
+   "org": "TYL",
+   "in": [
+    "eren",
+    "flex1n"
+   ],
+   "out": [
+    "luok1ng",
+    "ninebody"
+   ],
+   "rating_before": -2.736,
+   "anchor": -0.942,
+   "value_in": 0.166,
+   "value_out": 0.508
+  },
+  {
+   "date": "2024-04-16",
+   "org": "C9",
+   "in": [
+    "moose",
+    "runi"
+   ],
+   "out": [
+    "jakee",
+    "wippie"
+   ],
+   "rating_before": 3.295,
+   "anchor": 4.914,
+   "value_in": -0.012,
+   "value_out": -0.143
+  },
+  {
+   "date": "2024-04-29",
+   "org": "BLG",
+   "in": [
+    "levius"
+   ],
+   "out": [
+    "b3ar"
+   ],
+   "rating_before": -2.068,
+   "anchor": -0.803,
+   "value_in": -0.731,
+   "value_out": -1.344
+  },
+  {
+   "date": "2024-04-29",
+   "org": "JDG",
+   "in": [
+    "jkuro"
+   ],
+   "out": [
+    "yihao"
+   ],
+   "rating_before": -4.867,
+   "anchor": -4.628,
+   "value_in": -0.422,
+   "value_out": -1.111
+  },
+  {
+   "date": "2024-05-02",
+   "org": "TH",
+   "in": [
+    "wo0t"
+   ],
+   "out": [
+    "patitek"
+   ],
+   "rating_before": 1.507,
+   "anchor": 2.137,
+   "value_in": 0.668,
+   "value_out": -0.666
+  },
+  {
+   "date": "2024-05-26",
+   "org": "TH",
+   "in": [
+    "patitek"
+   ],
+   "out": [
+    "miniboo"
+   ],
+   "rating_before": 3.171,
+   "anchor": 0.669,
+   "value_in": -0.193,
+   "value_out": 1.274
+  },
+  {
+   "date": "2024-06-18",
+   "org": "TS",
+   "in": [
+    "2ge",
+    "wild0reoo"
+   ],
+   "out": [
+    "borkum",
+    "ndg"
+   ],
+   "rating_before": 0.06,
+   "anchor": -1.372,
+   "value_in": -0.176,
+   "value_out": -1.274
+  },
+  {
+   "date": "2024-06-23",
+   "org": "RRQ",
+   "in": [
+    "monyet"
+   ],
+   "out": [
+    "fl1pzjder"
+   ],
+   "rating_before": 0.538,
+   "anchor": 3.757,
+   "value_in": 0.788,
+   "value_out": -0.755
+  },
+  {
+   "date": "2024-06-23",
+   "org": "KRX",
+   "in": [
+    "flashback"
+   ],
+   "out": [
+    "stax"
+   ],
+   "rating_before": 3.952,
+   "anchor": 6.694,
+   "value_in": 0.791,
+   "value_out": -0.36
+  },
+  {
+   "date": "2024-06-23",
+   "org": "WOL",
+   "in": [
+    "siufatbb"
+   ],
+   "out": [
+    "coldfish"
+   ],
+   "rating_before": -4.562,
+   "anchor": -6.261,
+   "value_in": -1.558,
+   "value_out": -0.511
+  },
+  {
+   "date": "2024-06-24",
+   "org": "BLD",
+   "in": [
+    "crazyguy"
+   ],
+   "out": [
+    "yay"
+   ],
+   "rating_before": -4.003,
+   "anchor": -2.581,
+   "value_in": -0.47,
+   "value_out": -0.647
+  },
+  {
+   "date": "2024-06-24",
+   "org": "TE",
+   "in": [
+    "biank"
+   ],
+   "out": [
+    "you"
+   ],
+   "rating_before": 0.266,
+   "anchor": 0.055,
+   "value_in": -0.022,
+   "value_out": 0.007
+  },
+  {
+   "date": "2024-06-24",
+   "org": "NOVA",
+   "in": [
+    "ezeir"
+   ],
+   "out": [
+    "obone"
+   ],
+   "rating_before": -4.832,
+   "anchor": -4.376,
+   "value_in": -0.52,
+   "value_out": -0.82
+  },
+  {
+   "date": "2024-06-24",
+   "org": "BLG",
+   "in": [
+    "flex1n",
+    "nephh"
+   ],
+   "out": [
+    "biank",
+    "levius"
+   ],
+   "rating_before": -1.515,
+   "anchor": -0.731,
+   "value_in": -0.573,
+   "value_out": -0.645
+  },
+  {
+   "date": "2024-06-25",
+   "org": "T1",
+   "in": [
+    "stax"
+   ],
+   "out": [
+    "carpe"
+   ],
+   "rating_before": 0.379,
+   "anchor": 1.72,
+   "value_in": -0.338,
+   "value_out": -0.784
+  },
+  {
+   "date": "2024-06-27",
+   "org": "FNC",
+   "in": [
+    "hiro"
+   ],
+   "out": [
+    "leo"
+   ],
+   "rating_before": 4.559,
+   "anchor": 6.385,
+   "value_in": -0.328,
+   "value_out": 0.548
+  },
+  {
+   "date": "2024-06-27",
+   "org": "TH",
+   "in": [
+    "miniboo"
+   ],
+   "out": [
+    "patitek"
+   ],
+   "rating_before": 5.877,
+   "anchor": 1.958,
+   "value_in": 1.527,
+   "value_out": 0.239
+  },
+  {
+   "date": "2024-06-27",
+   "org": "JDG",
+   "in": [
+    "z1yan"
+   ],
+   "out": [
+    "mart1n"
+   ],
+   "rating_before": -3.581,
+   "anchor": -3.939,
+   "value_in": 0.44,
+   "value_out": -0.249
+  },
+  {
+   "date": "2024-06-29",
+   "org": "M8",
+   "in": [
+    "kada"
+   ],
+   "out": [
+    "logan"
+   ],
+   "rating_before": -2.647,
+   "anchor": -3.522,
+   "value_in": 0.813,
+   "value_out": -0.591
+  },
+  {
+   "date": "2024-06-30",
+   "org": "FUR",
+   "in": [
+    "xand"
+   ],
+   "out": [
+    "kon4n"
+   ],
+   "rating_before": -1.328,
+   "anchor": -0.806,
+   "value_in": -0.823,
+   "value_out": -0.991
+  },
+  {
+   "date": "2024-06-30",
+   "org": "TYL",
+   "in": [
+    "coldfish",
+    "ninebody",
+    "scales"
+   ],
+   "out": [
+    "aak",
+    "flex1n",
+    "iceking"
+   ],
+   "rating_before": -3.684,
+   "anchor": -0.356,
+   "value_in": -0.378,
+   "value_out": -0.965
+  },
+  {
+   "date": "2024-07-01",
+   "org": "LOUD",
+   "in": [
+    "pancada"
+   ],
+   "out": [
+    "ambition"
+   ],
+   "rating_before": 2.126,
+   "anchor": 3.098,
+   "value_in": -0.013,
+   "value_out": -0.075
+  },
+  {
+   "date": "2024-07-01",
+   "org": "EDG",
+   "in": [
+    "s1mon"
+   ],
+   "out": [
+    "haodong"
+   ],
+   "rating_before": 1.379,
+   "anchor": 4.988,
+   "value_in": -1.002,
+   "value_out": -0.799
+  },
+  {
+   "date": "2024-07-02",
+   "org": "NRG",
+   "in": [
+    "finesse",
+    "s0m"
+   ],
+   "out": [
+    "demon1",
+    "marved"
+   ],
+   "rating_before": 2.776,
+   "anchor": 4.452,
+   "value_in": -0.37,
+   "value_out": 0.482
+  },
+  {
+   "date": "2024-07-04",
+   "org": "MIBR",
+   "in": [
+    "liazzi",
+    "palla",
+    "rich"
+   ],
+   "out": [
+    "frz",
+    "jzz",
+    "rglmeister"
+   ],
+   "rating_before": -3.506,
+   "anchor": -3.343,
+   "value_in": -1.232,
+   "value_out": -2.029
+  },
+  {
+   "date": "2024-07-05",
+   "org": "TEC",
+   "in": [
+    "b1ack"
+   ],
+   "out": [
+    "kawaii"
+   ],
+   "rating_before": -4.398,
+   "anchor": -4.405,
+   "value_in": -0.218,
+   "value_out": -0.446
+  },
+  {
+   "date": "2024-07-07",
+   "org": "KRÜ",
+   "in": [
+    "mta"
+   ],
+   "out": [
+    "klaus"
+   ],
+   "rating_before": 1.822,
+   "anchor": 3.253,
+   "value_in": -0.739,
+   "value_out": -0.637
+  },
+  {
+   "date": "2024-07-09",
+   "org": "T1",
+   "in": [
+    "carpe"
+   ],
+   "out": [
+    "rossy"
+   ],
+   "rating_before": 0.518,
+   "anchor": 0.826,
+   "value_in": -0.717,
+   "value_out": 0.177
+  },
+  {
+   "date": "2024-07-10",
+   "org": "GX",
+   "in": [
+    "famsii"
+   ],
+   "out": [
+    "redgar"
+   ],
+   "rating_before": -0.88,
+   "anchor": 4.091,
+   "value_in": 0.704,
+   "value_out": -1.351
+  },
+  {
+   "date": "2024-07-14",
+   "org": "TLN",
+   "in": [
+    "primmie"
+   ],
+   "out": [
+    "surf"
+   ],
+   "rating_before": -1.223,
+   "anchor": -2.764,
+   "value_in": 1.001,
+   "value_out": -0.768
+  },
+  {
+   "date": "2024-10-27",
+   "org": "FPX",
+   "in": [
+    "zixuan"
+   ],
+   "out": [
+    "lysoar"
+   ],
+   "rating_before": 0.111,
+   "anchor": 1.995,
+   "value_in": -0.236,
+   "value_out": -0.047
+  },
+  {
+   "date": "2024-10-27",
+   "org": "KRX",
+   "in": [
+    "athan",
+    "free1ng",
+    "hyunmin"
+   ],
+   "out": [
+    "beyn",
+    "buzz",
+    "foxy9"
+   ],
+   "rating_before": 5.145,
+   "anchor": 6.283,
+   "value_in": 1.667,
+   "value_out": 2.078
+  },
+  {
+   "date": "2024-10-27",
+   "org": "GEN",
+   "in": [
+    "foxy9",
+    "yoman"
+   ],
+   "out": [
+    "lakia",
+    "meteor"
+   ],
+   "rating_before": 5.587,
+   "anchor": 0.239,
+   "value_in": -0.598,
+   "value_out": 1.188
+  },
+  {
+   "date": "2024-11-02",
+   "org": "WOL",
+   "in": [
+    "lysoar",
+    "v1ya"
+   ],
+   "out": [
+    "aluba",
+    "pl1xx"
+   ],
+   "rating_before": -1.614,
+   "anchor": -6.308,
+   "value_in": -0.639,
+   "value_out": -0.592
+  },
+  {
+   "date": "2024-11-03",
+   "org": "TYL",
+   "in": [
+    "5cm",
+    "core",
+    "slowly",
+    "sunshine"
+   ],
+   "out": [
+    "coldfish",
+    "eren",
+    "scales",
+    "zjc"
+   ],
+   "rating_before": -3.511,
+   "anchor": -0.062,
+   "value_in": -1.646,
+   "value_out": -1.94
+  },
+  {
+   "date": "2024-11-03",
+   "org": "DRG",
+   "in": [
+    "cangshu",
+    "spiritz1"
+   ],
+   "out": [
+    "nizhaotzh",
+    "shion7"
+   ],
+   "rating_before": -4.69,
+   "anchor": -1.811,
+   "value_in": -1.311,
+   "value_out": -1.969
+  },
+  {
+   "date": "2024-11-03",
+   "org": "TEC",
+   "in": [
+    "haodong",
+    "snail"
+   ],
+   "out": [
+    "b1ack",
+    "lockm"
+   ],
+   "rating_before": -4.622,
+   "anchor": -4.207,
+   "value_in": -1.363,
+   "value_out": -1.561
+  },
+  {
+   "date": "2024-11-06",
+   "org": "FPX",
+   "in": [
+    "yosemite"
+   ],
+   "out": [
+    "zixuan"
+   ],
+   "rating_before": -0.383,
+   "anchor": 2.045,
+   "value_in": 0.346,
+   "value_out": 0.296
+  },
+  {
+   "date": "2024-11-07",
+   "org": "JDG",
+   "in": [
+    "sword9"
+   ],
+   "out": [
+    "yhchen"
+   ],
+   "rating_before": -2.46,
+   "anchor": -5.101,
+   "value_in": -1.591,
+   "value_out": -0.429
+  },
+  {
+   "date": "2024-11-07",
+   "org": "BLG",
+   "in": [
+    "levius",
+    "rushia"
+   ],
+   "out": [
+    "flex1n",
+    "yosemite"
+   ],
+   "rating_before": -0.388,
+   "anchor": -2.02,
+   "value_in": -1.098,
+   "value_out": 0.191
+  },
+  {
+   "date": "2024-11-24",
+   "org": "RRQ",
+   "in": [
+    "kushy"
+   ],
+   "out": [
+    "lmemore"
+   ],
+   "rating_before": 1.981,
+   "anchor": 3.476,
+   "value_in": 0.21,
+   "value_out": 0.491
+  },
+  {
+   "date": "2024-11-24",
+   "org": "DFM",
+   "in": [
+    "akame",
+    "art",
+    "jinboong"
+   ],
+   "out": [
+    "anthem",
+    "medusa",
+    "neth"
+   ],
+   "rating_before": -1.366,
+   "anchor": -1.366,
+   "value_in": -0.734,
+   "value_out": -2.001
+  }
+ ],
+ "2025": [
+  {
+   "date": "2025-01-21",
+   "org": "T1",
+   "in": [
+    "sylvan"
+   ],
+   "out": [
+    "carpe"
+   ],
+   "rating_before": 2.265,
+   "anchor": 0.814,
+   "value_in": -0.403,
+   "value_out": -0.236
+  },
+  {
+   "date": "2025-02-09",
+   "org": "T1",
+   "in": [
+    "carpe"
+   ],
+   "out": [
+    "sylvan"
+   ],
+   "rating_before": 2.459,
+   "anchor": 1.011,
+   "value_in": -0.183,
+   "value_out": -0.381
+  },
+  {
+   "date": "2025-02-27",
+   "org": "T1",
+   "in": [
+    "sylvan"
+   ],
+   "out": [
+    "carpe"
+   ],
+   "rating_before": 3.351,
+   "anchor": 0.716,
+   "value_in": -0.424,
+   "value_out": -0.129
+  },
+  {
+   "date": "2025-03-21",
+   "org": "NOVA",
+   "in": [
+    "obone"
+   ],
+   "out": [
+    "swerl"
+   ],
+   "rating_before": -1.561,
+   "anchor": -5.067,
+   "value_in": -0.644,
+   "value_out": 0.838
+  },
+  {
+   "date": "2025-03-22",
+   "org": "FPX",
+   "in": [
+    "shr1mp"
+   ],
+   "out": [
+    "berlin"
+   ],
+   "rating_before": -1.009,
+   "anchor": 0.016,
+   "value_in": -0.642,
+   "value_out": -0.583
+  },
+  {
+   "date": "2025-03-22",
+   "org": "TYL",
+   "in": [
+    "waituu"
+   ],
+   "out": [
+    "eren"
+   ],
+   "rating_before": -4.112,
+   "anchor": -1.172,
+   "value_in": -0.323,
+   "value_out": -0.438
+  },
+  {
+   "date": "2025-03-23",
+   "org": "AG",
+   "in": [
+    "hanche",
+    "player"
+   ],
+   "out": [
+    "bunt",
+    "monk"
+   ],
+   "rating_before": -7.562,
+   "anchor": -8.525,
+   "value_in": -1.822,
+   "value_out": -2.035
+  },
+  {
+   "date": "2025-03-24",
+   "org": "DRG",
+   "in": [
+    "cangshu"
+   ],
+   "out": [
+    "tvirusluke"
+   ],
+   "rating_before": -1.928,
+   "anchor": -2.871,
+   "value_in": -1.004,
+   "value_out": 0.328
+  },
+  {
+   "date": "2025-03-24",
+   "org": "TEC",
+   "in": [
+    "coco",
+    "tvirusluke"
+   ],
+   "out": [
+    "b1ack",
+    "dynamite"
+   ],
+   "rating_before": -4.702,
+   "anchor": -3.039,
+   "value_in": 0.337,
+   "value_out": -1.318
+  },
+  {
+   "date": "2025-03-29",
+   "org": "FUR",
+   "in": [
+    "pryze"
+   ],
+   "out": [
+    "mwzera"
+   ],
+   "rating_before": -3.325,
+   "anchor": -5.176,
+   "value_in": -1.099,
+   "value_out": -0.146
+  },
+  {
+   "date": "2025-03-29",
+   "org": "NRG",
+   "in": [
+    "brawk"
+   ],
+   "out": [
+    "verno"
+   ],
+   "rating_before": 3.04,
+   "anchor": 2.832,
+   "value_in": -0.175,
+   "value_out": 0.804
+  },
+  {
+   "date": "2025-03-30",
+   "org": "MIBR",
+   "in": [
+    "verno"
+   ],
+   "out": [
+    "nzr"
+   ],
+   "rating_before": 1.84,
+   "anchor": 5.59,
+   "value_in": 0.749,
+   "value_out": -0.341
+  },
+  {
+   "date": "2025-03-31",
+   "org": "GEN",
+   "in": [
+    "ash",
+    "suggest"
+   ],
+   "out": [
+    "foxy9",
+    "yoman"
+   ],
+   "rating_before": 3.504,
+   "anchor": 0.877,
+   "value_in": -1.313,
+   "value_out": 0.065
+  },
+  {
+   "date": "2025-03-31",
+   "org": "LEV",
+   "in": [
+    "rossy"
+   ],
+   "out": [
+    "natank"
+   ],
+   "rating_before": -0.562,
+   "anchor": 0.04,
+   "value_in": 0.898,
+   "value_out": -0.168
+  },
+  {
+   "date": "2025-04-02",
+   "org": "RRQ",
+   "in": [
+    "crazyguy"
+   ],
+   "out": [
+    "estrella"
+   ],
+   "rating_before": 1.597,
+   "anchor": 1.644,
+   "value_in": -0.807,
+   "value_out": -0.797
+  },
+  {
+   "date": "2025-04-02",
+   "org": "TLN",
+   "in": [
+    "killua",
+    "thyy"
+   ],
+   "out": [
+    "ban",
+    "governor"
+   ],
+   "rating_before": -1.965,
+   "anchor": -1.394,
+   "value_in": -0.062,
+   "value_out": -0.904
+  },
+  {
+   "date": "2025-04-02",
+   "org": "GE",
+   "in": [
+    "yokam"
+   ],
+   "out": [
+    "deryeon"
+   ],
+   "rating_before": -1.276,
+   "anchor": 1.105,
+   "value_in": 0.464,
+   "value_out": -0.723
+  },
+  {
+   "date": "2025-04-03",
+   "org": "TL",
+   "in": [
+    "serial"
+   ],
+   "out": [
+    "kamyk"
+   ],
+   "rating_before": 2.211,
+   "anchor": 2.743,
+   "value_in": -0.355,
+   "value_out": 0.107
+  },
+  {
+   "date": "2025-04-03",
+   "org": "BBL",
+   "in": [
+    "magnum"
+   ],
+   "out": [
+    "vakk"
+   ],
+   "rating_before": -0.225,
+   "anchor": -2.085,
+   "value_in": -0.789,
+   "value_out": -1.008
+  },
+  {
+   "date": "2025-04-03",
+   "org": "APK",
+   "in": [
+    "governor"
+   ],
+   "out": [
+    "hype"
+   ],
+   "rating_before": -4.195,
+   "anchor": -5.187,
+   "value_in": -0.585,
+   "value_out": -0.806
+  },
+  {
+   "date": "2025-04-04",
+   "org": "M8",
+   "in": [
+    "kamyk"
+   ],
+   "out": [
+    "robbiebk"
+   ],
+   "rating_before": -0.445,
+   "anchor": 0.893,
+   "value_in": 0.223,
+   "value_out": -0.432
+  },
+  {
+   "date": "2025-04-05",
+   "org": "VIT",
+   "in": [
+    "cyvoph"
+   ],
+   "out": [
+    "trexx"
+   ],
+   "rating_before": 3.806,
+   "anchor": 6.066,
+   "value_in": 1.097,
+   "value_out": 1.085
+  },
+  {
+   "date": "2025-04-06",
+   "org": "EDG",
+   "in": [
+    "jieni7"
+   ],
+   "out": [
+    "s1mon"
+   ],
+   "rating_before": 3.488,
+   "anchor": 7.379,
+   "value_in": -0.503,
+   "value_out": -0.392
+  },
+  {
+   "date": "2025-04-06",
+   "org": "2G",
+   "in": [
+    "askia",
+    "pxs"
+   ],
+   "out": [
+    "pryze",
+    "zap"
+   ],
+   "rating_before": -3.189,
+   "anchor": -2.386,
+   "value_in": -0.672,
+   "value_out": -1.934
+  },
+  {
+   "date": "2025-04-13",
+   "org": "AG",
+   "in": [
+    "bai"
+   ],
+   "out": [
+    "player"
+   ],
+   "rating_before": -7.513,
+   "anchor": -7.789,
+   "value_in": -0.289,
+   "value_out": -1.025
+  },
+  {
+   "date": "2025-04-14",
+   "org": "GEN",
+   "in": [
+    "foxy9"
+   ],
+   "out": [
+    "suggest"
+   ],
+   "rating_before": 3.993,
+   "anchor": 1.127,
+   "value_in": 0.036,
+   "value_out": -0.214
+  },
+  {
+   "date": "2025-04-16",
+   "org": "PRX",
+   "in": [
+    "patmen"
+   ],
+   "out": [
+    "mindfreak"
+   ],
+   "rating_before": 2.6,
+   "anchor": 5.707,
+   "value_in": 0.805,
+   "value_out": -0.484
+  },
+  {
+   "date": "2025-04-19",
+   "org": "TE",
+   "in": [
+    "midi"
+   ],
+   "out": [
+    "fengf"
+   ],
+   "rating_before": 0.609,
+   "anchor": -1.232,
+   "value_in": -0.585,
+   "value_out": 0.873
+  },
+  {
+   "date": "2025-04-20",
+   "org": "GE",
+   "in": [
+    "deryeon"
+   ],
+   "out": [
+    "yokam"
+   ],
+   "rating_before": -1.595,
+   "anchor": 1.24,
+   "value_in": -0.57,
+   "value_out": -0.706
+  },
+  {
+   "date": "2025-04-21",
+   "org": "KRX",
+   "in": [
+    "estrella"
+   ],
+   "out": [
+    "flashback"
+   ],
+   "rating_before": 3.853,
+   "anchor": 2.507,
+   "value_in": -0.615,
+   "value_out": 0.767
+  },
+  {
+   "date": "2025-04-21",
+   "org": "ZETA",
+   "in": [
+    "tenten"
+   ],
+   "out": [
+    "dep"
+   ],
+   "rating_before": -2.288,
+   "anchor": -3.34,
+   "value_in": 0.18,
+   "value_out": 0.607
+  },
+  {
+   "date": "2025-04-21",
+   "org": "LOUD",
+   "in": [
+    "lukxo"
+   ],
+   "out": [
+    "v1nny"
+   ],
+   "rating_before": -1.712,
+   "anchor": -2.1,
+   "value_in": 0.609,
+   "value_out": -1.542
+  },
+  {
+   "date": "2025-05-16",
+   "org": "TE",
+   "in": [
+    "fengf",
+    "xlele"
+   ],
+   "out": [
+    "biank",
+    "heybay"
+   ],
+   "rating_before": -1.373,
+   "anchor": 0.146,
+   "value_in": 0.467,
+   "value_out": -0.911
+  },
+  {
+   "date": "2025-05-17",
+   "org": "XLG",
+   "in": [
+    "mart1n"
+   ],
+   "out": [
+    "happywei"
+   ],
+   "rating_before": 2.491,
+   "anchor": 0.329,
+   "value_in": -0.064,
+   "value_out": 1.688
+  },
+  {
+   "date": "2025-05-18",
+   "org": "GX",
+   "in": [
+    "ara",
+    "flickless",
+    "grubinho"
+   ],
+   "out": [
+    "purp0",
+    "runner",
+    "tomaszy"
+   ],
+   "rating_before": -1.049,
+   "anchor": 0.792,
+   "value_in": -1.452,
+   "value_out": -0.671
+  },
+  {
+   "date": "2025-05-18",
+   "org": "APK",
+   "in": [
+    "simond4rk",
+    "tag"
+   ],
+   "out": [
+    "florescent",
+    "governor"
+   ],
+   "rating_before": -4.672,
+   "anchor": -5.083,
+   "value_in": -0.744,
+   "value_out": -0.849
+  },
+  {
+   "date": "2025-05-18",
+   "org": "M8",
+   "in": [
+    "proxh",
+    "veqaj"
+   ],
+   "out": [
+    "click",
+    "kada"
+   ],
+   "rating_before": -1.874,
+   "anchor": 2.267,
+   "value_in": 0.852,
+   "value_out": -0.522
+  },
+  {
+   "date": "2025-05-18",
+   "org": "MKOI",
+   "in": [
+    "baddyg",
+    "monsteerr",
+    "natank"
+   ],
+   "out": [
+    "grubinho",
+    "sheydos",
+    "soulcas"
+   ],
+   "rating_before": -4.2,
+   "anchor": -1.724,
+   "value_in": -0.465,
+   "value_out": -2.123
+  },
+  {
+   "date": "2025-05-18",
+   "org": "NRG",
+   "in": [
+    "skuba"
+   ],
+   "out": [
+    "finesse"
+   ],
+   "rating_before": 1.663,
+   "anchor": 4.07,
+   "value_in": 0.001,
+   "value_out": -1.237
+  },
+  {
+   "date": "2025-05-18",
+   "org": "LEV",
+   "in": [
+    "okeanos",
+    "sato"
+   ],
+   "out": [
+    "demon1",
+    "rossy"
+   ],
+   "rating_before": -0.197,
+   "anchor": 0.055,
+   "value_in": -0.365,
+   "value_out": -0.38
+  },
+  {
+   "date": "2025-05-19",
+   "org": "PRX",
+   "in": [
+    "mindfreak"
+   ],
+   "out": [
+    "patmen"
+   ],
+   "rating_before": 4.65,
+   "anchor": 5.358,
+   "value_in": -0.216,
+   "value_out": 0.133
+  },
+  {
+   "date": "2025-05-19",
+   "org": "KRÜ",
+   "in": [
+    "nerve",
+    "traded"
+   ],
+   "out": [
+    "keznit",
+    "shyy"
+   ],
+   "rating_before": 1.22,
+   "anchor": 0.854,
+   "value_in": -0.375,
+   "value_out": 1.499
+  },
+  {
+   "date": "2025-05-19",
+   "org": "2G",
+   "in": [
+    "jayp",
+    "pryze"
+   ],
+   "out": [
+    "askia",
+    "pxs"
+   ],
+   "rating_before": -3.636,
+   "anchor": -2.429,
+   "value_in": -1.58,
+   "value_out": -1.537
+  },
+  {
+   "date": "2025-05-23",
+   "org": "T1",
+   "in": [
+    "dh"
+   ],
+   "out": [
+    "sylvan"
+   ],
+   "rating_before": 2.276,
+   "anchor": 1.766,
+   "value_in": 0.442,
+   "value_out": -0.608
+  },
+  {
+   "date": "2025-05-23",
+   "org": "GE",
+   "in": [
+    "yoman"
+   ],
+   "out": [
+    "kellys"
+   ],
+   "rating_before": -0.541,
+   "anchor": 1.524,
+   "value_in": -0.099,
+   "value_out": -0.383
+  },
+  {
+   "date": "2025-05-24",
+   "org": "TS",
+   "in": [
+    "kellys",
+    "n1zzy",
+    "zesbeew"
+   ],
+   "out": [
+    "2ge",
+    "jessievash",
+    "jremy"
+   ],
+   "rating_before": -0.916,
+   "anchor": -1.753,
+   "value_in": -1.022,
+   "value_out": -0.78
+  },
+  {
+   "date": "2025-06-10",
+   "org": "PRX",
+   "in": [
+    "patmen"
+   ],
+   "out": [
+    "mindfreak"
+   ],
+   "rating_before": 5.827,
+   "anchor": 5.864,
+   "value_in": 0.257,
+   "value_out": -0.248
+  },
+  {
+   "date": "2025-06-16",
+   "org": "XLG",
+   "in": [
+    "happywei",
+    "midi"
+   ],
+   "out": [
+    "mart1n",
+    "you"
+   ],
+   "rating_before": 0.611,
+   "anchor": 1.888,
+   "value_in": 1.066,
+   "value_out": -0.494
+  },
+  {
+   "date": "2025-07-09",
+   "org": "KRX",
+   "in": [
+    "flicker"
+   ],
+   "out": [
+    "estrella"
+   ],
+   "rating_before": 4.408,
+   "anchor": 2.863,
+   "value_in": -0.068,
+   "value_out": -0.424
+  },
+  {
+   "date": "2025-07-09",
+   "org": "TEC",
+   "in": [
+    "lucas"
+   ],
+   "out": [
+    "rb"
+   ],
+   "rating_before": -3.054,
+   "anchor": -3.557,
+   "value_in": -0.4,
+   "value_out": 0.117
+  },
+  {
+   "date": "2025-07-09",
+   "org": "EDG",
+   "in": [
+    "zjc"
+   ],
+   "out": [
+    "jieni7"
+   ],
+   "rating_before": 2.545,
+   "anchor": 6.881,
+   "value_in": -0.536,
+   "value_out": -0.037
+  },
+  {
+   "date": "2025-07-10",
+   "org": "G2",
+   "in": [
+    "shhhack"
+   ],
+   "out": [
+    "leaf"
+   ],
+   "rating_before": 4.498,
+   "anchor": 0.869,
+   "value_in": -0.271,
+   "value_out": 1.29
+  },
+  {
+   "date": "2025-07-10",
+   "org": "XLG",
+   "in": [
+    "hvoya"
+   ],
+   "out": [
+    "midi"
+   ],
+   "rating_before": 1.21,
+   "anchor": 2.014,
+   "value_in": 0.14,
+   "value_out": 0.014
+  },
+  {
+   "date": "2025-07-17",
+   "org": "TYL",
+   "in": [
+    "scales",
+    "sword9",
+    "yoyo"
+   ],
+   "out": [
+    "5cm",
+    "waituu",
+    "zjc"
+   ],
+   "rating_before": -3.119,
+   "anchor": -1.247,
+   "value_in": -1.765,
+   "value_out": -1.689
+  },
+  {
+   "date": "2025-07-17",
+   "org": "TE",
+   "in": [
+    "biank",
+    "mart1n"
+   ],
+   "out": [
+    "midi",
+    "xlele"
+   ],
+   "rating_before": -1.125,
+   "anchor": 0.104,
+   "value_in": -0.308,
+   "value_out": -0.266
+  },
+  {
+   "date": "2025-07-18",
+   "org": "NOVA",
+   "in": [
+    "monk",
+    "swerl"
+   ],
+   "out": [
+    "o0o0o",
+    "obone"
+   ],
+   "rating_before": -4.569,
+   "anchor": -3.018,
+   "value_in": -0.693,
+   "value_out": -2.742
+  },
+  {
+   "date": "2025-07-18",
+   "org": "FPX",
+   "in": [
+    "berlin"
+   ],
+   "out": [
+    "shr1mp"
+   ],
+   "rating_before": -0.797,
+   "anchor": -0.181,
+   "value_in": -0.699,
+   "value_out": -0.502
+  },
+  {
+   "date": "2025-07-18",
+   "org": "ZETA",
+   "in": [
+    "dep"
+   ],
+   "out": [
+    "syouta"
+   ],
+   "rating_before": -3.112,
+   "anchor": -1.914,
+   "value_in": 0.281,
+   "value_out": -1.145
+  },
+  {
+   "date": "2025-07-19",
+   "org": "JDG",
+   "in": [
+    "kklin"
+   ],
+   "out": [
+    "mrcani"
+   ],
+   "rating_before": -3.839,
+   "anchor": -3.947,
+   "value_in": -0.3,
+   "value_out": -1.51
+  },
+  {
+   "date": "2025-07-19",
+   "org": "KRX",
+   "in": [
+    "estrella",
+    "flashback"
+   ],
+   "out": [
+    "beyn",
+    "flicker"
+   ],
+   "rating_before": 3.359,
+   "anchor": 2.982,
+   "value_in": -0.232,
+   "value_out": -0.351
+  },
+  {
+   "date": "2025-07-19",
+   "org": "NS",
+   "in": [
+    "rb"
+   ],
+   "out": [
+    "margaret"
+   ],
+   "rating_before": -0.234,
+   "anchor": -5.003,
+   "value_in": 0.03,
+   "value_out": -0.242
+  },
+  {
+   "date": "2025-07-20",
+   "org": "GE",
+   "in": [
+    "ban"
+   ],
+   "out": [
+    "deryeon"
+   ],
+   "rating_before": 0.13,
+   "anchor": 1.221,
+   "value_in": -0.408,
+   "value_out": -0.105
+  },
+  {
+   "date": "2025-07-20",
+   "org": "DFM",
+   "in": [
+    "ssees"
+   ],
+   "out": [
+    "art"
+   ],
+   "rating_before": -0.744,
+   "anchor": 1.808,
+   "value_in": -1.249,
+   "value_out": -0.709
+  },
+  {
+   "date": "2025-07-23",
+   "org": "AG",
+   "in": [
+    "shr1mp",
+    "spitfires"
+   ],
+   "out": [
+    "bai",
+    "lsn"
+   ],
+   "rating_before": -5.329,
+   "anchor": -7.009,
+   "value_in": -0.437,
+   "value_out": -1.217
+  },
+  {
+   "date": "2025-07-23",
+   "org": "DRG",
+   "in": [
+    "akeman"
+   ],
+   "out": [
+    "cangshu"
+   ],
+   "rating_before": -2.471,
+   "anchor": -1.749,
+   "value_in": -0.164,
+   "value_out": -1.285
+  },
+  {
+   "date": "2025-07-24",
+   "org": "APK",
+   "in": [
+    "olizera",
+    "penny"
+   ],
+   "out": [
+    "simond4rk",
+    "tag"
+   ],
+   "rating_before": -4.043,
+   "anchor": -3.341,
+   "value_in": 0.235,
+   "value_out": -1.506
+  },
+  {
+   "date": "2025-07-25",
+   "org": "TL",
+   "in": [
+    "trexx"
+   ],
+   "out": [
+    "serial"
+   ],
+   "rating_before": 3.242,
+   "anchor": 3.533,
+   "value_in": 0.38,
+   "value_out": -0.409
+  },
+  {
+   "date": "2025-07-25",
+   "org": "NAVI",
+   "in": [
+    "alexiiik"
+   ],
+   "out": [
+    "koalanoob"
+   ],
+   "rating_before": 0.276,
+   "anchor": -1.048,
+   "value_in": -0.502,
+   "value_out": 0.097
+  },
+  {
+   "date": "2025-07-25",
+   "org": "M8",
+   "in": [
+    "comeback"
+   ],
+   "out": [
+    "zyppan"
+   ],
+   "rating_before": -0.213,
+   "anchor": 3.542,
+   "value_in": 0.574,
+   "value_out": -0.701
+  },
+  {
+   "date": "2025-07-26",
+   "org": "G2",
+   "in": [
+    "babybay"
+   ],
+   "out": [
+    "shhhack"
+   ],
+   "rating_before": 3.894,
+   "anchor": -0.264,
+   "value_in": -0.757,
+   "value_out": 0.376
+  },
+  {
+   "date": "2025-07-26",
+   "org": "2G",
+   "in": [
+    "spike"
+   ],
+   "out": [
+    "jayp"
+   ],
+   "rating_before": -3.368,
+   "anchor": -1.619,
+   "value_in": 0.108,
+   "value_out": -0.702
+  },
+  {
+   "date": "2025-07-26",
+   "org": "FUR",
+   "in": [
+    "adverso",
+    "palla",
+    "tuyz",
+    "urango"
+   ],
+   "out": [
+    "havoc",
+    "khalil",
+    "pryze",
+    "raafa"
+   ],
+   "rating_before": -6.665,
+   "anchor": -3.476,
+   "value_in": -2.951,
+   "value_out": -4.652
+  },
+  {
+   "date": "2025-07-26",
+   "org": "VIT",
+   "in": [
+    "kovaq",
+    "unfake"
+   ],
+   "out": [
+    "cyvoph",
+    "sayf"
+   ],
+   "rating_before": 1.565,
+   "anchor": 6.192,
+   "value_in": 0.553,
+   "value_out": 0.427
+  },
+  {
+   "date": "2025-07-26",
+   "org": "FUT",
+   "in": [
+    "cned"
+   ],
+   "out": [
+    "atakaptan"
+   ],
+   "rating_before": 1.439,
+   "anchor": 2.491,
+   "value_in": 1.036,
+   "value_out": -0.234
+  },
+  {
+   "date": "2025-07-27",
+   "org": "100T",
+   "in": [
+    "kess"
+   ],
+   "out": [
+    "boostio"
+   ],
+   "rating_before": 3.912,
+   "anchor": 4.515,
+   "value_in": 0.133,
+   "value_out": -0.608
+  },
+  {
+   "date": "2025-07-27",
+   "org": "KRÜ",
+   "in": [
+    "dantedeu5",
+    "keznit",
+    "shyy"
+   ],
+   "out": [
+    "adverso",
+    "nerve",
+    "traded"
+   ],
+   "rating_before": -0.149,
+   "anchor": 3.33,
+   "value_in": 1.629,
+   "value_out": -0.847
+  },
+  {
+   "date": "2025-07-27",
+   "org": "LOUD",
+   "in": [
+    "robbiebk",
+    "virtyy"
+   ],
+   "out": [
+    "dgzin",
+    "tuyz"
+   ],
+   "rating_before": -1.001,
+   "anchor": -1.578,
+   "value_in": -0.112,
+   "value_out": -0.634
+  },
+  {
+   "date": "2025-07-30",
+   "org": "XLG",
+   "in": [
+    "noman"
+   ],
+   "out": [
+    "hvoya"
+   ],
+   "rating_before": 2.096,
+   "anchor": 2.311,
+   "value_in": 0.688,
+   "value_out": 0.391
+  },
+  {
+   "date": "2025-08-01",
+   "org": "NOVA",
+   "in": [
+    "o0o0o"
+   ],
+   "out": [
+    "monk"
+   ],
+   "rating_before": -3.663,
+   "anchor": -4.248,
+   "value_in": -1.897,
+   "value_out": -0.668
+  },
+  {
+   "date": "2025-08-01",
+   "org": "EDG",
+   "in": [
+    "jieni7"
+   ],
+   "out": [
+    "zjc"
+   ],
+   "rating_before": 2.193,
+   "anchor": 7.224,
+   "value_in": -0.136,
+   "value_out": -0.48
+  },
+  {
+   "date": "2025-08-24",
+   "org": "KC",
+   "in": [
+    "pyrolll"
+   ],
+   "out": [
+    "elite"
+   ],
+   "rating_before": 2.291,
+   "anchor": -4.522,
+   "value_in": -1.43,
+   "value_out": -0.289
+  },
+  {
+   "date": "2025-09-12",
+   "org": "G2",
+   "in": [
+    "leaf"
+   ],
+   "out": [
+    "babybay"
+   ],
+   "rating_before": 7.064,
+   "anchor": 0.647,
+   "value_in": 1.652,
+   "value_out": 0.741
+  },
+  {
+   "date": "2025-09-18",
+   "org": "KRX",
+   "in": [
+    "beyn"
+   ],
+   "out": [
+    "estrella"
+   ],
+   "rating_before": 4.496,
+   "anchor": 3.553,
+   "value_in": -0.11,
+   "value_out": -0.681
+  },
+  {
+   "date": "2025-09-21",
+   "org": "DRG",
+   "in": [
+    "demon1"
+   ],
+   "out": [
+    "vo0kashu"
+   ],
+   "rating_before": -0.827,
+   "anchor": -2.565,
+   "value_in": 0.146,
+   "value_out": 0.961
+  },
+  {
+   "date": "2025-11-09",
+   "org": "NS",
+   "in": [
+    "xross"
+   ],
+   "out": [
+    "persia"
+   ],
+   "rating_before": 1.235,
+   "anchor": -4.048,
+   "value_in": 0.53,
+   "value_out": -0.424
+  },
+  {
+   "date": "2025-11-09",
+   "org": "KRX",
+   "in": [
+    "flicker"
+   ],
+   "out": [
+    "hyunmin"
+   ],
+   "rating_before": 6.168,
+   "anchor": 2.166,
+   "value_in": 0.489,
+   "value_out": 1.876
+  },
+  {
+   "date": "2025-11-09",
+   "org": "WOL",
+   "in": [
+    "jowa",
+    "satoshi",
+    "yosemite"
+   ],
+   "out": [
+    "juicy",
+    "lysoar",
+    "yuicaw"
+   ],
+   "rating_before": -1.816,
+   "anchor": 0.213,
+   "value_in": 0.399,
+   "value_out": 0.133
+  },
+  {
+   "date": "2025-11-09",
+   "org": "TH",
+   "in": [
+    "comeback",
+    "patitek"
+   ],
+   "out": [
+    "miniboo",
+    "riens"
+   ],
+   "rating_before": 2.788,
+   "anchor": 4.028,
+   "value_in": 0.003,
+   "value_out": 1.639
+  },
+  {
+   "date": "2025-11-30",
+   "org": "EDG",
+   "in": [
+    "cb"
+   ],
+   "out": [
+    "zmjjkk"
+   ],
+   "rating_before": 1.166,
+   "anchor": 5.446,
+   "value_in": -0.173,
+   "value_out": 1.605
+  },
+  {
+   "date": "2025-11-30",
+   "org": "LEV",
+   "in": [
+    "blowz",
+    "neon",
+    "spike"
+   ],
+   "out": [
+    "c0m",
+    "okeanos",
+    "tex"
+   ],
+   "rating_before": 2.795,
+   "anchor": 3.414,
+   "value_in": 2.665,
+   "value_out": -0.695
+  },
+  {
+   "date": "2025-11-30",
+   "org": "RRQ",
+   "in": [
+    "jovi"
+   ],
+   "out": [
+    "crazyguy"
+   ],
+   "rating_before": 1.169,
+   "anchor": 1.641,
+   "value_in": -0.597,
+   "value_out": -0.594
+  },
+  {
+   "date": "2025-11-30",
+   "org": "KRX",
+   "in": [
+    "hyunmin"
+   ],
+   "out": [
+    "flicker"
+   ],
+   "rating_before": 4.954,
+   "anchor": 3.362,
+   "value_in": 1.658,
+   "value_out": 0.462
+  },
+  {
+   "date": "2025-12-18",
+   "org": "TE",
+   "in": [
+    "delb",
+    "viva",
+    "xlele"
+   ],
+   "out": [
+    "biank",
+    "luok1ng",
+    "mart1n"
+   ],
+   "rating_before": -2.216,
+   "anchor": -0.136,
+   "value_in": -1.018,
+   "value_out": -0.778
+  },
+  {
+   "date": "2025-12-19",
+   "org": "FPX",
+   "in": [
+    "setrod",
+    "sscary"
+   ],
+   "out": [
+    "autumn",
+    "yosemite"
+   ],
+   "rating_before": -2.814,
+   "anchor": -0.976,
+   "value_in": -0.505,
+   "value_out": 0.29
+  },
+  {
+   "date": "2025-12-19",
+   "org": "PRX",
+   "in": [
+    "invy"
+   ],
+   "out": [
+    "patmen"
+   ],
+   "rating_before": 4.913,
+   "anchor": 6.612,
+   "value_in": 0.426,
+   "value_out": -0.322
+  },
+  {
+   "date": "2025-12-19",
+   "org": "GEN",
+   "in": [
+    "lakia",
+    "zynx"
+   ],
+   "out": [
+    "foxy9",
+    "munchkin"
+   ],
+   "rating_before": 5.144,
+   "anchor": -0.697,
+   "value_in": -0.708,
+   "value_out": 1.117
+  },
+  {
+   "date": "2025-12-19",
+   "org": "G2",
+   "in": [
+    "babybay"
+   ],
+   "out": [
+    "jonahp"
+   ],
+   "rating_before": 6.505,
+   "anchor": 1.426,
+   "value_in": 0.386,
+   "value_out": -0.393
+  },
+  {
+   "date": "2025-12-19",
+   "org": "NOVA",
+   "in": [
+    "green",
+    "heybay",
+    "obone"
+   ],
+   "out": [
+    "cb",
+    "o0o0o",
+    "swerl"
+   ],
+   "rating_before": -4.33,
+   "anchor": -3.494,
+   "value_in": -1.141,
+   "value_out": -1.894
+  }
+ ],
+ "2026": [
+  {
+   "date": "2026-01-25",
+   "org": "LEV",
+   "in": [
+    "pxs"
+   ],
+   "out": [
+    "neon"
+   ],
+   "rating_before": 2.449,
+   "anchor": 1.317,
+   "value_in": -1.183,
+   "value_out": 0.76
+  },
+  {
+   "date": "2026-01-27",
+   "org": "C9",
+   "in": [
+    "demon1"
+   ],
+   "out": [
+    "oxy"
+   ],
+   "rating_before": 0.825,
+   "anchor": 0.601,
+   "value_in": 0.529,
+   "value_out": 1.289
+  },
+  {
+   "date": "2026-02-07",
+   "org": "LEV",
+   "in": [
+    "neon"
+   ],
+   "out": [
+    "pxs"
+   ],
+   "rating_before": 1.902,
+   "anchor": 1.907,
+   "value_in": 0.676,
+   "value_out": 0.085
+  },
+  {
+   "date": "2026-02-08",
+   "org": "C9",
+   "in": [
+    "oxy"
+   ],
+   "out": [
+    "demon1"
+   ],
+   "rating_before": 0.773,
+   "anchor": 1.201,
+   "value_in": 1.283,
+   "value_out": 0.683
+  },
+  {
+   "date": "2026-02-12",
+   "org": "BLG",
+   "in": [
+    "biank"
+   ],
+   "out": [
+    "knight"
+   ],
+   "rating_before": -1.151,
+   "anchor": -2.027,
+   "value_in": -0.714,
+   "value_out": 0.091
+  },
+  {
+   "date": "2026-04-04",
+   "org": "DRG",
+   "in": [
+    "life"
+   ],
+   "out": [
+    "akeman"
+   ],
+   "rating_before": -2.541,
+   "anchor": -1.889,
+   "value_in": 0.114,
+   "value_out": -0.227
+  },
+  {
+   "date": "2026-04-04",
+   "org": "NOVA",
+   "in": [
+    "qiutian",
+    "swagzor"
+   ],
+   "out": [
+    "heybay",
+    "obone"
+   ],
+   "rating_before": -6.044,
+   "anchor": -2.918,
+   "value_in": -0.385,
+   "value_out": -1.977
+  },
+  {
+   "date": "2026-04-04",
+   "org": "FPX",
+   "in": [
+    "ben1ley",
+    "kovaq"
+   ],
+   "out": [
+    "life",
+    "sscary"
+   ],
+   "rating_before": -4.247,
+   "anchor": -3.734,
+   "value_in": -0.015,
+   "value_out": -0.157
+  },
+  {
+   "date": "2026-04-04",
+   "org": "AG",
+   "in": [
+    "septem7"
+   ],
+   "out": [
+    "au1"
+   ],
+   "rating_before": -2.433,
+   "anchor": -5.114,
+   "value_in": -0.876,
+   "value_out": -0.079
+  },
+  {
+   "date": "2026-04-05",
+   "org": "TEC",
+   "in": [
+    "spitfires"
+   ],
+   "out": [
+    "abo"
+   ],
+   "rating_before": -5.041,
+   "anchor": -5.323,
+   "value_in": 0.473,
+   "value_out": -0.547
+  },
+  {
+   "date": "2026-04-05",
+   "org": "EDG",
+   "in": [
+    "jieni7"
+   ],
+   "out": [
+    "cb"
+   ],
+   "rating_before": 1.562,
+   "anchor": 2.827,
+   "value_in": 0.2,
+   "value_out": 0.539
+  },
+  {
+   "date": "2026-04-05",
+   "org": "WOL",
+   "in": [
+    "glacier"
+   ],
+   "out": [
+    "qiutian"
+   ],
+   "rating_before": -4.497,
+   "anchor": -3.375,
+   "value_in": -0.112,
+   "value_out": -0.227
+  },
+  {
+   "date": "2026-04-07",
+   "org": "TE",
+   "in": [
+    "abo",
+    "xlele"
+   ],
+   "out": [
+    "fengf",
+    "luok1ng"
+   ],
+   "rating_before": -2.69,
+   "anchor": -2.321,
+   "value_in": -0.872,
+   "value_out": -0.81
+  },
+  {
+   "date": "2026-04-07",
+   "org": "BLG",
+   "in": [
+    "knight",
+    "yilai"
+   ],
+   "out": [
+    "biank",
+    "bud"
+   ],
+   "rating_before": -0.893,
+   "anchor": -1.944,
+   "value_in": -0.588,
+   "value_out": -0.671
+  },
+  {
+   "date": "2026-04-10",
+   "org": "VIT",
+   "in": [
+    "sayonara"
+   ],
+   "out": [
+    "unfake"
+   ],
+   "rating_before": 2.617,
+   "anchor": 3.989,
+   "value_in": 0.504,
+   "value_out": -0.392
+  },
+  {
+   "date": "2026-04-11",
+   "org": "KRX",
+   "in": [
+    "yong"
+   ],
+   "out": [
+    "hermes"
+   ],
+   "rating_before": 2.672,
+   "anchor": 3.535,
+   "value_in": -0.527,
+   "value_out": -0.319
+  },
+  {
+   "date": "2026-04-11",
+   "org": "NAVI",
+   "in": [
+    "chloric",
+    "kolosha"
+   ],
+   "out": [
+    "shao",
+    "sociablee"
+   ],
+   "rating_before": 0.466,
+   "anchor": 2.457,
+   "value_in": -0.494,
+   "value_out": -0.992
+  },
+  {
+   "date": "2026-04-11",
+   "org": "FUT",
+   "in": [
+    "s0pp",
+    "sociablee"
+   ],
+   "out": [
+    "baha",
+    "mrfalin"
+   ],
+   "rating_before": -0.044,
+   "anchor": -0.611,
+   "value_in": -0.415,
+   "value_out": -0.866
+  },
+  {
+   "date": "2026-04-11",
+   "org": "KC",
+   "in": [
+    "n4rrate"
+   ],
+   "out": [
+    "sheydos"
+   ],
+   "rating_before": 0.666,
+   "anchor": 0.957,
+   "value_in": 0.448,
+   "value_out": -0.166
+  },
+  {
+   "date": "2026-04-12",
+   "org": "AG",
+   "in": [
+    "youze"
+   ],
+   "out": [
+    "septem7"
+   ],
+   "rating_before": -2.528,
+   "anchor": -5.293,
+   "value_in": -0.81,
+   "value_out": -0.631
+  },
+  {
+   "date": "2026-04-12",
+   "org": "TS",
+   "in": [
+    "rimuru"
+   ],
+   "out": [
+    "tenten"
+   ],
+   "rating_before": -5.042,
+   "anchor": -5.738,
+   "value_in": -0.751,
+   "value_out": -1.121
+  },
+  {
+   "date": "2026-04-12",
+   "org": "ENVY",
+   "in": [
+    "demon1"
+   ],
+   "out": [
+    "inspire"
+   ],
+   "rating_before": -2.955,
+   "anchor": -3.324,
+   "value_in": 0.673,
+   "value_out": -0.371
+  },
+  {
+   "date": "2026-04-14",
+   "org": "FS",
+   "in": [
+    "crws"
+   ],
+   "out": [
+    "thyy"
+   ],
+   "rating_before": 1.598,
+   "anchor": 0.499,
+   "value_in": -0.71,
+   "value_out": -0.328
+  },
+  {
+   "date": "2026-04-17",
+   "org": "TH",
+   "in": [
+    "koshmaras"
+   ],
+   "out": [
+    "comeback"
+   ],
+   "rating_before": 0.208,
+   "anchor": -0.394,
+   "value_in": 0.0,
+   "value_out": 0.246
+  },
+  {
+   "date": "2026-04-19",
+   "org": "LOUD",
+   "in": [
+    "bati"
+   ],
+   "out": [
+    "pancada"
+   ],
+   "rating_before": -2.034,
+   "anchor": -1.29,
+   "value_in": -1.494,
+   "value_out": -0.392
+  },
+  {
+   "date": "2026-04-22",
+   "org": "KRÜ",
+   "in": [
+    "dantedeu5",
+    "less",
+    "mwzera",
+    "saadhak",
+    "silentzz"
+   ],
+   "out": [
+    "beng",
+    "governor",
+    "infiltrator",
+    "mta",
+    "nagz"
+   ],
+   "rating_before": -2.006,
+   "anchor": -2.336,
+   "value_in": -1.068,
+   "value_out": -2.053
+  },
+  {
+   "date": "2026-04-23",
+   "org": "NAVI",
+   "in": [
+    "comeback"
+   ],
+   "out": [
+    "kolosha"
+   ],
+   "rating_before": 0.831,
+   "anchor": 3.25,
+   "value_in": 0.347,
+   "value_out": -0.446
+  },
+  {
+   "date": "2026-04-29",
+   "org": "SEN",
+   "in": [
+    "jerrwin",
+    "jonahp"
+   ],
+   "out": [
+    "kyu",
+    "n4rrate"
+   ],
+   "rating_before": 1.262,
+   "anchor": 0.543,
+   "value_in": -0.025,
+   "value_out": 0.127
+  },
+  {
+   "date": "2026-05-02",
+   "org": "TS",
+   "in": [
+    "zeus"
+   ],
+   "out": [
+    "rimuru"
+   ],
+   "rating_before": -3.485,
+   "anchor": -4.034,
+   "value_in": 0.746,
+   "value_out": -0.959
+  },
+  {
+   "date": "2026-05-02",
+   "org": "GEN",
+   "in": [
+    "kitae"
+   ],
+   "out": [
+    "zynx"
+   ],
+   "rating_before": 1.16,
+   "anchor": 3.616,
+   "value_in": -0.795,
+   "value_out": 0.153
+  },
+  {
+   "date": "2026-05-09",
+   "org": "AG",
+   "in": [
+    "bai"
+   ],
+   "out": [
+    "youze"
+   ],
+   "rating_before": -1.89,
+   "anchor": -4.838,
+   "value_in": -0.048,
+   "value_out": -0.503
+  },
+  {
+   "date": "2026-05-09",
+   "org": "FNC",
+   "in": [
+    "cyvoph"
+   ],
+   "out": [
+    "veqaj"
+   ],
+   "rating_before": 2.75,
+   "anchor": 3.666,
+   "value_in": 0.529,
+   "value_out": 0.664
+  },
+  {
+   "date": "2026-05-11",
+   "org": "LOUD",
+   "in": [
+    "erde"
+   ],
+   "out": [
+    "bati"
+   ],
+   "rating_before": -1.705,
+   "anchor": 0.186,
+   "value_in": 0.313,
+   "value_out": -1.162
+  },
+  {
+   "date": "2026-05-13",
+   "org": "VL",
+   "in": [
+    "foxy9"
+   ],
+   "out": [
+    "c1nder"
+   ],
+   "rating_before": -3.343,
+   "anchor": -3.273,
+   "value_in": -0.099,
+   "value_out": -1.769
+  },
+  {
+   "date": "2026-05-13",
+   "org": "GEN",
+   "in": [
+    "zynx"
+   ],
+   "out": [
+    "kitae"
+   ],
+   "rating_before": 0.739,
+   "anchor": 4.18,
+   "value_in": 0.058,
+   "value_out": -0.506
+  },
+  {
+   "date": "2026-05-13",
+   "org": "NAVI",
+   "in": [
+    "exit"
+   ],
+   "out": [
+    "comeback"
+   ],
+   "rating_before": 2.012,
+   "anchor": 3.549,
+   "value_in": 0.321,
+   "value_out": 0.022
+  },
+  {
+   "date": "2026-05-13",
+   "org": "EG",
+   "in": [
+    "paincakes",
+    "zerona"
+   ],
+   "out": [
+    "c0m",
+    "okeanos"
+   ],
+   "rating_before": -1.507,
+   "anchor": 0.362,
+   "value_in": 0.444,
+   "value_out": -1.665
+  },
+  {
+   "date": "2026-05-14",
+   "org": "ENVY",
+   "in": [
+    "nightz"
+   ],
+   "out": [
+    "eggsterr"
+   ],
+   "rating_before": -1.41,
+   "anchor": -2.782,
+   "value_in": -0.26,
+   "value_out": -0.802
+  },
+  {
+   "date": "2026-05-14",
+   "org": "C9",
+   "in": [
+    "jackk",
+    "notexxd",
+    "veer"
+   ],
+   "out": [
+    "penny",
+    "v1c",
+    "xeppaa"
+   ],
+   "rating_before": -1.87,
+   "anchor": 0.633,
+   "value_in": -1.856,
+   "value_out": -1.289
+  },
+  {
+   "date": "2026-05-14",
+   "org": "FPX",
+   "in": [
+    "zhubibi"
+   ],
+   "out": [
+    "berlin"
+   ],
+   "rating_before": -4.967,
+   "anchor": -3.599,
+   "value_in": -0.789,
+   "value_out": -0.924
+  },
+  {
+   "date": "2026-05-14",
+   "org": "WOL",
+   "in": [
+    "luxlis"
+   ],
+   "out": [
+    "jowa"
+   ],
+   "rating_before": -5.342,
+   "anchor": -4.135,
+   "value_in": -1.441,
+   "value_out": -0.681
+  },
+  {
+   "date": "2026-05-18",
+   "org": "TE",
+   "in": [
+    "luok1ng"
+   ],
+   "out": [
+    "abo"
+   ],
+   "rating_before": -3.93,
+   "anchor": -2.591,
+   "value_in": -0.914,
+   "value_out": -0.643
+  },
+  {
+   "date": "2026-05-18",
+   "org": "FPX",
+   "in": [
+    "berlin"
+   ],
+   "out": [
+    "zhubibi"
+   ],
+   "rating_before": -3.045,
+   "anchor": -3.74,
+   "value_in": -0.633,
+   "value_out": -0.492
+  },
+  {
+   "date": "2026-05-18",
+   "org": "AG",
+   "in": [
+    "septem7"
+   ],
+   "out": [
+    "bai"
+   ],
+   "rating_before": -1.771,
+   "anchor": -5.164,
+   "value_in": -0.517,
+   "value_out": -0.191
+  },
+  {
+   "date": "2026-05-22",
+   "org": "TEC",
+   "in": [
+    "ra1ny"
+   ],
+   "out": [
+    "lucas"
+   ],
+   "rating_before": -5.134,
+   "anchor": -5.411,
+   "value_in": -0.3,
+   "value_out": -0.211
+  },
+  {
+   "date": "2026-07-05",
+   "org": "EDG",
+   "in": [
+    "signed"
+   ],
+   "out": [
+    "smoggy"
+   ],
+   "rating_before": 1.926,
+   "anchor": 1.819,
+   "value_in": -0.25,
+   "value_out": 0.758
+  },
+  {
+   "date": "2026-07-05",
+   "org": "RRQ",
+   "in": [
+    "xan"
+   ],
+   "out": [
+    "monyet"
+   ],
+   "rating_before": -0.807,
+   "anchor": -0.558,
+   "value_in": -0.387,
+   "value_out": 0.08
+  },
+  {
+   "date": "2026-07-06",
+   "org": "M8",
+   "in": [
+    "proxh"
+   ],
+   "out": [
+    "glyph"
+   ],
+   "rating_before": 3.432,
+   "anchor": 0.045,
+   "value_in": -1.029,
+   "value_out": -0.708
+  },
+  {
+   "date": "2026-07-06",
+   "org": "AG",
+   "in": [
+    "bai"
+   ],
+   "out": [
+    "septem7"
+   ],
+   "rating_before": 0.493,
+   "anchor": -4.781,
+   "value_in": 0.229,
+   "value_out": -0.154
+  },
+  {
+   "date": "2026-07-12",
+   "org": "DRG",
+   "in": [
+    "verse"
+   ],
+   "out": [
+    "flex1n"
+   ],
+   "rating_before": -2.669,
+   "anchor": -2.043,
+   "value_in": -0.984,
+   "value_out": -0.83
+  },
+  {
+   "date": "2026-07-12",
+   "org": "TEC",
+   "in": [
+    "lucas"
+   ],
+   "out": [
+    "ra1ny"
+   ],
+   "rating_before": -6.284,
+   "anchor": -5.113,
+   "value_in": -0.233,
+   "value_out": -0.531
+  },
+  {
+   "date": "2026-07-12",
+   "org": "BLG",
+   "in": [
+    "ft"
+   ],
+   "out": [
+    "yilai"
+   ],
+   "rating_before": -2.87,
+   "anchor": -1.911,
+   "value_in": -0.07,
+   "value_out": -0.103
+  },
+  {
+   "date": "2026-07-12",
+   "org": "WOL",
+   "in": [
+    "aluba",
+    "deryeon"
+   ],
+   "out": [
+    "luxlis",
+    "siufatbb"
+   ],
+   "rating_before": -4.875,
+   "anchor": -1.733,
+   "value_in": -0.194,
+   "value_out": -2.597
+  },
+  {
+   "date": "2026-07-14",
+   "org": "FPX",
+   "in": [
+    "coconut",
+    "xlele"
+   ],
+   "out": [
+    "ben1ley",
+    "berlin"
+   ],
+   "rating_before": -3.56,
+   "anchor": -3.674,
+   "value_in": -1.322,
+   "value_out": -1.388
+  },
+  {
+   "date": "2026-07-14",
+   "org": "TYL",
+   "in": [
+    "siufatbb"
+   ],
+   "out": [
+    "sword9"
+   ],
+   "rating_before": -1.863,
+   "anchor": -1.924,
+   "value_in": -1.226,
+   "value_out": -1.128
+  },
+  {
+   "date": "2026-07-14",
+   "org": "TE",
+   "in": [
+    "fengf",
+    "fkey"
+   ],
+   "out": [
+    "viva",
+    "xlele"
+   ],
+   "rating_before": -6.386,
+   "anchor": -2.208,
+   "value_in": -1.512,
+   "value_out": -1.896
+  },
+  {
+   "date": "2026-07-16",
+   "org": "JDG",
+   "in": [
+    "berlin",
+    "crownfisher"
+   ],
+   "out": [
+    "coconut",
+    "stew"
+   ],
+   "rating_before": -4.73,
+   "anchor": -4.269,
+   "value_in": -1.046,
+   "value_out": -0.396
+  },
+  {
+   "date": "2026-07-18",
+   "org": "NOVA",
+   "in": [
+    "cb"
+   ],
+   "out": [
+    "green"
+   ],
+   "rating_before": -1.963,
+   "anchor": -2.229,
+   "value_in": 0.266,
+   "value_out": -0.423
+  },
+  {
+   "date": "2026-07-18",
+   "org": "EDG",
+   "in": [
+    "smoggy"
+   ],
+   "out": [
+    "signed"
+   ],
+   "rating_before": 0.676,
+   "anchor": 2.348,
+   "value_in": 0.524,
+   "value_out": -0.005
+  },
+  {
+   "date": "2026-07-18",
+   "org": "NAVI",
+   "in": [
+    "cyvoph"
+   ],
+   "out": [
+    "filu"
+   ],
+   "rating_before": 2.421,
+   "anchor": 3.574,
+   "value_in": 0.436,
+   "value_out": 0.41
+  },
+  {
+   "date": "2026-07-20",
+   "org": "GEN",
+   "in": [
+    "efina",
+    "raxcal"
+   ],
+   "out": [
+    "lakia",
+    "zynx"
+   ],
+   "rating_before": 2.341,
+   "anchor": 2.889,
+   "value_in": -1.125,
+   "value_out": 0.165
+  },
+  {
+   "date": "2026-07-20",
+   "org": "TS",
+   "in": [
+    "natz",
+    "styron"
+   ],
+   "out": [
+    "berserx",
+    "jessievash"
+   ],
+   "rating_before": -2.241,
+   "anchor": -3.499,
+   "value_in": -1.032,
+   "value_out": -1.567
+  },
+  {
+   "date": "2026-07-20",
+   "org": "KRX",
+   "in": [
+    "flicker"
+   ],
+   "out": [
+    "yong"
+   ],
+   "rating_before": -0.147,
+   "anchor": 3.216,
+   "value_in": -0.425,
+   "value_out": -0.106
+  },
+  {
+   "date": "2026-07-20",
+   "org": "GX",
+   "in": [
+    "jesse",
+    "net"
+   ],
+   "out": [
+    "cloud",
+    "grubinho"
+   ],
+   "rating_before": -0.781,
+   "anchor": -0.416,
+   "value_in": -1.85,
+   "value_out": -0.881
+  },
+  {
+   "date": "2026-07-23",
+   "org": "PCF",
+   "in": [
+    "waddle"
+   ],
+   "out": [
+    "cned"
+   ],
+   "rating_before": -4.095,
+   "anchor": -2.364,
+   "value_in": 0.348,
+   "value_out": -0.802
+  },
+  {
+   "date": "2026-07-23",
+   "org": "FNC",
+   "in": [
+    "cloud"
+   ],
+   "out": [
+    "cyvoph"
+   ],
+   "rating_before": 2.582,
+   "anchor": 2.95,
+   "value_in": -0.122,
+   "value_out": 0.594
+  },
+  {
+   "date": "2026-07-24",
+   "org": "FS",
+   "in": [
+    "seph1roth"
+   ],
+   "out": [
+    "leviathan"
+   ],
+   "rating_before": 0.044,
+   "anchor": 0.939,
+   "value_in": -0.011,
+   "value_out": -0.451
+  },
+  {
+   "date": "2026-07-24",
+   "org": "VL",
+   "in": [
+    "c1nder"
+   ],
+   "out": [
+    "klaus"
+   ],
+   "rating_before": -1.86,
+   "anchor": -4.347,
+   "value_in": -1.641,
+   "value_out": -0.567
+  },
+  {
+   "date": "2026-07-24",
+   "org": "T1",
+   "in": [
+    "dh"
+   ],
+   "out": [
+    "stax"
+   ],
+   "rating_before": 1.472,
+   "anchor": 2.784,
+   "value_in": -0.154,
+   "value_out": -0.767
+  },
+  {
+   "date": "2026-07-24",
+   "org": "ENVY",
+   "in": [
+    "glyph"
+   ],
+   "out": [
+    "p0ppin"
+   ],
+   "rating_before": -3.391,
+   "anchor": -2.139,
+   "value_in": -0.644,
+   "value_out": -1.288
+  },
+  {
+   "date": "2026-07-25",
+   "org": "TEC",
+   "in": [
+    "ra1ny"
+   ],
+   "out": [
+    "spitfires"
+   ],
+   "rating_before": -6.133,
+   "anchor": -5.396,
+   "value_in": -0.869,
+   "value_out": -0.586
+  },
+  {
+   "date": "2026-07-25",
+   "org": "KRÜ",
+   "in": [
+    "heat"
+   ],
+   "out": [
+    "silentzz"
+   ],
+   "rating_before": -1.668,
+   "anchor": -1.001,
+   "value_in": 0.178,
+   "value_out": -1.156
+  },
+  {
+   "date": "2026-07-25",
+   "org": "TL",
+   "in": [
+    "kicks",
+    "trexx"
+   ],
+   "out": [
+    "miniboo",
+    "wayne"
+   ],
+   "rating_before": 2.163,
+   "anchor": 2.634,
+   "value_in": -0.663,
+   "value_out": 0.249
+  },
+  {
+   "date": "2026-07-26",
+   "org": "C9",
+   "in": [
+    "fireballops",
+    "v1c"
+   ],
+   "out": [
+    "notexxd",
+    "veer"
+   ],
+   "rating_before": -2.791,
+   "anchor": 1.398,
+   "value_in": -0.965,
+   "value_out": -1.73
+  },
+  {
+   "date": "2026-07-26",
+   "org": "LOUD",
+   "in": [
+    "davih",
+    "tkzin"
+   ],
+   "out": [
+    "cauanzin",
+    "virtyy"
+   ],
+   "rating_before": -0.808,
+   "anchor": 2.091,
+   "value_in": 0.96,
+   "value_out": -0.946
+  },
+  {
+   "date": "2026-07-29",
+   "org": "FUR",
+   "in": [
+    "basic",
+    "c0m",
+    "shyy"
+   ],
+   "out": [
+    "alym",
+    "eeiu",
+    "nerve"
+   ],
+   "rating_before": -1.004,
+   "anchor": 0.838,
+   "value_in": -0.601,
+   "value_out": -1.691
+  },
+  {
+   "date": "2026-08-05",
+   "org": "VL",
+   "in": [
+    "klaus"
+   ],
+   "out": [
+    "c1nder"
+   ],
+   "rating_before": -1.654,
+   "anchor": -3.289,
+   "value_in": -0.528,
+   "value_out": -1.586
+  },
+  {
+   "date": "2026-08-10",
+   "org": "RRQ",
+   "in": [
+    "monyet"
+   ],
+   "out": [
+    "kushy"
+   ],
+   "rating_before": -1.119,
+   "anchor": 0.245,
+   "value_in": 0.065,
+   "value_out": -0.737
+  },
+  {
+   "date": "2026-08-13",
+   "org": "M8",
+   "in": [
+    "h1ber"
+   ],
+   "out": [
+    "bipo"
+   ],
+   "rating_before": 0.69,
+   "anchor": -0.19,
+   "value_in": -0.678,
+   "value_out": -0.443
+  },
+  {
+   "date": "2026-08-14",
+   "org": "KRX",
+   "in": [
+    "yong"
+   ],
+   "out": [
+    "flicker"
+   ],
+   "rating_before": -1.312,
+   "anchor": 3.58,
+   "value_in": -0.367,
+   "value_out": -0.731
+  },
+  {
+   "date": "2026-08-19",
+   "org": "T1",
+   "in": [
+    "stax"
+   ],
+   "out": [
+    "dh"
+   ],
+   "rating_before": 3.39,
+   "anchor": 2.187,
+   "value_in": -0.526,
+   "value_out": 0.071
+  },
+  {
+   "date": "2026-08-28",
+   "org": "VL",
+   "in": [
+    "c1nder"
+   ],
+   "out": [
+    "klaus"
+   ],
+   "rating_before": -1.283,
+   "anchor": -4.139,
+   "value_in": -1.521,
+   "value_out": -0.671
+  },
+  {
+   "date": "2026-10-02",
+   "org": "TL",
+   "in": [
+    "gsr"
+   ],
+   "out": [
+    "purp0"
+   ],
+   "rating_before": 3.569,
+   "anchor": 2.924,
+   "value_in": -0.074,
+   "value_out": -0.364
+  },
+  {
+   "date": "2026-10-03",
+   "org": "EDG",
+   "in": [
+    "stew"
+   ],
+   "out": [
+    "jieni7"
+   ],
+   "rating_before": -2.202,
+   "anchor": 3.062,
+   "value_in": 0.187,
+   "value_out": -0.527
+  }
+ ],
+ "2027": []
+}

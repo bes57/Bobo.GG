@@ -908,6 +908,15 @@ def _get_team_info(org, year='2025', snap='after_champions'):
     snap_events = _SNAPSHOT_EVENTS.get(year, {}).get(snap, [])
     headshots   = _get_headshots()
 
+    if snap == 'preseason':
+        # the five the team opened that season with; nothing played yet
+        t = ((_load_preseason_doc(year).get('teams') or {}).get(org)) or {}
+        result = {'roster': [{'name': pl.get('alias', ''), 'headshot': headshots.get(pl.get('url', ''), '')}
+                             for pl in sorted((t.get('players') or []), key=lambda q: str(q.get('alias', '')).lower())],
+                  'recent_matches': []}
+        _team_info_cache[cache_key] = result
+        return result
+
     # Roster from the last event in the snapshot that has data for this org
     roster = []
     for event_id in reversed(snap_events):
@@ -2710,6 +2719,7 @@ function renderPeriodSeg() {
 // ── Load + render orchestration ─────────────────────────────────────────────
 var _lastAnimationGen = 0;
 var _rankingsFirstRender = true;
+var _rankingsAnimatedYear = null;   // season whose graph has already played its build-up
 async function loadAndRender(year, snap) {
   // On the very first render (initial page load) do NOT force-scroll —
   // restoring scroll yanks the viewport down to the graph. Only restore on
@@ -2748,8 +2758,13 @@ async function loadAndRender(year, snap) {
   renderLeaderboard(data);
   // Leaderboard is back at full height — pin scrollY to where the user was.
   if (!isFirst) window.scrollTo(0, prevScrollY);
+  // Bumping the generation cancels any build-up still running. The build-up
+  // itself plays only for a new graph (first load, or a different season):
+  // switching period inside a season just redraws the same graph.
   var gen = ++_lastAnimationGen;
-  await animateAxesOverlay(data, gen);
+  var newGraph = _rankingsAnimatedYear !== String(data.year);
+  _rankingsAnimatedYear = String(data.year);
+  if (newGraph) await animateAxesOverlay(data, gen);
 }
 
 // ── Chart ────────────────────────────────────────────────────────────────────
@@ -2790,8 +2805,9 @@ function makeBandsPlugin(bands) {
         var x1 = Math.max(ca.left,  x.getPixelForValue(new Date(band.start)));
         var x2 = Math.min(ca.right, x.getPixelForValue(new Date(band.end)));
         if (x2 <= x1) return;
-        ctx.fillStyle = COLS[i % COLS.length];
+        ctx.fillStyle = COLS[(band.ci != null ? band.ci : i) % COLS.length];
         ctx.fillRect(x1, ca.top, x2 - x1, ca.bottom - ca.top);
+        if (band.nolabel) return;
         ctx.save();
         ctx.font = 'bold 10px DM Sans,sans-serif';
         ctx.fillStyle = 'rgba(60,30,100,.35)';
@@ -6411,6 +6427,36 @@ def mapelo_how_it_works():
 _year_timeline_cache = {}  # year_int -> (mtime, json_dict)
 
 
+_preseason_doc_cache = {}
+def _load_preseason_doc(year):
+    """data/preseason_<year>.json (the season's preseason file: teams, opening
+    fives, priors). {} when the season has none (2023: nothing earlier on disk)."""
+    path = os.path.join(ROOT, "data", f"preseason_{int(year)}.json")
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return {}
+    hit = _preseason_doc_cache.get(int(year))
+    if hit and hit[0] == mtime:
+        return hit[1]
+    try:
+        with open(path) as f:
+            doc = json.load(f)
+    except Exception:
+        return {}
+    _preseason_doc_cache[int(year)] = (mtime, doc)
+    return doc
+
+
+def _preseason_checkpoint(year):
+    """The season's preseason checkpoint from its rating timeline (the day-0
+    solve every later rating in that season is walked forward from), or None."""
+    for cp in (_load_year_timeline(year).get("checkpoints") or []):
+        if cp.get("preseason"):
+            return cp
+    return None
+
+
 def _load_year_timeline(year):
     year = int(year)
     fname = "rating_timeline.json" if year == CURRENT_SEASON else f"rating_timeline_{year}.json"
@@ -6567,15 +6613,36 @@ def _event_bands_for_year(year):
             "end":   end,
         })
     bands.sort(key=lambda b: b['start'])
-    # Defensive overlap trim: if a later band starts before the previous one
-    # ends, shorten the previous band so they don't visually overlap. With
-    # real match dates this should almost never fire — VCT events don't run
-    # concurrently — but it's cheap insurance against any future schedule
-    # quirk (e.g. China stage running over a regional one).
-    for i in range(1, len(bands)):
-        if bands[i]['start'] < bands[i - 1]['end']:
-            bands[i - 1]['end'] = bands[i]['start']
-    return bands
+    for i, b in enumerate(bands):
+        b['ci'] = i            # colour index: both pieces of a split band keep one colour
+    # Overlaps. A later band that starts before the previous one ends:
+    #   - and ends INSIDE it (the 2025 EWC, Jul 8-13, inside Stage 2, Jul 3 -
+    #     Aug 31): the previous band is split around it and resumes afterwards.
+    #     Trimming it instead left Stage 2 as a five-day sliver and the rest
+    #     of the stage with no band at all. The label goes on the longer piece.
+    #   - and runs past it: the previous band is shortened to where the later
+    #     one starts, as before.
+    _days = lambda b_: (_dt.strptime(b_['end'], '%Y-%m-%d') - _dt.strptime(b_['start'], '%Y-%m-%d')).days
+    out = []
+    for b in bands:
+        if out and b['start'] < out[-1]['end']:
+            prev = out[-1]
+            if b['end'] < prev['end']:
+                tail = dict(prev, start=b['end'])
+                prev['end'] = b['start']
+                if _days(tail) >= _days(prev):
+                    prev['nolabel'] = True
+                else:
+                    tail['nolabel'] = True
+                if _days(prev) <= 0:
+                    out.pop()
+                    tail.pop('nolabel', None)
+                out.append(b)
+                out.append(tail)
+                continue
+            prev['end'] = b['start']
+        out.append(b)
+    return out
 
 
 def benpom_snapshot_board(year, snap):
@@ -6648,6 +6715,39 @@ def mapelo_rankings_data():
     # Live/current ratings still live on the Modern Hub.
     completed = {k: v for k, v in snapshots.items()
                  if (v.get('label') or '').strip().lower() != 'live'}
+
+    pre_cp = _preseason_checkpoint(year)
+    pre_doc_teams = (_load_preseason_doc(year).get("teams") or {}) if pre_cp else {}
+    pre_option = ([{"id": "preseason", "label": "Preseason", "ref_date": pre_cp.get("date", "")}]
+                  if pre_cp and pre_doc_teams else [])
+    if snap == 'preseason' and pre_option:
+        # The season's day-0 ratings: the preseason checkpoint of its own
+        # timeline, i.e. the anchor every later rating that season was walked
+        # forward from. Teams = the season's board (the preseason file).
+        p_date = pre_cp.get("date", "")
+        p_teams = {o: {"rating": float(pre_cp["ratings"][o]), "region": t.get("region")}
+                   for o, t in pre_doc_teams.items() if o in (pre_cp.get("ratings") or {})}
+        board = sorted(p_teams.items(), key=lambda kv: -kv[1].get("rating", 0.0))
+        out = {
+            "year":         int(year),
+            "snap":         "preseason",
+            "snap_label":   "Preseason",
+            "ref_date":     p_date,
+            "snap_options": pre_option + [
+                {"id": k, "label": (v.get('label') or k), "ref_date": v.get('ref_date', '')}
+                for k, v in completed.items()],
+            "event_bands":  _event_bands_for_year(year),
+            "chart":        {"checkpoints": [{"date": p_date, "preseason": True,
+                                              "ratings": {o: round(t["rating"], 4) for o, t in board}}],
+                             "match_events": []},
+            "leaderboard":  {"teams": [
+                {"org": o, "region": t.get("region") or ORG_REGIONS.get(o, 'Unknown'),
+                 "rating": round(float(t["rating"]), 4), "rank": i + 1,
+                 "w": 0, "l": 0, "win_pct": 0.0, "all_maps": [], "best_maps": [], "worst_maps": []}
+                for i, (o, t) in enumerate(board)],
+                "as_of_date": p_date, "snapshot": "preseason"},
+        }
+        return Response(json.dumps(out), mimetype='application/json')
 
     if snap not in completed:
         pool = list(completed.items())
@@ -6796,7 +6896,7 @@ def mapelo_rankings_data():
         "snap":         snap,
         "snap_label":   _readable_snap_label(snap, snap_data.get('label'), snap_data.get('events')),
         "ref_date":     display_through,
-        "snap_options": [
+        "snap_options": pre_option + [
             {"id": k, "label": _readable_snap_label(k, v.get('label'), v.get('events')),
              "ref_date": v.get('ref_date', '')}
             for k, v in completed.items()
@@ -10093,8 +10193,9 @@ function makeBandsPlugin(bands) {
         const x1 = Math.max(left,  x.getPixelForValue(_xParse(band.start)));
         const x2 = Math.min(right, x.getPixelForValue(_xParse(band.end)));
         if (x2 <= x1) return;
-        ctx.fillStyle = COLS[i % COLS.length];
+        ctx.fillStyle = COLS[(band.ci != null ? band.ci : i) % COLS.length];
         ctx.fillRect(x1, top, x2 - x1, bottom - top);
+        if (band.nolabel) return;
         ctx.save();
         ctx.font = 'bold 10px DM Sans,sans-serif';
         ctx.fillStyle = 'rgba(60,30,100,.35)';

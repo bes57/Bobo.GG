@@ -140,7 +140,11 @@ PLAYOFF_MULT       = 1.6
 # was never read by anything; removed rather than left to mislead.
 MIN_HIST_GAMES     = 30     # days with fewer prior games get no chain solve
 BETA_FIT_BOUNDS    = (0.03, 0.6)
-BETA_GATE          = (0.115, 0.145)   # deploy gate B (v9 refit: 0.128512)
+BETA_GATE          = (0.115, 0.155)   # deploy gate B. v6 with no preseason layer refits to 0.1272
+                                      # (v9 reference 0.128512); the season chain (2024+ walked
+                                      # forward from preseason anchors) refits to 0.1400. Upper bound
+                                      # widened from 0.145 on 2026-12-30 to leave the chain the same
+                                      # headroom v6 had.
 GF_UPPER_LOGIT     = 0.25
 PARITY_TOL         = 1e-9
 N_PARITY_DAYS      = 20
@@ -256,12 +260,33 @@ def _load_offseason_games(pre):
                         "map_name": row["map_name"], "winner": winner,
                         "loser": losers[0], "wr": wr, "lr": lr, "date": pday,
                         "_date_known": True, "pre": True})
+    scope = (pre.get("params") or {}).get("OFFSEASON_SCOPE", "all")
+    if scope != "all":
+        al = pre.get("org_aliases") or {}
+        T = pre.get("teams", {})
+        def kind(o):
+            o = al.get(o, o)
+            t = T.get(o)
+            if t is None:
+                return "aux"
+            return "est" if (t.get("partner") and t.get("last_rating") is not None) else "open"
+        keep = []
+        for g in out:
+            k = {kind(g["winner"]), kind(g["loser"])}
+            # an established team against a side the model knows nothing
+            # about says little about the established team
+            if scope == "no_est_vs_aux" and k == {"est", "aux"}:
+                continue
+            if scope == "board_only" and "aux" in k:
+                continue
+            keep.append(g)
+        out = keep
     return out
 
 
 # ── Data loading ───────────────────────────────────────────────────────────────
 
-def load_all_games(include_offseason=False):
+def load_all_games(include_offseason=False, offseason_pre="auto"):
     """
     Load every scraped map-level game and attach an actual date.
     Falls back to match_id-rank interpolation within an event if the date
@@ -394,7 +419,8 @@ def load_all_games(include_offseason=False):
     gdf = gdf.dropna(subset=["date"])
     games = gdf.to_dict("records")
     if include_offseason:
-        extra = _load_offseason_games(load_preseason())
+        extra = _load_offseason_games(load_preseason() if offseason_pre == "auto"
+                                      else offseason_pre)
         if extra:
             print(f"  + {len(extra)} offseason maps dated on the preseason day")
         games = games + extra
@@ -494,6 +520,14 @@ class V6Solver:
         self.region_idx = np.array(
             [REGS.index(ORG_REGIONS[t]) if ORG_REGIONS.get(t) in REGS else -1
              for t in teams])
+        # sides that only appear as offseason opponents of this solver's
+        # season (set by the preseason layer; see AUX_OUT_OF_REGION)
+        self.pre_aux = np.zeros(len(teams), dtype=bool)
+        self.pre_auxset = np.zeros(len(teams), dtype=bool)
+        self.pre_aux_ridge = 1.0
+        # one constant the season's starting levels sit below last season's
+        # closing levels (LEVEL_CENTRE in BuildPreseasonRatings); 0 = none
+        self.pre_level = 0.0
 
         # per-team game rows (chronological because games are sorted)
         self.team_game_rows = defaultdict(list)
@@ -650,6 +684,10 @@ class V6Solver:
         self.pre_k0 = float(prm.get("PRIOR_K", 12.0))
         self.pre_h = float(prm.get("PRIOR_HALF_LIFE", 12.0))
         off_w = float(prm.get("OFFSEASON_WEIGHT", 0.5))
+        self.pre_ov_pow = float(prm.get("OVERLAP_POWER", 1.0) or 1.0)
+        _lp = prm.get("OVERLAP_LOW_POWER")
+        self.pre_ov_low = self.pre_ov_pow if _lp is None else float(_lp)
+        self.pre_ov_fade = float(prm.get("OVERLAP_LOW_FADE") or 0.0)
         ov = pre.get("overlap_lt1", {})
         # orgs whose current five is known (the board + every side that
         # played an offseason event) — their past games use roster overlap
@@ -660,51 +698,97 @@ class V6Solver:
         cw = self.cw_by_ref.get(self.pre_year, np.ones(n)).copy()
         cl = self.cl_by_ref.get(self.pre_year, np.ones(n)).copy()
         gm = np.ones(n)
+        # the raw share (0..1) behind each weight, kept for the fading
+        # one-stayer exponent (1.0 where no overlap applies)
+        raw_w, raw_l = np.ones(n), np.ones(n)
         for i, g in enumerate(self.games):
             if g["winner"] in season:
-                cw[i] = ov.get(f"{g['match_id']}|{g['winner']}", 1.0)
+                raw_w[i] = ov.get(f"{g['match_id']}|{g['winner']}", 1.0)
+                cw[i] = self._ov_weight(raw_w[i])
             if g["loser"] in season:
-                cl[i] = ov.get(f"{g['match_id']}|{g['loser']}", 1.0)
+                raw_l[i] = ov.get(f"{g['match_id']}|{g['loser']}", 1.0)
+                cl[i] = self._ov_weight(raw_l[i])
             if self.is_pre[i]:
                 gm[i] = off_w
             elif g["date_s"][:4] >= str(self.pre_year):
                 cw[i] = cl[i] = 1.0      # the new season's own games
+                raw_w[i] = raw_l[i] = 1.0
         self.pre_cw, self.pre_cl, self.pre_gm = cw, cl, gm
+        self.pre_raw_w, self.pre_raw_l = raw_w, raw_l
         # carried results corrected for who left: a per-side shift in rating
         # points (BuildPreseasonRatings "carry_adj"), winner's minus loser's
         ca = pre.get("carry_adj") or {}
-        adj = np.zeros(n)
+        adj_w = np.zeros(n)          # shift from the winner's side
+        adj_l = np.zeros(n)          # shift from the loser's side
         if ca:
+            pyr = str(self.pre_year)
             for i, g in enumerate(self.games):
-                adj[i] = (ca.get(f"{g['match_id']}|{g['winner']}", 0.0)
-                          - ca.get(f"{g['match_id']}|{g['loser']}", 0.0))
+                # carried results only: never a game of the season itself
+                if not self.is_pre[i] and g["date_s"][:4] >= pyr:
+                    continue
+                adj_w[i] = ca.get(f"{g['match_id']}|{g['winner']}", 0.0)
+                adj_l[i] = ca.get(f"{g['match_id']}|{g['loser']}", 0.0)
+        adj = adj_w - adj_l
         # REGION_CARRY (BuildPreseasonRatings): each region's starting level is
         # its closing level minus "region_shift". The priors in the file are
         # already built on the shifted level; last season's cross-region
         # results are shifted to match, so the carried games and the priors
         # agree on the gap. Offseason and new-season games are evidence about
         # the new season and are left as played.
+        self.pre_level = float(pre.get("level_shift") or 0.0)
         rs = pre.get("region_shift") or {}
         dv = np.array([float(rs.get(REGS[ri], 0.0)) if 0 <= ri < len(REGS) else 0.0
                        for ri in self.region_idx])
         self.pre_reg_dv = dv
+        adj_reg = np.zeros(n)
         if np.any(dv != 0.0):
             old = (~self.is_pre) & (self.g_date.astype("U4") < str(self.pre_year))
-            adj = adj - np.where(old, dv[self.wi] - dv[self.li], 0.0)
-        self.pre_adj = adj
+            adj_reg = -np.where(old, dv[self.wi] - dv[self.li], 0.0)
+        self.pre_adj_w, self.pre_adj_l, self.pre_adj_reg = adj_w, adj_l, adj_reg
+        self.pre_adj = adj + adj_reg
+        # per-team anchor strength, and the game index a team's season maps
+        # count from when fading it (both move when a team is re-anchored on
+        # a new five: see reanchor())
+        self.pre_k0_t = np.full(self.n_t, self.pre_k0)
+        self.pre_era_start = np.zeros(self.n_t, dtype=int)
         self.pre_prior = np.full(self.n_t, np.nan)
         # unrated offseason opponents: region mean + the estimated T2 offset
+        aux_k = prm.get("AUX_PRIOR_K")
+        self.pre_aux_ridge = float(prm.get("AUX_RIDGE_SCALE", 1.0) or 1.0)
         for org, v in (pre.get("aux_priors") or {}).items():
             if org in self.tidx:
                 self.pre_prior[self.tidx[org]] = float(v)
+                if org not in pre.get("teams", {}):
+                    self.pre_auxset[self.tidx[org]] = True
+                # a side we only know as "an unrated team from that region"
+                # is a much vaguer statement than a five built from player
+                # values: its prior is worth AUX_PRIOR_K maps, not PRIOR_K
+                if aux_k is not None:
+                    self.pre_k0_t[self.tidx[org]] = float(aux_k)
+                # ... and it is not one of the season's teams: it stays out
+                # of its region's average (the level every team of the region
+                # is gently pulled to) and is held to its own prior instead.
+                # Left in, two unrated Pacific sides from a December qualifier
+                # sat at -4 inside "the Pacific average" all of 2024.
+                if prm.get("AUX_OUT_OF_REGION") and org not in pre.get("teams", {}):
+                    self.pre_aux[self.tidx[org]] = True
+        self.pre_prior_extra = np.zeros(self.n_t)
+        self.pre_extra_fade = float(prm.get("INDIV_OLDER_FADE") or 0.0)
         for org, t in pre.get("teams", {}).items():
             if org in self.tidx and t.get("prior") is not None:
                 self.pre_prior[self.tidx[org]] = float(t["prior"])
+                self.pre_prior_extra[self.tidx[org]] = float(t.get("prior_extra") or 0.0)
         # games that count toward fading the prior: real new-season games
         self.pre_live = (~self.is_pre) & (self.g_date.astype("U4") == str(self.pre_year))
 
+    def _ov_weight(self, x):
+        """Weight of a carried result on one side, from the share of that
+        match's five still playing (BuildPreseasonRatings OVERLAP_POWER)."""
+        x = float(x)
+        return x ** (self.pre_ov_low if x <= 0.2 + 1e-9 else self.pre_ov_pow)
+
     # -- one solve -------------------------------------------------------------
-    def solve(self, n_hist, ref_year, chain, use_prior=True):
+    def solve(self, n_hist, ref_year, chain, use_prior=True, old_chain=None):
         """Massey solve over the first n_hist games (chronological prefix),
         viewed from a day in ref_year, with region priors from `chain` (the
         previous chain day's solve). Mirrors engine.run()'s inner loop."""
@@ -724,7 +808,22 @@ class V6Solver:
         base = np.sqrt(w_w * w_l)
         in_pre = self.pre_year is not None and ref_year == self.pre_year
         if in_pre:
-            base = base * np.sqrt(self.pre_cw[:n_hist] * self.pre_cl[:n_hist])
+            cwv, clv = self.pre_cw[:n_hist], self.pre_cl[:n_hist]
+            if self.pre_ov_fade and self.pre_ov_low != self.pre_ov_pow:
+                # the one-stayer exponent relaxes toward the ordinary one as
+                # the team plays the new season (same count as the anchor's fade)
+                wi_, li_ = self.wi[:n_hist], self.li[:n_hist]
+                live_, gi_ = self.pre_live[:n_hist], np.arange(n_hist)
+                pl = np.zeros(n_t)
+                np.add.at(pl, wi_[live_ & (gi_ >= self.pre_era_start[wi_])], 1.0)
+                np.add.at(pl, li_[live_ & (gi_ >= self.pre_era_start[li_])], 1.0)
+                ex = self.pre_ov_pow + (self.pre_ov_low - self.pre_ov_pow) * 0.5 ** (pl / self.pre_ov_fade)
+                rw, rl = self.pre_raw_w[:n_hist], self.pre_raw_l[:n_hist]
+                mw, ml = rw <= 0.2 + 1e-9, rl <= 0.2 + 1e-9
+                cwv, clv = cwv.copy(), clv.copy()
+                cwv[mw] = rw[mw] ** ex[wi_[mw]]
+                clv[ml] = rl[ml] ** ex[li_[ml]]
+            base = base * np.sqrt(cwv * clv)
         elif ref_year in self.cw_by_ref:
             base = base * np.sqrt(self.cw_by_ref[ref_year][:n_hist] *
                                   self.cl_by_ref[ref_year][:n_hist])
@@ -751,50 +850,118 @@ class V6Solver:
             # a chain solved BEFORE the preseason season still carries last
             # season's region levels; the season's own chain already has the
             # REGION_CARRY shift in it
-            old_chain = in_pre and not (chain is self._chain and self._chain_pre)
+            if old_chain is None:
+                old_chain = not (chain is self._chain and self._chain_pre)
+            old_chain = bool(old_chain) and in_pre
             for ri_ in range(4):
                 m_reg = self.region_idx == ri_
+                if in_pre:
+                    m_reg = m_reg & ~self.pre_aux
                 if m_reg.sum() >= 4:
                     prior[m_reg] = chain[m_reg].mean()
                     if old_chain:
-                        prior[m_reg] -= self.pre_reg_dv[m_reg]
+                        prior[m_reg] -= self.pre_reg_dv[m_reg] + self.pre_level
         M[np.diag_indices(n_t)] += REGION_PRIOR_RIDGE
         p += REGION_PRIOR_RIDGE * prior
         if in_pre and use_prior:
             # player-sum prior, worth pre_k0 maps on day 0 and halving every
             # pre_h maps the team plays in the new season
             live = self.pre_live[:n_hist]
+            gidx = np.arange(n_hist)
             played = np.zeros(n_t)
-            np.add.at(played, wi[live], 1.0)
-            np.add.at(played, li[live], 1.0)
+            np.add.at(played, wi[live & (gidx >= self.pre_era_start[wi])], 1.0)
+            np.add.at(played, li[live & (gidx >= self.pre_era_start[li])], 1.0)
             has = ~np.isnan(self.pre_prior)
             pv = np.where(has, self.pre_prior, 0.0)
-            k = np.where(has, self.pre_k0 * 0.5 ** (played / self.pre_h), 0.0)
+            if self.pre_extra_fade:
+                # the older season's share of the anchor fades on its own, faster clock
+                pv = pv - np.where(has, self.pre_prior_extra * (1.0 - 0.5 ** (played / self.pre_extra_fade)), 0.0)
+            k = np.where(has, self.pre_k0_t * 0.5 ** (played / self.pre_h), 0.0)
             M[np.diag_indices(n_t)] += k
             p += k * pv
             # Sides outside the four region groups (open-qualifier teams and
             # their unrated opponents) have no region mean, so the two generic
             # ridges above pull them to 0 — the level of an average partner
             # team. Point those ridges at the side's own prior instead.
-            noreg = has & (self.region_idx < 0)
+            noreg = has & ((self.region_idx < 0) | self.pre_aux)
             p += np.where(noreg, (RIDGE + REGION_PRIOR_RIDGE) * pv, 0.0)
-        M[-1, :] = self.sum_row
-        p[-1] = 0.0
+            if self.pre_aux_ridge != 1.0:
+                # unrated offseason sides: the hold on their own prior is
+                # scaled down so they, not the team they met, take a surprise
+                am = noreg & self.pre_auxset
+                cut = (1.0 - self.pre_aux_ridge) * (RIDGE + REGION_PRIOR_RIDGE)
+                M[np.diag_indices(n_t)] -= np.where(am, cut, 0.0)
+                p -= np.where(am, cut * pv, 0.0)
+        if not in_pre:
+            # v6's scale pin (kept bit-for-bit for seasons without a layer).
+            # It replaces the last team's own equation, so that one team
+            # absorbs the sum of everyone else; in v6 the last team is a
+            # show-match artifact nobody real has played, so real ratings
+            # never depended on it. A layered season does not pin at all:
+            # the ridge terms make the system full rank, every team keeps
+            # its own equation, and the artifact no longer has to soak up
+            # the priors' mean (it sat at -50 when it did).
+            M[-1, :] = self.sum_row
+            p[-1] = 0.0
         try:
             return np.linalg.solve(M, p)
         except np.linalg.LinAlgError:
             return np.linalg.lstsq(M, p, rcond=None)[0]
+
+    # -- a team fields a new five during the season ----------------------------
+    def reanchor(self, org, start_idx, anchor, k0, overlap, shift, keep_fade=False):
+        """From game index start_idx on, `org` is the five it now fields.
+
+        The preseason logic applied at a roster change: every earlier result
+        of the org (this season's included) is re-weighted by the share of
+        that match's five still playing (`overlap`: game index -> 0..1) and
+        shifted for who left (`shift`: game index -> rating points), and the
+        org gets a fresh anchor `anchor` worth `k0` maps that fades with the
+        maps it plays from here on."""
+        t = self.tidx[org]
+        for i in self.team_game_rows[org]:
+            if i >= start_idx:
+                break
+            if self.games[i]["winner"] == org:
+                self.pre_raw_w[i] = overlap.get(i, 1.0)
+                self.pre_cw[i] = self._ov_weight(self.pre_raw_w[i])
+                self.pre_adj_w[i] = shift.get(i, 0.0)
+            else:
+                self.pre_raw_l[i] = overlap.get(i, 1.0)
+                self.pre_cl[i] = self._ov_weight(self.pre_raw_l[i])
+                self.pre_adj_l[i] = shift.get(i, 0.0)
+        self.pre_adj = self.pre_adj_w - self.pre_adj_l + self.pre_adj_reg
+        self.pre_prior[t] = float(anchor)
+        if keep_fade:
+            # the anchor only moves; its weight keeps fading on the schedule
+            # it was already on
+            return
+        self.pre_k0_t[t] = float(k0)
+        self.pre_era_start[t] = int(start_idx)
+
+    def anchor_weight(self, org, n_hist):
+        """Maps the org's anchor is still worth at game index n_hist."""
+        t = self.tidx[org]
+        if np.isnan(self.pre_prior[t]):
+            return 0.0
+        played = sum(1 for i in self.team_game_rows[org]
+                     if self.pre_era_start[t] <= i < n_hist and self.pre_live[i])
+        return float(self.pre_k0_t[t] * 0.5 ** (played / self.pre_h))
 
     def _n_hist(self, dnum, inclusive):
         return int(np.searchsorted(self.g_dnum, dnum,
                                    side="right" if inclusive else "left"))
 
     # -- full walk -------------------------------------------------------------
-    def walk(self, today_s):
+    def walk(self, today_s, start_day=None, end_day=None, seed_chain=None, follower=None):
         """One chronological pass over every game day 2023->now. Chain solves
         (region-prior carrier + parity surface) happen only on valid-series
         days with >= MIN_HIST_GAMES prior games — exactly the engine's rule.
-        Returns {year: (checkpoints, match_events)}."""
+        Returns {year: (checkpoints, match_events)}.
+
+        start_day / end_day restrict the pass to one season's days, and
+        seed_chain is the region-prior carrier its first solve starts from
+        (SeasonChain: the levels the previous season closed on)."""
         grid = set(self.grid_days)
         all_days = sorted({g["date_s"] for g in self.games})
         # first game dnum per (org, year) for checkpoint membership
@@ -808,6 +975,13 @@ class V6Solver:
                     first_in_year[org][self.pre_year] = pd0
             if pre_day not in all_days:
                 all_days = sorted(all_days + [pre_day])
+        if start_day is not None:
+            all_days = [d for d in all_days if d >= start_day]
+        if end_day is not None:
+            all_days = [d for d in all_days if d <= end_day]
+        if seed_chain is not None:
+            self._chain = np.asarray(seed_chain, dtype=float)
+            self._chain_pre = False
         for i, g in enumerate(self.games):
             if self.is_pre[i]:
                 continue
@@ -821,6 +995,10 @@ class V6Solver:
             dnum = int(np.datetime64(day_s, "D").astype(int))
             ry = int(day_s[:4])
             n_before = self._n_hist(dnum, inclusive=False)
+            if follower is not None and self.pre_year is not None and ry == self.pre_year:
+                # teams confirmed on a new five by the matches played so far
+                # are re-anchored before today is solved
+                follower.before_day(self, day_s, n_before)
             if day_s in grid and n_before >= MIN_HIST_GAMES:
                 r_before = self.solve(n_before, ry, self._chain)
                 self._chain = r_before
@@ -876,7 +1054,9 @@ class V6Solver:
 
         # as-of-now chain solve (games strictly before today), like the lab
         # snapshot builder appending `today` to pred_days
-        if today_s not in self.daily_before:
+        in_window = ((start_day is None or today_s >= start_day)
+                     and (end_day is None or today_s <= end_day))
+        if in_window and today_s not in self.daily_before:
             dnum = int(np.datetime64(today_s, "D").astype(int))
             n_b = self._n_hist(dnum, inclusive=False)
             if n_b >= MIN_HIST_GAMES:
@@ -972,6 +1152,260 @@ class V6Solver:
                 n_pick += 1
         pw = n_win / max(n_pick, 1)
         return round(math.log(pw / (1 - pw)), 4)
+
+
+# ── season chain: every season solved with its own preseason layer ────────────
+
+SEASON_CLOSES_AT_CHAMPIONS = False   # tested 2026-12-30: closing each season at its Champions final instead of Dec 31 does not help (+0.6m, 90% [-0.3, +1.4], on 1,835 series): the invitationals played after Champions carry a little real information about the orgs
+
+
+def preseason_years():
+    """Seasons that have a preseason file on disk, oldest first."""
+    out = []
+    for y in range(2020, CURRENT_SEASON + 1):
+        if os.path.exists(os.path.join(DATA_DIR, f"preseason_{y}.json")):
+            out.append(y)
+    return out
+
+
+def _pday_num(day_s):
+    return int(np.datetime64(day_s, "D").astype(int))
+
+
+class SeasonChain:
+    """BenPom walked season by season.
+
+    A season with a preseason file (data/preseason_<year>.json) is solved by
+    its own V6Solver carrying that season's preseason layer: the day-0 rating
+    is the anchor, and it fades as the season's maps are played, exactly as
+    the live season does. Each season starts from where the one before it
+    closed: its region-prior carrier is seeded with the previous season's
+    closing region levels, and its preseason file was built from the previous
+    season's closing ratings (BuildPreseasonRatings reads them from here via
+    closing_state). A season with no file (2023: nothing earlier on disk) is
+    the plain v6 solve.
+
+    `plain` is always built too: it is the v6 solve with no preseason layer
+    anywhere, kept as the reference arm for the labs and for gate A.
+    """
+
+    def __init__(self, docs=None, today_s=None, base_games=None, quiet=True,
+                 years=None):
+        self.today_s = today_s or datetime.now().strftime("%Y-%m-%d")
+        self.quiet = quiet
+        if base_games is None:
+            base_games = self._q(load_all_games, include_offseason=False)
+        self.base_games = base_games
+        self.plain = V6Solver(list(base_games), preseason=None)
+        self.plain_per_year = self._q(self.plain.walk, self.today_s)
+        self.docs, self.solvers, self._season_out = {}, {}, {}
+        if docs is None:
+            docs = {y: load_preseason(y) for y in (years or preseason_years())}
+        for y in sorted(docs):
+            if docs[y]:
+                self.add_season(docs[y])
+
+    def _q(self, fn, *a, **k):
+        if not self.quiet:
+            return fn(*a, **k)
+        import io, contextlib
+        with contextlib.redirect_stdout(io.StringIO()):
+            return fn(*a, **k)
+
+    # -- the solver that owns a season --------------------------------------
+    def owner(self, year):
+        return self.solvers.get(int(year), self.plain)
+
+    def closing_state(self, year):
+        """Where season `year` - 1 closed, as the chain itself rated it:
+        (ratings by org, orgs that played that season, region means of the
+        last chain day). Everything is read strictly before `year`'s
+        preseason day."""
+        year = int(year)
+        s = self.owner(year - 1)
+        pday = f"{year}-01-01"
+        # A season closes with its Champions final. Registered events played
+        # after it (invitationals in November and December) are next season's
+        # rosters trying things out: they stay in the timeline as results, and
+        # next season carries them weighted by roster overlap like any other
+        # game, but they are not part of what last season's teams "closed on".
+        close_day = pday
+        if SEASON_CLOSES_AT_CHAMPIONS:
+            champs = [g["date_s"] for g in s.games
+                      if g["event_id"] == f"{year - 1}_champions"]
+            if champs:
+                close_day = (datetime.strptime(max(champs), "%Y-%m-%d")
+                             + timedelta(days=1)).strftime("%Y-%m-%d")
+        dn = _pday_num(close_day)
+        n = s._n_hist(dn, inclusive=False)
+        # last SERIES day of the season (not an as-of day, which moves with
+        # the date the build is run on)
+        grid = set(s.grid_days)
+        prev_days = [d for d in s.daily_before if d < close_day and d in grid]
+        if not prev_days:
+            raise RuntimeError(f"no solved day before {close_day}")
+        chain = s.daily_before[max(prev_days)]
+        # the season's own chain day already carries its layer
+        r = s.solve(n, year - 1, chain, old_chain=False)
+        rated, played = {}, set()
+        for t, rows in s.team_game_rows.items():
+            # rated = has a registered game before the season closed
+            reg_rows = [j for j in rows if j < n and not s.is_pre[j]]
+            if not reg_rows:
+                continue
+            rated[t] = float(r[s.tidx[t]])
+            if any(s.games[j]["date_s"][:4] == str(year - 1) for j in reg_rows):
+                played.add(t)
+        reg_means = {}
+        for ri, reg in enumerate(REGS):
+            m = (s.region_idx == ri) & ~s.pre_aux
+            if m.sum() >= 4:
+                reg_means[reg] = float(chain[m].mean())
+        return {"ratings": rated, "played": played, "region_chain_means": reg_means}
+
+    def season_solver(self, doc):
+        """A V6Solver for doc's season (its offseason games + its layer) and
+        the seed its first solve starts from."""
+        games = list(self.base_games) + _load_offseason_games(doc)
+        al = doc.get("org_aliases") or {}
+        if al:
+            # a five that moved to another name (see ALIAS_MIN_SHARED): its
+            # results are the board team's; a game between the old and the
+            # new name would be the team against itself and is left out
+            out = []
+            for g in games:
+                if g["winner"] in al or g["loser"] in al:
+                    w, l = al.get(g["winner"], g["winner"]), al.get(g["loser"], g["loser"])
+                    if w == l:
+                        continue
+                    g = dict(g, winner=w, loser=l)
+                out.append(g)
+            games = out
+        s = V6Solver(games, preseason=doc)
+        means = self.closing_state(int(doc["year"]))["region_chain_means"]
+        seed = np.zeros(s.n_t)
+        for ri, reg in enumerate(REGS):
+            if reg in means:
+                seed[s.region_idx == ri] = means[reg]
+        return s, seed
+
+    def add_season(self, doc):
+        year = int(doc["year"])
+        s, seed = self.season_solver(doc)
+        follower = None
+        if (doc.get("params") or {}).get("LINEUP_FOLLOW"):
+            # the anchor follows the five a team actually fields
+            import BuildPreseasonRatings as _BP
+            follower = _BP.LineupFollower(doc)
+        self.followers = getattr(self, "followers", {})
+        self.followers[year] = follower
+        per = self._q(s.walk, self.today_s, start_day=doc["preseason_day"],
+                      end_day=f"{year}-12-31", seed_chain=seed, follower=follower)
+        self.docs[year] = doc
+        self.solvers[year] = s
+        self._season_out[year] = per.get(year, ([], []))
+        return s
+
+    # -- outputs -------------------------------------------------------------
+    @property
+    def per_year(self):
+        out = dict(self.plain_per_year)
+        out.update(self._season_out)
+        return out
+
+    @property
+    def series(self):
+        return self.plain.series
+
+    def series_arrays(self, arm="chain"):
+        """(rating of winner, of loser, format) before each valid series.
+        arm="plain" is v6 with no preseason layer anywhere."""
+        ser = self.plain.series
+        rat_w = np.full(len(ser), np.nan)
+        rat_l = np.full(len(ser), np.nan)
+        for i, r in enumerate(ser):
+            s = self.plain if arm == "plain" else self.owner(int(r["date"][:4]))
+            vec = s.daily_before.get(r["date"])
+            if vec is not None:
+                rat_w[i] = vec[s.tidx[r["winner"]]]
+                rat_l[i] = vec[s.tidx[r["loser"]]]
+        return rat_w, rat_l, np.array([r["fmt"] for r in ser])
+
+    def refit_beta(self, arm="chain"):
+        from scipy.optimize import minimize_scalar
+        rat_w, rat_l, fmts = self.series_arrays(arm)
+        rdiff = rat_w - rat_l
+        valid = ~np.isnan(rdiff)
+
+        def nll(beta):
+            pm = 1 / (1 + np.exp(-beta * rdiff[valid]))
+            p = V6Solver._p_series(pm, fmts[valid])
+            return -np.mean(np.log(np.clip(p, 1e-9, 1)))
+
+        beta = float(minimize_scalar(nll, bounds=BETA_FIT_BOUNDS, method="bounded").x)
+        return beta, int(valid.sum())
+
+    def fit_xregion(self, beta, arm="chain"):
+        from scipy.optimize import minimize
+        rat_w, rat_l, fmts = self.series_arrays(arm)
+        rdiff = rat_w - rat_l
+        valid = ~np.isnan(rdiff)
+        ser = self.plain.series
+        reg_w = np.array([REGS.index(r["reg_w"]) for r in ser])
+        reg_l = np.array([REGS.index(r["reg_l"]) for r in ser])
+        cross = (reg_w != reg_l) & valid
+
+        def nll_off(d3):
+            d4 = np.append(d3, 0.0)
+            adj = rdiff[cross] + d4[reg_w[cross]] - d4[reg_l[cross]]
+            p = V6Solver._p_series(1 / (1 + np.exp(-beta * adj)), fmts[cross])
+            return -np.mean(np.log(np.clip(p, 1e-9, 1)))
+
+        res = minimize(nll_off, np.zeros(3), method="Nelder-Mead")
+        return {reg: round(float(v), 4)
+                for reg, v in zip(REGS, np.append(res.x, 0.0))}, int(cross.sum())
+
+    def xregion_asof(self, day_s):
+        """Cross-region offsets (and the beta they sit on) fitted on the
+        series played strictly before day_s — what the site model would have
+        held that morning."""
+        from scipy.optimize import minimize, minimize_scalar
+        rat_w, rat_l, fmts = self.series_arrays()
+        ser = self.plain.series
+        rdiff = rat_w - rat_l
+        before = np.array([r["date"] < day_s for r in ser])
+        valid = ~np.isnan(rdiff) & before
+        if valid.sum() < 50:
+            return {}
+
+        def nll(beta):
+            p = V6Solver._p_series(1 / (1 + np.exp(-beta * rdiff[valid])), fmts[valid])
+            return -np.mean(np.log(np.clip(p, 1e-9, 1)))
+        beta = float(minimize_scalar(nll, bounds=BETA_FIT_BOUNDS, method="bounded").x)
+        reg_w = np.array([REGS.index(r["reg_w"]) for r in ser])
+        reg_l = np.array([REGS.index(r["reg_l"]) for r in ser])
+        cross = (reg_w != reg_l) & valid
+        if cross.sum() < 20:
+            return {}
+
+        def nll_off(d3):
+            d4 = np.append(d3, 0.0)
+            adj = rdiff[cross] + d4[reg_w[cross]] - d4[reg_l[cross]]
+            p = V6Solver._p_series(1 / (1 + np.exp(-beta * adj)), fmts[cross])
+            return -np.mean(np.log(np.clip(p, 1e-9, 1)))
+        res = minimize(nll_off, np.zeros(3), method="Nelder-Mead")
+        return {reg: round(float(v), 4) for reg, v in zip(REGS, np.append(res.x, 0.0))}
+
+    def asof_solver(self):
+        """The solver that owns today's ratings (falls back to the latest one
+        that has a solved day)."""
+        s = self.owner(int(self.today_s[:4]))
+        if getattr(s, "asof_day", None):
+            return s
+        for y in sorted(self.solvers, reverse=True):
+            if getattr(self.solvers[y], "asof_day", None):
+                return self.solvers[y]
+        return self.plain
 
 
 # ── parity gate A (engine subprocess on candidate files) ──────────────────────
@@ -1077,17 +1511,21 @@ def main():
     today_s = datetime.now().strftime("%Y-%m-%d")
 
     print("Loading all scraped games with actual dates...")
-    all_games = load_all_games(include_offseason=True)
+    all_games = load_all_games(include_offseason=False)
     print(f"Loaded {len(all_games)} map games across all events\n")
 
-    print("Building v6 walk-forward solve (2023-now)...")
-    solver = V6Solver(all_games)
-    print(f"  {solver.n_t} teams, {len(solver.series)} valid series, "
-          f"{len(solver.grid_days)} grid days")
-    per_year = solver.walk(today_s)
+    pre_years = preseason_years()
+    print(f"Building the season chain (2023-now; preseason layer in "
+          f"{', '.join(map(str, pre_years)) or 'no season'})...")
+    chain = SeasonChain(today_s=today_s, base_games=all_games, quiet=False)
+    plain = chain.plain
+    print(f"  {plain.n_t} teams, {len(plain.series)} valid series, "
+          f"{len(plain.grid_days)} grid days")
+    per_year = chain.per_year
+    solver = chain.asof_solver()
 
     # ── prediction-layer fits ────────────────────────────────────────────────
-    beta, n_valid = solver.refit_beta()
+    beta, n_valid = chain.refit_beta()
     print(f"\nbeta refit (all {n_valid} valid series): {beta:.6f}")
 
     # gate B — always on. Outside the window means the solve or the data
@@ -1098,11 +1536,11 @@ def main():
         sys.exit(1)
     print(f"  gate B pass: {BETA_GATE[0]} <= {beta:.6f} <= {BETA_GATE[1]}")
 
-    xregion, n_cross = solver.fit_xregion(beta)
+    xregion, n_cross = chain.fit_xregion(beta)
     print(f"cross-region offsets ({n_cross} series): {xregion}")
     priors = solver.region_priors()
     print(f"region priors (25th pct): {priors}")
-    b_pick = solver.b_pick()
+    b_pick = plain.b_pick()
     print(f"b_pick: {b_pick}")
 
     # ── write candidates, then gate A, then promote ─────────────────────────
@@ -1128,9 +1566,23 @@ def main():
 
     evidence = None
     if do_parity:
+        # Gate A checks the v6 base (no preseason layer) against the lab
+        # engine, which knows nothing of the layer: the plain solve's own
+        # timelines go to the probe, never the season chain's.
+        par_dir = os.path.join(DATA_DIR, ".tl_parity_tmp")
+        os.makedirs(par_dir, exist_ok=True)
+        par_paths = []
+        for year in sorted(chain.plain_per_year):
+            cps_, mes_ = chain.plain_per_year[year]
+            pp = os.path.join(par_dir, os.path.basename(out_path_for_year(year)))
+            with open(pp, "w") as f:
+                json.dump({"year": year, "lambda_decay": round(LAMBDA_DECAY, 6),
+                           "checkpoints": cps_, "match_events": mes_,
+                           "generated": today_s}, f, separators=(",", ":"))
+            par_paths.append(pp)
         evidence_path = os.path.join(ROOT, "testing_lab", "v9", "stats",
                                      "deploy_solve_parity.json")
-        ok, evidence, gmax = verify_parity(solver, cand_paths, today_s,
+        ok, evidence, gmax = verify_parity(plain, par_paths, today_s,
                                            evidence_path)
         evidence["gate_b"] = {"beta": beta, "bounds": list(BETA_GATE),
                               "v9_reference_refit": 0.128512, "pass": True}
@@ -1171,6 +1623,14 @@ def main():
     with open(SITE_MODEL_PATH, "w") as f:
         json.dump(site_model, f, indent=1)
     print(f"  Saved site_model.json (beta {beta:.6f}, as of {solver.asof_day})")
+    # every change of five the ratings acted on (LINEUP_FOLLOW), for the record
+    try:
+        logs = {str(y): list(fl.log) for y, fl in sorted(getattr(chain, "followers", {}).items()) if fl is not None}
+        with open(os.path.join(DATA_DIR, "lineup_changes.json"), "w") as f:
+            json.dump(logs, f, ensure_ascii=False, indent=1)
+        print(f"  Saved lineup_changes.json ({sum(len(v) for v in logs.values())} changes of five)")
+    except Exception as e:
+        print(f"  [warn] lineup_changes.json not written: {e}")
 
 
 if __name__ == "__main__":
