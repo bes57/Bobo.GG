@@ -2970,5 +2970,46 @@ def _inject_alpha_nav(resp):
     return resp
 
 
+# ── player photos and other images that used to load straight from VLR ────────
+# VLR's image host (owcdn.net) answers 403 to image requests whose referrer is
+# bobo-gg.net, and to browser image requests with no referrer; every other site,
+# and a page on 127.0.0.1, still gets the image. So the photos looked fine
+# locally and were broken images on the live site. We keep our own copies in
+# static/vlrimg/ (scrapers/LocalizeVlrImages.py downloads whatever is missing)
+# and point every reference at them on the way out. The data keeps VLR's URLs.
+_VLRIMG_DIR = os.path.join(STATIC_DIR, "vlrimg")
+try:
+    _VLRIMG_HAVE = frozenset(os.listdir(_VLRIMG_DIR))
+except OSError:
+    _VLRIMG_HAVE = frozenset()
+_VLRIMG_RE = _re.compile(rb"(?:https?:)?//owcdn\.net/img/([A-Za-z0-9_.\-]+)")
+
+
+def _vlrimg_local(m):
+    name = m.group(1).decode("ascii", "ignore")
+    return (b"/static/vlrimg/" + m.group(1)) if name in _VLRIMG_HAVE else m.group(0)
+
+
+@app.after_request
+def _localize_vlr_images(resp):
+    """Rewrite https://owcdn.net/img/<file> to /static/vlrimg/<file> in HTML,
+    JSON and script responses, for the files we hold. Registered last, so it
+    runs first: before the nav injection and before any compression."""
+    try:
+        if not _VLRIMG_HAVE or resp.direct_passthrough or resp.is_streamed:
+            return resp
+        if resp.headers.get("Content-Encoding"):
+            return resp
+        ctype = resp.headers.get("Content-Type", "")
+        if not ("text/html" in ctype or "json" in ctype or "javascript" in ctype):
+            return resp
+        body = resp.get_data()
+        if b"owcdn.net/img/" in body:
+            resp.set_data(_VLRIMG_RE.sub(_vlrimg_local, body))
+    except Exception:
+        pass
+    return resp
+
+
 if __name__ == "__main__":
     app.run(debug=True, host="127.0.0.1", port=5001)

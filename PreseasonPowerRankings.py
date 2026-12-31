@@ -63,8 +63,12 @@ def _five_html(t):
     cells = []
     for p in five:
         alias = escape(p["alias"], quote=True)
-        pic = (f'<img class="hs" src="{escape(p["img"], quote=True)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p.get("img")
-               else f'<span class="hs hs-none">{escape(p["alias"][:1].upper())}</span>')
+        initial = escape(p["alias"][:1].upper(), quote=True)
+        # a photo that fails to load turns into the same letter tile a player
+        # without a photo gets, never a broken-image icon
+        pic = (f'<img class="hs" src="{escape(p["img"], quote=True)}" alt="" loading="lazy" data-i="{initial}" '
+               f'onerror="var s=document.createElement(\'span\');s.className=\'hs hs-none\';s.textContent=this.dataset.i;this.replaceWith(s)">'
+               if p.get("img") else f'<span class="hs hs-none">{initial}</span>')
         cells.append(f'<div class="pl">{pic}<span class="pn">{alias}</span></div>')
     return f'<div class="five">{"".join(cells)}</div>'
 
