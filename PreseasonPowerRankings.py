@@ -63,7 +63,7 @@ def _five_html(t):
     cells = []
     for p in five:
         alias = escape(p["alias"], quote=True)
-        pic = (f'<img class="hs" src="{escape(p["img"], quote=True)}" alt="" loading="lazy">' if p.get("img")
+        pic = (f'<img class="hs" src="{escape(p["img"], quote=True)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p.get("img")
                else f'<span class="hs hs-none">{escape(p["alias"][:1].upper())}</span>')
         cells.append(f'<div class="pl">{pic}<span class="pn">{alias}</span></div>')
     return f'<div class="five">{"".join(cells)}</div>'
